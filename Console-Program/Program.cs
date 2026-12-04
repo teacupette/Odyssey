@@ -42,7 +42,7 @@ while(testing ==false)
     
 
     //--------------------------------------------------------
-    Console.WriteLine("Hi Dispathcer. What Do you want to do?");
+    Console.WriteLine("Hi Dispatcher. What do you want to do?");
     GameLoop();
 } 
 
@@ -83,17 +83,17 @@ void GameLoop()
                         case "2":
                     {
                         //IncidentPriority
-                        Console.WriteLine("Whats the IncidentPriority?\n1.Low\n2.Medium\n3.High"); //checking if the correct type is choosen
+                        Console.WriteLine("Whats the Incident Priority?\n1.Low\n2.Medium\n3.High"); //checking if the correct type is choosen
                         IncidentPriority x = incident1.getIncidentPriority(); //This is specificed for 1 objekt
                         if (Console.ReadLine()=="1")
                             if (IncidentPriority.Low== x)
-                                Console.WriteLine("Correct Priority Choosen");
+                                Console.WriteLine("Correct Priority Chosen");
                         if (Console.ReadLine()=="2")
                             if (IncidentPriority.Medium == x)
-                                Console.WriteLine("Correct Priority Choosen");
+                                Console.WriteLine("Correct Priority Chosen");
                         if (Console.ReadLine()=="3")
                             if (IncidentPriority.High == x)
-                                Console.WriteLine("Correct Priority Choosen");
+                                Console.WriteLine("Correct Priority Chosen");
                         break;
                         
 
