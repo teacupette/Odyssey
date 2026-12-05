@@ -1,0 +1,65 @@
+{ "EmergencyUnit" : [
+
+    {
+        "EmergencyUnitID": "1",
+        "Type": "Ambulance",
+        "homeStation": "",
+        "status": "Available"
+    },
+    {
+        "EmergencyUnitID": "2",
+        "Type": "Ambulance",
+        "homeStation": "",
+        "status": "Available"
+    },
+    {
+        "EmergencyUnitID": "3",
+        "Type": "Firetruck",
+        "homeStation": "",
+        "status": "Available"
+    },
+    {
+        "EmergencyUnitID": "4",
+        "Type": "Firetruck",
+        "homeStation": "",
+        "status": "Available"
+    },
+    {
+        "EmergencyUnitID": "5",
+        "Type": "FiretruckLadder",
+        "homeStation": "",
+        "status": "Available"
+    },
+    {
+        "EmergencyUnitID": "6",
+        "Type": "FiretruckLadder",
+        "homeStation": "",
+        "status": "Available"
+    },
+    {
+        "EmergencyUnitID": "7",
+        "Type": "FiretruckTraffic",
+        "homeStation": "",
+        "status": "Available"
+    },
+    {
+        "EmergencyUnitID": "8",
+        "Type": "FiretruckTraffic",
+        "homeStation": "",
+        "status": "Available"
+    },
+    {
+        "EmergencyUnitID": "9",
+        "Type": "PoliceCar",
+        "homeStation": "",
+        "status": "Available"
+    },
+    {
+        "EmergencyUnitID": "10",
+        "Type": "PoliceCar",
+        "homeStation": "",
+        "status": "Available"
+    }
+    ]
+
+}
