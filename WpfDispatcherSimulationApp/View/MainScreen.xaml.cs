@@ -1,15 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using System.Windows;
+﻿using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
+using Project.Core;
+
 using WpfDispatcherSimulationApp.View.UserControls;
 
 namespace WpfDispatcherSimulationApp.View
@@ -17,12 +9,16 @@ namespace WpfDispatcherSimulationApp.View
     /// <summary>
     /// Interaction logic for MainScreen.xaml
     /// </summary>
-    public partial class MainScreen : UserControl
+    public partial class MainScreen : UserControl, IDispatcher
     {
         public event RoutedEventHandler? ExitPressed;
 
+        Dispatcher dispatcher = new Dispatcher(1, "Test"); //Demo dispatcher, neets to be reworkt!
+
         public MainScreen()
         {
+
+
             InitializeComponent();
             SelectableListObject.setSelectedObjectViewer(objectView);
 
@@ -51,7 +47,6 @@ namespace WpfDispatcherSimulationApp.View
 
         private void ScaleMap_Click(object sender, RoutedEventArgs e)
         {
-
             mapDisplay.ScaleMap();
         }
 
@@ -59,5 +54,37 @@ namespace WpfDispatcherSimulationApp.View
         {
             ExitPressed?.Invoke(this, new RoutedEventArgs());
         }
+
+
+
+        public void RegisterNewIncident(Incident incident)
+        {
+            dispatcher.RegisterNewIncident(incident);
+        }
+        public void ViewIncident()
+        {
+            dispatcher.ViewIncident();
+        }
+        public void SelectIncident(Incident incident)
+        {
+            dispatcher.SelectIncident(incident);
+        }
+        public void UpdateIncidentStatus(IncidentStatus status)
+        {
+            dispatcher.UpdateIncidentStatus(status);
+        }
+        public void UpdatePriorityLevel(IncidentPriority priority)
+        {
+            dispatcher.UpdatePriorityLevel(priority);
+        }
+        public void AssignPriorityLevels(Incident incident, IncidentPriority priority)
+        {
+            dispatcher.AssignPriorityLevels(incident, priority);
+        }
+        public void AllocateUnits(EmergencyUnit unit)
+        {
+            dispatcher.AllocateUnits(unit);
+        }
+
     }
 }

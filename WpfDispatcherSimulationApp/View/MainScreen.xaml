@@ -10,7 +10,7 @@
              d:DesignHeight="550" d:DesignWidth="1000">
     <Grid>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition MinWidth="200"/>
+            <ColumnDefinition MinWidth="400"/>
             <ColumnDefinition Width="15"/>
             <ColumnDefinition Width="500" MinWidth="50" MaxWidth="1000"/>
         </Grid.ColumnDefinitions>
@@ -30,23 +30,32 @@
                 <MenuItem   Height="40" Header="Exit" FontSize="26" Background="White" Click="Exit_Click"/>
             </Menu>
             <Menu Background="LightGray" HorizontalAlignment="Right">
-                <MenuItem  Header="Incitednt 1" FontSize="26" Background="White"/>
-                <MenuItem  Header="Incitednt 2" FontSize="26" Background="White"/>
-                <MenuItem  Width="20" Height="40" FontSize="26" Background="Red"/>
+                <MenuItem  Header="Incident 1" FontSize="26" Background="White"/>
             </Menu>
 
+            
             <Rectangle Fill="White" Grid.Row="1"/>
-            <Border Grid.Row="1" BorderBrush="#CCC" BorderThickness="1" CornerRadius="6" Padding="2">
-                <ScrollViewer VerticalScrollBarVisibility="Auto"
-                      HorizontalScrollBarVisibility="Disabled">
+            <Grid Grid.Row="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition/>
+                    <RowDefinition MinHeight="210"/>
+                </Grid.RowDefinitions>
+                <Border Grid.Row="0" BorderBrush="#CCC" BorderThickness="1" CornerRadius="6" Padding="2">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                        
                     <TextBlock x:Name="CallTranscricpt"
                        TextWrapping="Wrap"
                        Padding="10"
                        FontSize="14"
                        Text="Nan"/>
-                </ScrollViewer>
-            </Border>
+                        
+                    </ScrollViewer>
+                </Border>
 
+                <UserControls:IncidentControlPanel Grid.Row="1"/>
+
+            </Grid>
+            
             <GridSplitter HorizontalAlignment="Stretch" Grid.Row="2" Background="#FF5D4545" Foreground="#FF5A4242"/>
 
 
