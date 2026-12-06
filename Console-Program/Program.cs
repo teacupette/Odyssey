@@ -7,7 +7,7 @@ using System.Net.NetworkInformation;
 
 //either the programm checks if something is correct or it just set the attributes with the values choosen by the player
 
-
+tests.EUTest();
 
 
 Console.WriteLine("Start? PRESS ENTER TO START");

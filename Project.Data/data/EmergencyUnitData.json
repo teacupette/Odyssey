@@ -1,64 +1,104 @@
 { "EmergencyUnit" : [
 
     {
-        "EmergencyUnitID": "1",
-        "Type": "Ambulance",
-        "homeStation": "",
-        "status": "Available"
+        "EmergencyUnitID": 1,
+        "Type": 0,
+        "homeStation": 0,
+        "status": 1,
+        "position": [
+            1,
+            1
+        ]
     },
     {
-        "EmergencyUnitID": "2",
-        "Type": "Ambulance",
-        "homeStation": "",
-        "status": "Available"
+        "EmergencyUnitID": 2,
+        "Type": 0,
+        "homeStation": 0,
+        "status": 1,
+        "position": [
+            1,
+            1
+        ]
     },
     {
-        "EmergencyUnitID": "3",
-        "Type": "Firetruck",
-        "homeStation": "",
-        "status": "Available"
+        "EmergencyUnitID": 3,
+        "Type": 1,
+        "homeStation": 0,
+        "status": 1,
+        "position": [
+            1,
+            1
+        ]
     },
     {
-        "EmergencyUnitID": "4",
-        "Type": "Firetruck",
-        "homeStation": "",
-        "status": "Available"
+        "EmergencyUnitID": 4,
+        "Type": 1,
+        "homeStation": 0,
+        "status": 1,
+        "position": [
+            1,
+            1
+        ]
     },
     {
-        "EmergencyUnitID": "5",
-        "Type": "FiretruckLadder",
-        "homeStation": "",
-        "status": "Available"
+        "EmergencyUnitID": 5,
+        "Type": 2,
+        "homeStation": 0,
+        "status": 1,
+        "position": [
+            1,
+            1
+        ]
     },
     {
-        "EmergencyUnitID": "6",
-        "Type": "FiretruckLadder",
-        "homeStation": "",
-        "status": "Available"
+        "EmergencyUnitID": 6,
+        "Type": 2,
+        "homeStation": 0,
+        "status": 1,
+        "position": [
+            1,
+            1
+        ]
     },
     {
-        "EmergencyUnitID": "7",
-        "Type": "FiretruckTraffic",
-        "homeStation": "",
-        "status": "Available"
+        "EmergencyUnitID": 7,
+        "Type": 3,
+        "homeStation": 0,
+        "status": 1,
+        "position": [
+            1,
+            1
+        ]
     },
     {
-        "EmergencyUnitID": "8",
-        "Type": "FiretruckTraffic",
-        "homeStation": "",
-        "status": "Available"
+        "EmergencyUnitID": 8,
+        "Type": 3,
+        "homeStation": 0,
+        "status": 1,
+        "position": [
+            1,
+            1
+        ]
     },
     {
-        "EmergencyUnitID": "9",
-        "Type": "PoliceCar",
-        "homeStation": "",
-        "status": "Available"
+        "EmergencyUnitID": 9,
+        "Type": 4,
+        "homeStation": 0,
+        "status": 1,
+        "position": [
+            1,
+            1
+        ]
     },
     {
-        "EmergencyUnitID": "10",
-        "Type": "PoliceCar",
-        "homeStation": "",
-        "status": "Available"
+        "EmergencyUnitID": 10,
+        "Type": 4,
+        "homeStation": 0,
+        "status": 1,
+        "position": [
+            1,
+            1
+        ]
     }
     ]
 

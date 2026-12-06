@@ -1,18 +1,19 @@
+using System.Text.Json.Serialization;
 namespace Project.Core;
 
 public class EmergencyUnit : MapObject
 {
-    private int EmergencyUnitID;
-    private EmergencyUnitType type;
+    [JsonInclude] private int EmergencyUnitID;
+    [JsonInclude] private EmergencyUnitType type;
 
-    private Station homeStation;
+    [JsonInclude] private int homeStation;
 
-    private AvailabilityStatus status;
+    [JsonInclude] private AvailabilityStatus status;
 
     private Incident? AssignedIncident;
 
     //methods to be implemented
-    public EmergencyUnit(int EmergencyUnitID, EmergencyUnitType type, Station homeStation, AvailabilityStatus status, (int, int) position) : base(position)
+    public EmergencyUnit(int EmergencyUnitID, EmergencyUnitType type, int homeStation, AvailabilityStatus status, (int, int) position) : base(position)
     {
         this.EmergencyUnitID = EmergencyUnitID;
         this.type = type;
