@@ -10,7 +10,7 @@
         
         <Rectangle Fill="LightGray"/>
         <Rectangle Fill="White" Margin="1"/>
-        <Button  HorizontalContentAlignment="Left" x:Name="selectedButton" Click="selectObjectButton_Click">
+        <Button  HorizontalContentAlignment="Left" x:Name="selectButton" Click="selectObjectButton_Click">
 
             <Grid >
             

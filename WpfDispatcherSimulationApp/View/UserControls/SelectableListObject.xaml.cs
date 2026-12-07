@@ -1,37 +1,69 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using System.Windows;
+﻿using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
+
 
 namespace WpfDispatcherSimulationApp.View.UserControls
 {
     /// <summary>
     /// Interaction logic for SelectableListObject.xaml
     /// </summary>
-    public partial class SelectableListObject : UserControl
+    /// 
+    public partial class SelectableListObjectUniq<T> : SelectableListObject
     {
         private static SelectedObjectView? selectedObjectViewer;
 
-        public SelectableListObject(string name, string iconPath)
+        public SelectableListObjectUniq(string name, string iconPath) : base(name, iconPath, selectedObjectViewer)
+        {
+
+        }
+
+        public static void setObjectViewer(SelectedObjectView ObjectViewer)
+        {
+            selectedObjectViewer = ObjectViewer;
+        }
+    }
+
+    public partial class SelectableListObject : UserControl
+    {
+
+        
+        private SelectedObjectView selectedObjectViewer;
+
+
+        public SelectableListObject(string name, string iconPath, SelectedObjectView selectedObjectViewer)
         {
             InitializeComponent();
             unitname.Text = name;
+            this.selectedObjectViewer = selectedObjectViewer;
             changeIcon(iconPath);
         }
 
 
-        public static void setSelectedObjectViewer(SelectedObjectView selectedObjectView)
+       
+        private void selectObjectButton_Click(object sender, RoutedEventArgs e)
         {
-            selectedObjectViewer = selectedObjectView;
+            if (selectedObjectViewer == null)
+            {
+                throw new Exception("SelectedObjectViewer is not set. Please set it before using this method.");
+            }
+
+
+            selectButton.Background = new SolidColorBrush(Color.FromRgb(0xBE, 0xE6, 0xFD));
+            selectButton.BorderBrush = new SolidColorBrush(Color.FromRgb(0x3C, 0x7F, 0xB1));
+
+
+            selectedObjectViewer.selectObject(this);
         }
+
+        public void unselect()
+        {
+            selectButton.ClearValue(Control.BackgroundProperty);
+            selectButton.ClearValue(Control.BorderBrushProperty);
+        }
+
+
 
         //Made with AI (Because I had a lot of problems with Loading Assets and Paths)
         public void changeIcon(string iconPath)
@@ -48,15 +80,7 @@ namespace WpfDispatcherSimulationApp.View.UserControls
 
             icon.Source = bitmap;
         }
-
-        private void selectObjectButton_Click(object sender, RoutedEventArgs e)
-        {
-            if (selectedObjectViewer == null)
-            {
-                throw new Exception("SelectedObjectViewer is not set. Please set it before using this method.");
-            }
-
-            selectedObjectViewer.selectObject(this);
-        }
     }
 }
+
+
