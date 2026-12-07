@@ -54,12 +54,8 @@ D_IncidentCreator.MakeEmergencyUnitJson(
 
 tests.STest(2);
 
-
 //Random Class Object
 Random randomiser = new Random();
-
-//Incident Data Class
-D_IncidentFetcher d_IncidentFetcher = new D_IncidentFetcher();
 
 
 // START THE WPF MAP THINGY
@@ -125,7 +121,7 @@ void SetNextIncidentTime(int minSec, int maxSec)
 }
 void LoadIncident(int IncidentID)
 {
-    incidents[incidentArrayIDTracker] = d_IncidentFetcher.GetIncident(IncidentID);
+    incidents[incidentArrayIDTracker] = D_IncidentFetcher.GetIncident(IncidentID);
     incidentArrayIDTracker++;
     // SEND INCIDENT OBJECT TO FRONT END
 }
