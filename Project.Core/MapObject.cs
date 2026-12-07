@@ -1,12 +1,13 @@
+using System.Text.Json.Serialization;
 namespace Project.Core;
 
 public class MapObject
 {
-    (int, int) position; //Just 2D
+    [JsonInclude] protected int[] position = new int[2]; //Just 2D
 
     static int count = 0;
 
-    public MapObject((int, int) position)
+    public MapObject(int[] position)
     {
         count++;
 
@@ -19,7 +20,7 @@ public class MapObject
         return count;
     }
 
-    public (int, int) getPosition()
+    public int[] getPosition()
     {
         return position;
     }

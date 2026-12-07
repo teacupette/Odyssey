@@ -1,19 +1,21 @@
+using System.Text.Json.Serialization;
+
 namespace Project.Core;
 
 public class Station : MapObject
 {
-    private List<EmergencyUnit> assignedUnits= new List<EmergencyUnit>(); 
-    private StationType type;
-    private int capacity;
+    [JsonInclude] private List<int> assignedUnitIDs= new List<int>(); 
+    [JsonInclude] private StationType type;
+    [JsonInclude] private int capacity;
 
-    public Station(List<EmergencyUnit> assignedUnits, StationType type, int capacity, (int, int) position) : base(position)
+    public Station(List<int> assignedUnitIDs, StationType type, int capacity, int[] position) : base(position)
     {
-        this.assignedUnits = assignedUnits;
+        this.assignedUnitIDs = assignedUnitIDs;
         this.type = type;
         this.capacity = capacity;
     }
-    public List<EmergencyUnit> getUnits()
+    public List<int> getUnitIDs()
     {
-        return assignedUnits;
+        return assignedUnitIDs;
     }
 }
