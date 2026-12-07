@@ -51,4 +51,8 @@
     </Resource>
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="WpfDispatcherSimulationApp\" />
+  </ItemGroup>
+
 </Project>

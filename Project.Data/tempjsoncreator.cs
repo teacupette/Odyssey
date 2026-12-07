@@ -10,14 +10,20 @@ public static class D_IncidentCreator
     // ------------------------------------------------------------------------
     static string EUfilename = "../Project.Data/data/emergencyUnitData.json";
     static string Ifilename = "../Project.Data/data/incidentData.json";
-    public static void MakeEmergencyUnitJson(EmergencyUnit[] incidents)
+    static string Sfilename = "../Project.Data/data/stationData.json";
+    public static void MakeEmergencyUnitJson(EmergencyUnit[] emergencyUnits)
     {
-        string jsonString = JsonSerializer.Serialize(incidents);
+        string jsonString = JsonSerializer.Serialize(emergencyUnits);
         File.WriteAllText(EUfilename, jsonString);
     }
     public static void MakeIncidentJson(Incident[] incidents)
     {
         string jsonString = JsonSerializer.Serialize(incidents);
         File.WriteAllText(Ifilename, jsonString);
+    }
+    public static void MakeStationJson(Station[] stations)
+    {
+        string jsonString = JsonSerializer.Serialize(stations);
+        File.WriteAllText(Sfilename, jsonString);
     }
 }
