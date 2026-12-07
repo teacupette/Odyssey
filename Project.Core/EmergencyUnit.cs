@@ -46,7 +46,10 @@ public class EmergencyUnit : MapObject
     {
         EmergencyUnitID = NewID;
     }
-
+    public void SetStatus(AvailabilityStatus status)
+    {
+        this.status = status;
+    }
 
     public void setAssignedIncident(Incident incident)
     {

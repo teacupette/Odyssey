@@ -60,13 +60,13 @@ Random randomiser = new Random();
 
 // START THE WPF MAP THINGY
 
-/*Dispatcher dispatcher = new Dispatcher(1, "Test");*/
+
 
 
 HashSet<int> LoadedIncidents = new HashSet<int>();
 DateTime whenLoadNextIncident;
-
-
+double travelTimeConst = 2.5;
+double CompletionRestTime = 10;
 int IncidentsThisShift = 5;
 int incidentIDCap = 17;
 int EmergencyUnitIDCap = 10;
@@ -74,6 +74,7 @@ int StationIDCap = 10;
 int incidentStartTimeLowerBound = 10;
 int incidentStartTimeUpperBound = 40;
 EmergencyUnit[] emergencyUnits = new EmergencyUnit[EmergencyUnitIDCap];
+DateTime[]? UnitClocks = new DateTime[EmergencyUnitIDCap];
 for (int i = 1; i < EmergencyUnitIDCap; i++)
 {
     emergencyUnits[i] = D_EmergencyUnitFetcher.GetEmergencyUnit(i);
@@ -90,6 +91,7 @@ int incidentArrayIDTracker = 0;
 bool[] R_IncidentTypeMatch = new bool[IncidentsThisShift];
 int[] R_IncidentPriorityDelta = new int[IncidentsThisShift];
 
+DateTime StartTime = DateTime.UtcNow;
 SetNextIncidentTime(5,10);
 void UpdateGame()
 {
@@ -97,6 +99,14 @@ void UpdateGame()
     if (currentTime >= whenLoadNextIncident)
     {
         StartRandomIncident();
+    }
+    for (int i = 1; i < EmergencyUnitIDCap; i++)
+    {
+        if (UnitClocks[i] != default && UnitClocks[i] > currentTime)
+        {
+            emergencyUnits[i].SetStatus(AvailabilityStatus.Available);
+            UnitClocks[i] = default;
+        }
     }
 }
 void StartRandomIncident()
@@ -115,32 +125,49 @@ void StartRandomIncident()
         }
     }
 }
+
 void SetNextIncidentTime(int minSec, int maxSec)
 {
     whenLoadNextIncident = DateTime.UtcNow.AddSeconds(randomiser.Next(minSec,maxSec));
 }
+
 void LoadIncident(int IncidentID)
 {
     incidents[incidentArrayIDTracker] = D_IncidentFetcher.GetIncident(IncidentID);
     incidentArrayIDTracker++;
     // SEND INCIDENT OBJECT TO FRONT END
 }
+
 void W_GuessPriority(int incidentIndex, IncidentPriority priority)
 {
     IncidentPriority t_correctpriority = incidents[incidentIndex].getIncidentPriority();
     R_IncidentPriorityDelta[incidentIndex] = Math.Abs((int)t_correctpriority - (int)priority);
     // MAKE REPORTING FEATURE
 }
+
 void W_GuessIncidentType(int incidentIndex, IncidentType type)
 {
     IncidentType t_correcttype = incidents[incidentIndex].getIncidentType();
     R_IncidentTypeMatch[incidentIndex] = t_correcttype==type;
 }
-void W_SendEmergencyUnit(int TargetEmergencyUnitID, int TargetIncidentID)
-{
-    
-}
 
+bool W_SendEmergencyUnit(int TargetEmergencyUnitID, int TargetIncidentID)
+{
+    if (emergencyUnits[TargetEmergencyUnitID].GetStatus() == AvailabilityStatus.Available)
+    {
+        UnitClocks[TargetEmergencyUnitID] = DateTime.UtcNow.AddSeconds(2*CompletionRestTime+2*travelTimeConst*RouteLength(emergencyUnits[TargetEmergencyUnitID].getPosition(),incidents[TargetIncidentID].getPosition()));
+        emergencyUnits[TargetEmergencyUnitID].SetStatus(AvailabilityStatus.Unavailable);
+        return true;
+    }
+    else
+    {
+        return false;
+    }
+}
+double RouteLength(int[] A, int[] B)
+{
+    return Math.Abs(A[0]-B[0])+Math.Abs(A[1]-B[1]);
+}
 
 
 

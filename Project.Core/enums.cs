@@ -3,9 +3,7 @@ namespace Project.Core;
 public enum AvailabilityStatus
 {
     Available,
-    OnRoute,
-    OnScene,
-    Returning
+    Unavailable
 }
 public enum EmergencyUnitType
 {
