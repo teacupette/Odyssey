@@ -29,25 +29,24 @@
             <Menu Background="LightGray" HorizontalAlignment="Left">
                 <MenuItem   Height="40" Header="Exit" FontSize="26" Background="White" Click="Exit_Click"/>
             </Menu>
-            <Menu Background="LightGray" HorizontalAlignment="Right">
-                <MenuItem  Header="Incident 1" FontSize="26" Background="White"/>
-            </Menu>
+            <TextBlock x:Name="SelectedIncidentMenuText" Text="" Padding="5,0,5,0"  FontSize="26" Height="40" Background="White" HorizontalAlignment="Right">
+            </TextBlock>
 
             
             <Rectangle Fill="White" Grid.Row="1"/>
             <Grid Grid.Row="1">
                 <Grid.RowDefinitions>
                     <RowDefinition/>
-                    <RowDefinition MinHeight="210"/>
+                    <RowDefinition Height="210"/>
                 </Grid.RowDefinitions>
                 <Border Grid.Row="0" BorderBrush="#CCC" BorderThickness="1" CornerRadius="6" Padding="2">
                     <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                         
-                    <TextBlock x:Name="CallTranscricpt"
-                       TextWrapping="Wrap"
-                       Padding="10"
-                       FontSize="14"
-                       Text="Nan"/>
+                    <TextBlock x:Name="CallTranscricpt"              
+                               TextWrapping="Wrap"
+                               Padding="10"
+                               FontSize="14"
+                               Text="Nan"/>
                         
                     </ScrollViewer>
                 </Border>

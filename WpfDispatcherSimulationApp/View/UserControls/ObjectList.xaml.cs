@@ -29,6 +29,7 @@ namespace WpfDispatcherSimulationApp.View.UserControls
 
         public void addNewObject(SelectableListObject selectableListObject)
         {
+            
             Stackpanel_list.Children.Add(selectableListObject);
         }
     }
