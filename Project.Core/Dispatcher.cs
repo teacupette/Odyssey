@@ -4,11 +4,17 @@ namespace Project.Core;
 //Also i cant't really do much much i think because there is not a lot to base the class off of
 public class Dispatcher : IDispatcher
 {
-    //public int maxIncidentsAtOnce = 10; // NOT NEEDED ANYMORE BECAUSE OF STRING LIST//max incidents at once, could be changed to a variable that is set in the constructor
-    //private string[] incidents = new Incident[maxIncidentsAtOnce]; //NOT NEEDED ANYMORE BECAUSE OF STRING LIST 
+    //public int maxIncidentsAtOnce = 10;
+    //
+    // NOT NEEDED ANYMORE BECAUSE OF STRING LIST
+    //
+    //max incidents at once, could be changed to a variable that is set in the constructor
+    //private string[] incidents = new Incident[maxIncidentsAtOnce];
+    //
+    //NOT NEEDED ANYMORE BECAUSE OF STRING LIST 
     private List<Incident> incidents = new List<Incident>(); //array for all the incidents; new variable for max incidents 
     //at once which could originate in the incident class itself
-    public List<Incident> showIncident  //here to show all incidents and their data
+    public List<Incident> getIncidents  //here to show all incidents and their data
     {
         get {return incidents;}
         set {incidents = value;}
