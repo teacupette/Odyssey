@@ -4,6 +4,7 @@ namespace Project.Core;
 public class EmergencyUnit : MapObject
 {
     [JsonInclude] private int EmergencyUnitID;
+    [JsonInclude] private string name;
     [JsonInclude] private EmergencyUnitType type;
 
     [JsonInclude] private int homeStation;
@@ -13,9 +14,10 @@ public class EmergencyUnit : MapObject
     private Incident? AssignedIncident;
 
     //methods to be implemented
-    public EmergencyUnit(int EmergencyUnitID, EmergencyUnitType type, int homeStation, AvailabilityStatus status, int[] position) : base(position)
+    public EmergencyUnit(int EmergencyUnitID, string name, EmergencyUnitType type, int homeStation, AvailabilityStatus status, int[] position) : base(position)
     {
         this.EmergencyUnitID = EmergencyUnitID;
+        this.name = name;
         this.type = type;
         this.homeStation = homeStation;
         this.status = status;

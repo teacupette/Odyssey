@@ -8,16 +8,16 @@ using System.Net.NetworkInformation;
 //either the programm checks if something is correct or it just set the attributes with the values choosen by the player
 
 // D_IncidentCreator.MakeEmergencyUnitJson(
-//     [new EmergencyUnit(1, EmergencyUnitType.Ambulance, 1, AvailabilityStatus.Available, [1,1]),
-//     new EmergencyUnit(2, EmergencyUnitType.Ambulance, 1, AvailabilityStatus.Available, [1,10]),
-//     new EmergencyUnit(3, EmergencyUnitType.Firetruck, 1, AvailabilityStatus.Available, [100,12]),
-//     new EmergencyUnit(4, EmergencyUnitType.Firetruck, 1, AvailabilityStatus.Available, [1,13]),
-//     new EmergencyUnit(5, EmergencyUnitType.FiretruckLadder, 1, AvailabilityStatus.Available, [1,1]),
-//     new EmergencyUnit(6, EmergencyUnitType.FiretruckLadder, 1, AvailabilityStatus.Available, [1,1]),
-//     new EmergencyUnit(7, EmergencyUnitType.FiretruckTraffic, 1, AvailabilityStatus.Available, [1,1]),
-//     new EmergencyUnit(8, EmergencyUnitType.FiretruckTraffic, 1, AvailabilityStatus.Available, [1,1]),
-//     new EmergencyUnit(9, EmergencyUnitType.PoliceCar, 1, AvailabilityStatus.Available, [1,1]),
-//     new EmergencyUnit(10, EmergencyUnitType.PoliceCar, 1, AvailabilityStatus.Available, [1,1])]
+//     [new EmergencyUnit(1,"Ambulance-FJ47",EmergencyUnitType.Ambulance, 1, AvailabilityStatus.Available, [1,1]),
+//     new EmergencyUnit(2,"Ambulance-CI90", EmergencyUnitType.Ambulance, 1, AvailabilityStatus.Available, [1,10]),
+//     new EmergencyUnit(3,"Firetruck-RX26", EmergencyUnitType.Firetruck, 1, AvailabilityStatus.Available, [100,12]),
+//     new EmergencyUnit(4,"Firetruck-BO87", EmergencyUnitType.Firetruck, 1, AvailabilityStatus.Available, [1,13]),
+//     new EmergencyUnit(5,"Firetruck-LP55", EmergencyUnitType.FiretruckLadder, 1, AvailabilityStatus.Available, [1,1]),
+//     new EmergencyUnit(6,"Firetruck-LJ31", EmergencyUnitType.FiretruckLadder, 1, AvailabilityStatus.Available, [1,1]),
+//     new EmergencyUnit(7,"Firetruck-TH05", EmergencyUnitType.FiretruckTraffic, 1, AvailabilityStatus.Available, [1,1]),
+//     new EmergencyUnit(8,"Firetruck-TK62", EmergencyUnitType.FiretruckTraffic, 1, AvailabilityStatus.Available, [1,1]),
+//     new EmergencyUnit(9,"Squadcar-YV54", EmergencyUnitType.PoliceCar, 1, AvailabilityStatus.Available, [1,1]),
+//     new EmergencyUnit(10,"Squadcar-GA77", EmergencyUnitType.PoliceCar, 1, AvailabilityStatus.Available, [1,1])]
 // );
 
 // tests.EUTest(2);
@@ -42,7 +42,8 @@ using System.Net.NetworkInformation;
 //     new Incident(17, "Unattended bag at the Sønderborg train station", IncidentType.Police, IncidentStatus.Active, IncidentPriority.Medium,"Operator: \"112, what's your emergency?\"\nCaller: \"There's an unattended bag left outside the train station entrance, it's been sitting there for a while.\"\nOperator: \"What's the exact location, and your phone number in case we get cut off?\"\nCaller: \"The main entrance of Sønderborg train station. My number is—\" (gives number)\nOperator: \"Did you see anyone leave it there, or does it look suspicious in any way?\"\nCaller: \"No, I didn't see who left it, but it's been there at least twenty minutes and no one's claimed it.\"\nOperator: \"Is the area around it still busy with people?\"\nCaller: \"Yes, people are walking right past it.\"\nOperator: \"What's your name?\"\nCaller: \"Martin Bruhn, station staff member.\"\nOperator: \"Please keep people away from the bag if you can do so calmly, and don't touch or open it yourself. We are sending officers to assess it now.\"", "", [1,1])
 //     ]
 // );
-tests.ITest(2);
+
+//tests.ITest(2);
 
 Console.WriteLine("Start? PRESS ENTER TO START");
 //c string? line;
