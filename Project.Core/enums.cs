@@ -28,15 +28,13 @@ public enum IncidentStatus
     Active,
     Completed
 }
-
 public enum IncidentType
 {   
     Medical,
     Fire,
-    FireLadder,
-    FireTraffic,
     Police
 }
+
 public enum StationType
 {
     Hospital,
