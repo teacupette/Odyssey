@@ -29,8 +29,7 @@
             <Menu Background="LightGray" HorizontalAlignment="Left">
                 <MenuItem   Height="40" Header="Exit" FontSize="26" Background="White" Click="Exit_Click"/>
             </Menu>
-            <TextBlock x:Name="SelectedIncidentMenuText" Text="" Padding="5,0,5,0"  FontSize="26" Height="40" Background="White" HorizontalAlignment="Right">
-            </TextBlock>
+            <TextBlock x:Name="SelectedIncidentMenuText" Padding="5,0,5,0"  FontSize="26" Height="40" Background="White" HorizontalAlignment="Right"></TextBlock>
 
             
             <Rectangle Fill="White" Grid.Row="1"/>

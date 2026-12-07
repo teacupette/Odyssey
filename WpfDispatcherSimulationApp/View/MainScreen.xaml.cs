@@ -1,7 +1,7 @@
-﻿using System.Windows;
+﻿using Project.Core;
+using System.Windows;
 using System.Windows.Controls;
-using Project.Core;
-
+using System.Windows.Data;
 using WpfDispatcherSimulationApp.View.UserControls;
 
 namespace WpfDispatcherSimulationApp.View
@@ -19,7 +19,10 @@ namespace WpfDispatcherSimulationApp.View
         {
             InitializeComponent();
 
-            SelectableListObjectUniq<Incident>.setObjectViewer(new(SelectedIncidentMenuText));
+            var incidentViewer = new SelectedObjectView(SelectedIncidentMenuText);
+            incidentViewer.SelectedIncidentTextChanged += SelectedIncidentChanged;
+
+            SelectableListObjectUniq<Incident>.setObjectViewer(incidentViewer);
             SelectableListObjectUniq<Station>.setObjectViewer(objectView);
             SelectableListObjectUniq<EmergencyUnit>.setObjectViewer(objectView);
 
@@ -42,10 +45,17 @@ namespace WpfDispatcherSimulationApp.View
             UnitList.addNewObject(new SelectableListObjectUniq<EmergencyUnit>("Ambulance 2", "ambulance.png"));
             UnitList.addNewObject(new SelectableListObjectUniq<EmergencyUnit>("Ambulance 3", "ambulance.png"));
 
-
+            
             CallTranscricpt.Text = "Operator: “112, what’s your emergency?” \r\n    • Caller: “My shop’s fire alarm has gone off. The address is Perlegade 67.” \r\n    • Operator: “What’s your phone number, in case we get cut off?” \r\n    • Operator: “Are you at the shop now, or is anyone there?” \r\n    • Caller: “No, I’m at home, far away. I just got an alarm notification on my phone.” \r\n    • Operator: “Do you know of any smoke, fire, or smell, or has anyone nearby reported anything?” \r\n    • Caller: “No, I only know the alarm has been triggered.” \r\n    • Operator: “Is the building more than one floor, and is it connected to other buildings or homes?” \r\n    • Caller: “No, only ground floor, and it stands alone.” \r\n    • Operator: “What’s the name of the shop, and your name?” \r\n    • Caller: “Alberts Bageri. Albert Mikkelsen.” \r\n    • Operator: “Is there anything dangerous inside, like gas, ovens that might be on, or other hazards?” \r\n    • Caller: “There are gas ovens, but they should be off at night.” \r\n    • Operator: “Has this alarm gone off falsely before?” \r\n    • Caller: “No, definitely not.” \r\n    • Operator: “Can the fire service access the building, or does someone need to bring a key?” \r\n    • Caller: “There’s a key box by the front door. I can also drive over.” \r\n    • Operator: “Please don’t go inside if you arrive before us. Wait outside and stay reachable on this number. We are sending help now.”";
         }
 
+
+
+        private void SelectedIncidentChanged(object? sender, EventArgs e)
+        {
+            IncidentList.addNewObject(new SelectableListObjectUniq<Incident>("Incident 6", "fire_icon.png"));
+        }
+        
         private void ScaleMap_Click(object sender, RoutedEventArgs e)
         {
             mapDisplay.ScaleMap();
@@ -55,6 +65,16 @@ namespace WpfDispatcherSimulationApp.View
         {
             ExitPressed?.Invoke(this, new RoutedEventArgs());
         }
+
+
+
+
+
+
+
+
+
+
 
 
 

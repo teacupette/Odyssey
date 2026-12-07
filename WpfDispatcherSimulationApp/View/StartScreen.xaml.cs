@@ -27,6 +27,7 @@ namespace WpfDispatcherSimulationApp.View
         private void Start_Click(object sender, RoutedEventArgs e)
         {
             StartPressed?.Invoke(this, new RoutedEventArgs());
+            
         }
     }
 }

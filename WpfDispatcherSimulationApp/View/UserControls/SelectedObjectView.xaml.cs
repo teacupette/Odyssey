@@ -17,15 +17,21 @@ namespace WpfDispatcherSimulationApp.View.UserControls
 {
     public partial class SelectedObjectView : UserControl
     {
+        //Incident Handling
+        public event EventHandler? SelectedIncidentTextChanged;
+        TextBlock? textBlock;
+
+        //Importent Station and Unit Handling
         SelectableListObject? oldSelectedObject;
-        TextBlock? textBlock; 
 
 
         public SelectedObjectView()
         {
             InitializeComponent();
         }
-            
+
+
+        //Constructor for Incidents viewer
         public SelectedObjectView(TextBlock textBlock)
         {
             InitializeComponent();
@@ -35,12 +41,18 @@ namespace WpfDispatcherSimulationApp.View.UserControls
 
         public void selectObject(SelectableListObject currentSelectedObject)
         {
+            if (oldSelectedObject == currentSelectedObject) return;
             if (oldSelectedObject != null && oldSelectedObject != currentSelectedObject) oldSelectedObject.unselect();
             nonselected_Text.Visibility = Visibility.Hidden;
 
             icon.Source = currentSelectedObject.icon.Source;
 
-            if (textBlock != null) textBlock.Text = currentSelectedObject.unitname.Text;
+            if (textBlock != null){
+                textBlock.Text = currentSelectedObject.unitname.Text;
+                SelectedIncidentTextChanged?.Invoke(currentSelectedObject, EventArgs.Empty);
+            }
+            
+
             objectName.Text = currentSelectedObject.unitname.Text;
 
             oldSelectedObject = currentSelectedObject;
