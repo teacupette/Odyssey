@@ -15,5 +15,10 @@ static class tests
         Console.WriteLine(D_IncidentFetcher.GetIncident(ID).getIncidentStatus());
         Console.WriteLine(D_IncidentFetcher.GetIncident(ID).getIncidentType());
     }
+    public static void STest(int ID)
+    {
+        Console.WriteLine(D_StationFetcher.GetStation(ID).getStationID());
+        Console.WriteLine(D_StationFetcher.GetStation(ID).getUnitIDs());
+    }
 }
 

@@ -7,18 +7,18 @@ using System.Net.NetworkInformation;
 
 //either the programm checks if something is correct or it just set the attributes with the values choosen by the player
 
-// D_IncidentCreator.MakeEmergencyUnitJson(
-//     [new EmergencyUnit(1,"Ambulance-FJ47",EmergencyUnitType.Ambulance, 1, AvailabilityStatus.Available, [1,1]),
-//     new EmergencyUnit(2,"Ambulance-CI90", EmergencyUnitType.Ambulance, 1, AvailabilityStatus.Available, [1,10]),
-//     new EmergencyUnit(3,"Firetruck-RX26", EmergencyUnitType.Firetruck, 1, AvailabilityStatus.Available, [100,12]),
-//     new EmergencyUnit(4,"Firetruck-BO87", EmergencyUnitType.Firetruck, 1, AvailabilityStatus.Available, [1,13]),
-//     new EmergencyUnit(5,"Firetruck-LP55", EmergencyUnitType.FiretruckLadder, 1, AvailabilityStatus.Available, [1,1]),
-//     new EmergencyUnit(6,"Firetruck-LJ31", EmergencyUnitType.FiretruckLadder, 1, AvailabilityStatus.Available, [1,1]),
-//     new EmergencyUnit(7,"Firetruck-TH05", EmergencyUnitType.FiretruckTraffic, 1, AvailabilityStatus.Available, [1,1]),
-//     new EmergencyUnit(8,"Firetruck-TK62", EmergencyUnitType.FiretruckTraffic, 1, AvailabilityStatus.Available, [1,1]),
-//     new EmergencyUnit(9,"Squadcar-YV54", EmergencyUnitType.PoliceCar, 1, AvailabilityStatus.Available, [1,1]),
-//     new EmergencyUnit(10,"Squadcar-GA77", EmergencyUnitType.PoliceCar, 1, AvailabilityStatus.Available, [1,1])]
-// );
+D_IncidentCreator.MakeEmergencyUnitJson(
+    [new EmergencyUnit(1,"Ambulance-FJ47",EmergencyUnitType.Ambulance, 1, AvailabilityStatus.Available, [1,1]),
+    new EmergencyUnit(2,"Ambulance-CI90", EmergencyUnitType.Ambulance, 1, AvailabilityStatus.Available, [1,10]),
+    new EmergencyUnit(3,"Firetruck-RX26", EmergencyUnitType.Firetruck, 1, AvailabilityStatus.Available, [100,12]),
+    new EmergencyUnit(4,"Firetruck-BO87", EmergencyUnitType.Firetruck, 1, AvailabilityStatus.Available, [1,13]),
+    new EmergencyUnit(5,"Firetruck-LP55", EmergencyUnitType.FiretruckLadder, 1, AvailabilityStatus.Available, [1,1]),
+    new EmergencyUnit(6,"Firetruck-LJ31", EmergencyUnitType.FiretruckLadder, 1, AvailabilityStatus.Available, [1,1]),
+    new EmergencyUnit(7,"Firetruck-TH05", EmergencyUnitType.FiretruckTraffic, 1, AvailabilityStatus.Available, [1,1]),
+    new EmergencyUnit(8,"Firetruck-TK62", EmergencyUnitType.FiretruckTraffic, 1, AvailabilityStatus.Available, [1,1]),
+    new EmergencyUnit(9,"Squadcar-YV54", EmergencyUnitType.PoliceCar, 1, AvailabilityStatus.Available, [1,1]),
+    new EmergencyUnit(10,"Squadcar-GA77", EmergencyUnitType.PoliceCar, 1, AvailabilityStatus.Available, [1,1])]
+);
 
 // tests.EUTest(2);
 
@@ -44,6 +44,14 @@ using System.Net.NetworkInformation;
 // );
 
 //tests.ITest(2);
+
+// D_IncidentCreator.MakeStationJson(
+// [new Station(1,"Hospital", new List<int>{1,2}, StationType.Hospital, 2, [1,1]),
+// new Station(2,"Fire Station", new List<int>{3,4,5,6,7,8}, StationType.FireStation, 6, [1,1]),
+// new Station(3,"Police Station", new List<int>{9,10}, StationType.PoliceStation, 2, [1,1])
+// ]);
+
+tests.STest(2);
 
 Console.WriteLine("Start? PRESS ENTER TO START");
 //c string? line;
