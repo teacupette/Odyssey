@@ -6,8 +6,8 @@ public class DataIncident : DataObject
     //private IncidentType incidentType;
     //private IncidentStatus incidentStatus;
     //private IncidentPriority incidentPriority;
-    private string call;
-    private string description;
+    public string call { get; private set; }
+    public string description { get; private set; }
     public DataIncident(int ID, string name, int[] position, string call, string description) : base(ID,name,position)
     {
         this.call = call;

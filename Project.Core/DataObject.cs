@@ -1,8 +1,8 @@
 public class DataObject
 {
-    protected int ID;
-    protected string name;
-    protected int[] position;
+    public int ID { get; protected set; }
+    public string name { get; protected set; }
+    public int[] position { get; protected set; }
     public DataObject(int ID, string name, int[] position)
     {
         this.ID = ID;

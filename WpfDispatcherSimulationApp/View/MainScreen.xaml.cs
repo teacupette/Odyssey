@@ -9,7 +9,7 @@ namespace WpfDispatcherSimulationApp.View
     /// <summary>
     /// Interaction logic for MainScreen.xaml
     /// </summary>
-    public partial class MainScreen : UserControl, IDispatcher
+    public partial class MainScreen : UserControl
     {
         public event RoutedEventHandler? ExitPressed;
 
@@ -22,10 +22,10 @@ namespace WpfDispatcherSimulationApp.View
             var incidentViewer = new SelectedObjectView(SelectedIncidentMenuText);
             incidentViewer.SelectedIncidentTextChanged += SelectedIncidentChanged;
 
-            SelectableListObjectUniq<Incident>.setObjectViewer(incidentViewer);
-            SelectableListObjectUniq<Station>.setObjectViewer(objectView);
-            SelectableListObjectUniq<EmergencyUnit>.setObjectViewer(objectView);
-
+            SelectableListObjectUniq<DataIncident>.setObjectViewer(incidentViewer);
+            SelectableListObjectUniq<DataStation>.setObjectViewer(objectView);
+            SelectableListObjectUniq<DataEmergencyUnit>.setObjectViewer(objectView);
+            /*
             IncidentList.addNewObject(new SelectableListObjectUniq<Incident>("Incident 1", "fire_icon.png"));
             IncidentList.addNewObject(new SelectableListObjectUniq<Incident>("Incident 2", "fire_icon.png"));
             IncidentList.addNewObject(new SelectableListObjectUniq<Incident>("Incident 3", "fire_icon.png"));
@@ -43,17 +43,36 @@ namespace WpfDispatcherSimulationApp.View
             UnitList.addNewObject(new SelectableListObjectUniq<EmergencyUnit>("FireTruck 6", "fire_truck_16x16.png"));
             UnitList.addNewObject(new SelectableListObjectUniq<EmergencyUnit>("Ambulance 1", "ambulance.png"));
             UnitList.addNewObject(new SelectableListObjectUniq<EmergencyUnit>("Ambulance 2", "ambulance.png"));
-            UnitList.addNewObject(new SelectableListObjectUniq<EmergencyUnit>("Ambulance 3", "ambulance.png"));
+            UnitList.addNewObject(new SelectableListObjectUniq<EmergencyUnit>("Ambulance 3", "ambulance.png"));*/
+            LoadDataToList(new DataIncident(1, "Incident 1", [1, 3], "Call dadwagwaq", ""));
+            LoadDataToList(new DataIncident(1, "Incident 131", [1, 3], "Call dadwagwaq", ""));
+            LoadDataToList(new DataIncident(1, "Incident 1315", [1, 3], "Call dadwagwaq", ""));
 
-            
+
             CallTranscricpt.Text = "Operator: “112, what’s your emergency?” \r\n    • Caller: “My shop’s fire alarm has gone off. The address is Perlegade 67.” \r\n    • Operator: “What’s your phone number, in case we get cut off?” \r\n    • Operator: “Are you at the shop now, or is anyone there?” \r\n    • Caller: “No, I’m at home, far away. I just got an alarm notification on my phone.” \r\n    • Operator: “Do you know of any smoke, fire, or smell, or has anyone nearby reported anything?” \r\n    • Caller: “No, I only know the alarm has been triggered.” \r\n    • Operator: “Is the building more than one floor, and is it connected to other buildings or homes?” \r\n    • Caller: “No, only ground floor, and it stands alone.” \r\n    • Operator: “What’s the name of the shop, and your name?” \r\n    • Caller: “Alberts Bageri. Albert Mikkelsen.” \r\n    • Operator: “Is there anything dangerous inside, like gas, ovens that might be on, or other hazards?” \r\n    • Caller: “There are gas ovens, but they should be off at night.” \r\n    • Operator: “Has this alarm gone off falsely before?” \r\n    • Caller: “No, definitely not.” \r\n    • Operator: “Can the fire service access the building, or does someone need to bring a key?” \r\n    • Caller: “There’s a key box by the front door. I can also drive over.” \r\n    • Operator: “Please don’t go inside if you arrive before us. Wait outside and stay reachable on this number. We are sending help now.”";
         }
 
-
+        private void LoadDataToList(DataObject data)
+        {
+            switch (data)
+            {
+                case DataIncident incidentData: 
+                    IncidentList.addNewObject(new SelectableListObjectUniq<DataIncident>(incidentData, "fire_icon.png")); //missing Incident Textrure System
+                    break;
+                case DataEmergencyUnit emergencyUnitData: 
+                    StationList.addNewObject(new SelectableListObjectUniq<DataEmergencyUnit>(emergencyUnitData, AssetTranslator.getAssetPath(emergencyUnitData.emergencyUnitType)));                   
+                    break;
+                case DataStation stationData: 
+                    IncidentList.addNewObject(new SelectableListObjectUniq<DataStation>(stationData, AssetTranslator.getAssetPath(stationData.stationType))); 
+                    break;
+                default:
+                    throw new Exception("Unknowen Data Object");
+            }
+        }
 
         private void SelectedIncidentChanged(object? sender, EventArgs e)
         {
-            IncidentList.addNewObject(new SelectableListObjectUniq<Incident>("Incident 6", "fire_icon.png"));
+
         }
         
         private void ScaleMap_Click(object sender, RoutedEventArgs e)
@@ -73,39 +92,6 @@ namespace WpfDispatcherSimulationApp.View
 
 
 
-
-
-
-
-
-        public void RegisterNewIncident(Incident incident)
-        {
-            dispatcher.RegisterNewIncident(incident);
-        }
-        public void ViewIncident()
-        {
-            dispatcher.ViewIncident();
-        }
-        public void SelectIncident(Incident incident)
-        {
-            dispatcher.SelectIncident(incident);
-        }
-        public void UpdateIncidentStatus(IncidentStatus status)
-        {
-            dispatcher.UpdateIncidentStatus(status);
-        }
-        public void UpdatePriorityLevel(IncidentPriority priority)
-        {
-            dispatcher.UpdatePriorityLevel(priority);
-        }
-        public void AssignPriorityLevels(Incident incident, IncidentPriority priority)
-        {
-            dispatcher.AssignPriorityLevels(incident, priority);
-        }
-        public void AllocateUnits(EmergencyUnit unit)
-        {
-            dispatcher.AllocateUnits(unit);
-        }
 
     }
 }

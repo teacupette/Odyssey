@@ -1,5 +1,6 @@
 ﻿using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Documents;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 
@@ -14,9 +15,8 @@ namespace WpfDispatcherSimulationApp.View.UserControls
     {
         private static SelectedObjectView? selectedObjectViewer;
 
-        public SelectableListObjectUniq(string name, string iconPath) : base(name, iconPath, selectedObjectViewer)
+        public SelectableListObjectUniq(DataObject data, string iconPath) : base(data, iconPath, selectedObjectViewer!)
         {
-
         }
 
         public static void setObjectViewer(SelectedObjectView ObjectViewer)
@@ -32,10 +32,10 @@ namespace WpfDispatcherSimulationApp.View.UserControls
         private SelectedObjectView selectedObjectViewer;
 
 
-        public SelectableListObject(string name, string iconPath, SelectedObjectView selectedObjectViewer)
+        public SelectableListObject(DataObject data, string iconPath, SelectedObjectView selectedObjectViewer)
         {
             InitializeComponent();
-            unitname.Text = name;
+            unitname.Text = data.name;
             this.selectedObjectViewer = selectedObjectViewer;
             changeIcon(iconPath);
         }
