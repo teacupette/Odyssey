@@ -1,17 +1,10 @@
 namespace Project.Core;
 //Dispatcher class
-//Wouldn't there have to be an array to store all the incdients that are registered?
-//Also i cant't really do much much i think because there is not a lot to base the class off of
-public class Dispatcher : IDispatcher
+
+public class Dispatcher
 {
-    //public int maxIncidentsAtOnce = 10;
-    //
-    // NOT NEEDED ANYMORE BECAUSE OF STRING LIST
-    //
-    //max incidents at once, could be changed to a variable that is set in the constructor
-    //private string[] incidents = new Incident[maxIncidentsAtOnce];
-    //
-    //NOT NEEDED ANYMORE BECAUSE OF STRING LIST 
+    
+    
     private List<Incident> incidents = new List<Incident>(); //array for all the incidents; new variable for max incidents 
     //at once which could originate in the incident class itself
     public List<Incident> getIncidents  //here to show all incidents and their data
@@ -30,7 +23,7 @@ public class Dispatcher : IDispatcher
 
     public void RegisterNewIncident(Incident incident)
     {
-        incidents.Add(incident); //this is just a test, will have to be changed to a more dynamic way of adding incidents
+        incidents.Add(incident); 
     }
 
     public void ViewIncident() //this should have an input something like selectedIncident or something in the future but rn it should give back all information of the incident
