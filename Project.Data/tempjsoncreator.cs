@@ -9,7 +9,7 @@ public static class D_IncidentCreator
     // Note: If multiple EmergencyUnit objects have the same ID, the one that is first in the .json will be returned
     // ------------------------------------------------------------------------
     static string filename = "../Project.Data/data/emergencyUnitData.json";
-    public static void MakeJson(Incident[] incidents)
+    public static void MakeJson(EmergencyUnit[] incidents)
     {
         string jsonString = JsonSerializer.Serialize(incidents);
         File.WriteAllText(filename, jsonString);

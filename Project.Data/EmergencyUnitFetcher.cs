@@ -12,8 +12,10 @@ public static class D_EmergencyUnitFetcher
     public static EmergencyUnit GetEmergencyUnit(int EmergencyUnitID)
     {
         if (!File.Exists(filename)) { throw new JsonDNEException(filename + " doesn't exist"); }
+        
+        string EUData = File.ReadAllText(filename);
 
-        EmergencyUnit[]? emergencyUnits = JsonSerializer.Deserialize<EmergencyUnit[]>(filename);
+        EmergencyUnit[]? emergencyUnits = JsonSerializer.Deserialize<EmergencyUnit[]>(EUData);
 
         if (emergencyUnits == null) { throw new NullJsonException(filename + " is null and was referenced"); }
 

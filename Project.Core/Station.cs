@@ -8,7 +8,7 @@ public class Station : MapObject
     [JsonInclude] private StationType type;
     [JsonInclude] private int capacity;
 
-    public Station(List<int> assignedUnitIDs, StationType type, int capacity, (int, int) position) : base(position)
+    public Station(List<int> assignedUnitIDs, StationType type, int capacity, int[] position) : base(position)
     {
         this.assignedUnitIDs = assignedUnitIDs;
         this.type = type;

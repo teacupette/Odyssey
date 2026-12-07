@@ -7,7 +7,18 @@ using System.Net.NetworkInformation;
 
 //either the programm checks if something is correct or it just set the attributes with the values choosen by the player
 
-tests.EUTest();
+// D_IncidentCreator.MakeJson(
+//     [new EmergencyUnit(1, EmergencyUnitType.Ambulance, 1, AvailabilityStatus.Available, [1,1]),
+//     new EmergencyUnit(2, EmergencyUnitType.Ambulance, 1, AvailabilityStatus.Available, [1,10]),
+//     new EmergencyUnit(3, EmergencyUnitType.Firetruck, 1, AvailabilityStatus.Available, [100,12]),
+//     new EmergencyUnit(4, EmergencyUnitType.Firetruck, 1, AvailabilityStatus.Available, [1,13]),
+//     new EmergencyUnit(5, EmergencyUnitType.FiretruckLadder, 1, AvailabilityStatus.Available, [1,1]),
+//     new EmergencyUnit(6, EmergencyUnitType.FiretruckLadder, 1, AvailabilityStatus.Available, [1,1]),
+//     new EmergencyUnit(7, EmergencyUnitType.FiretruckTraffic, 1, AvailabilityStatus.Available, [1,1]),
+//     new EmergencyUnit(8, EmergencyUnitType.FiretruckTraffic, 1, AvailabilityStatus.Available, [1,1]),
+//     new EmergencyUnit(9, EmergencyUnitType.PoliceCar, 1, AvailabilityStatus.Available, [1,1]),
+//     new EmergencyUnit(10, EmergencyUnitType.PoliceCar, 1, AvailabilityStatus.Available, [1,1])]
+// );
 
 
 Console.WriteLine("Start? PRESS ENTER TO START");
@@ -23,9 +34,9 @@ Dispatcher dispatcher = new Dispatcher(1, "Test");
 //EmergencyUnit policecar1 = new EmergencyUnit(EmergencyUnitType.PoliceCar, StationType.PoliceStation, AvailabilityStatus.Available,(0,0));
 
 //Station station1 = new Station(new List<EmergencyUnit> {policecar1}, StationType.PoliceStation, 3, (0,0));
-Incident incident1 = new Incident(IncidentType.Police, IncidentStatus.Active, IncidentPriority.Low, description: "" , (1, 0));
-Incident incident2 = new Incident(IncidentType.Fire, IncidentStatus.Active, IncidentPriority.High, description: "", (1,4));
-Incident incident3 = new Incident(IncidentType.Medical, IncidentStatus.Active, IncidentPriority.Medium, description: "", (3,2));
+Incident incident1 = new Incident(IncidentType.Police, IncidentStatus.Active, IncidentPriority.Low, description: "" , [1, 0]);
+Incident incident2 = new Incident(IncidentType.Fire, IncidentStatus.Active, IncidentPriority.High, description: "", [1,4]);
+Incident incident3 = new Incident(IncidentType.Medical, IncidentStatus.Active, IncidentPriority.Medium, description: "", [3,2]);
 
 
 dispatcher.RegisterNewIncident(incident1);

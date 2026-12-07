@@ -12,7 +12,7 @@ public class Incident : MapObject
     [JsonInclude] private List<EmergencyUnit> unitAssignement = new List<EmergencyUnit>();
     [JsonInclude] private string description { get; set; } = String.Empty; //input by user
 
-    public Incident(IncidentType type, IncidentStatus status, IncidentPriority priority, string description, (int, int) position) : base(position)
+    public Incident(IncidentType type, IncidentStatus status, IncidentPriority priority, string description, int[] position) : base(position)
     {
         this.type = type;
         this.status = status;

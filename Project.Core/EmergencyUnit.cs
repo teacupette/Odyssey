@@ -13,12 +13,13 @@ public class EmergencyUnit : MapObject
     private Incident? AssignedIncident;
 
     //methods to be implemented
-    public EmergencyUnit(int EmergencyUnitID, EmergencyUnitType type, int homeStation, AvailabilityStatus status, (int, int) position) : base(position)
+    public EmergencyUnit(int EmergencyUnitID, EmergencyUnitType type, int homeStation, AvailabilityStatus status, int[] position) : base(position)
     {
         this.EmergencyUnitID = EmergencyUnitID;
         this.type = type;
         this.homeStation = homeStation;
         this.status = status;
+        this.position = position;
     }
 
     public Incident getAssignedIncident()
