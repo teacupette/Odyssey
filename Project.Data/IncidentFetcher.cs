@@ -2,18 +2,20 @@ using System.Text.Json;
 using Project.Core;
 namespace Project.Data;
 
-public class D_IncidentFetcher
+public static class D_IncidentFetcher
 {
     // ------------------------------------------------------------------------
     // The D_IncidentFetcher class serves to return Incident objects by their IncidentID (which is stored in the .json)
     // Note: If multiple Incident objects have the same ID, the one that is first in the .json will be returned
     // ------------------------------------------------------------------------
-    string filename = "incidentData.json";
-    public Incident GetIncident(int IncidentID)
+    static string filename = "../Project.Data/data/incidentData.json";
+    public static Incident GetIncident(int IncidentID)
     {
         if (!File.Exists(filename)) { throw new JsonDNEException(filename + " doesn't exist"); }
 
-        Incident[]? incidents = JsonSerializer.Deserialize<Incident[]>(filename);
+        string IData = File.ReadAllText(filename);
+
+        Incident[]? incidents = JsonSerializer.Deserialize<Incident[]>(IData);
 
         if (incidents == null) { throw new NullJsonException(filename + " is null and was referenced"); }
 
