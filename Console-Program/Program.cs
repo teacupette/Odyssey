@@ -20,6 +20,7 @@ using System.Net.NetworkInformation;
 //     new EmergencyUnit(10, EmergencyUnitType.PoliceCar, 1, AvailabilityStatus.Available, [1,1])]
 // );
 
+// tests.EUTest(2);
 
 Console.WriteLine("Start? PRESS ENTER TO START");
 //c string? line;

@@ -23,6 +23,6 @@ public static class D_EmergencyUnitFetcher
         {
             if (Current.getUnitId() == EmergencyUnitID) { return Current; }
         }
-        throw new InvalidIDException(filename + " doesn't contain an Incident with the requested ID");
+        throw new InvalidIDException(filename + " doesn't contain an Emergency with the requested ID");
     }
 }
