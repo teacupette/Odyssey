@@ -3,25 +3,14 @@ namespace Project.Core;
 
 public class EmergencyUnit : MapObject
 {
-    [JsonInclude] private int EmergencyUnitID;
-    [JsonInclude] private string name;
-    [JsonInclude] private EmergencyUnitType type;
-
-    [JsonInclude] private int homeStation;
-
-    [JsonInclude] private AvailabilityStatus status;
+    [JsonInclude] private DataEmergencyUnit dataEmergencyUnit;
 
     private Incident? AssignedIncident;
 
     //methods to be implemented
-    public EmergencyUnit(int EmergencyUnitID, string name, EmergencyUnitType type, int homeStation, AvailabilityStatus status, int[] position) : base(position)
+    public EmergencyUnit(DataEmergencyUnit dataEmergencyUnit) : base(dataEmergencyUnit.position)
     {
-        this.EmergencyUnitID = EmergencyUnitID;
-        this.name = name;
-        this.type = type;
-        this.homeStation = homeStation;
-        this.status = status;
-        this.position = position;
+        this.dataEmergencyUnit = dataEmergencyUnit;
     }
 
     public Incident getAssignedIncident()
@@ -36,19 +25,19 @@ public class EmergencyUnit : MapObject
 
     public AvailabilityStatus GetStatus()
     {
-        return status;
+        return dataEmergencyUnit.status;
     }
     public int getUnitId()
     {
-        return EmergencyUnitID;
+        return dataEmergencyUnit.ID;
     }
     public void setUnitId(int NewID)
     {
-        EmergencyUnitID = NewID;
+        dataEmergencyUnit.setId(NewID);
     }
-    public void SetStatus(AvailabilityStatus status)
+    public void SetStatus(AvailabilityStatus newStatus)
     {
-        this.status = status;
+        dataEmergencyUnit.SetStatus(newStatus);
     }
 
     public void setAssignedIncident(Incident incident)
