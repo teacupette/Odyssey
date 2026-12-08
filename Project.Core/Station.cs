@@ -19,4 +19,9 @@ public class Station : MapObject
     {
         return dataStation.ID;
     }
+
+    public DataStation GetDataStation()
+    {
+        return dataStation;
+    }
 }

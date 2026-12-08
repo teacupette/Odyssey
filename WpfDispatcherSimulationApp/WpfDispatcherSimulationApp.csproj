@@ -13,6 +13,7 @@
     <UseWPF>true</UseWPF>
   </PropertyGroup>
 
+
   <ItemGroup>
     <None Remove="Assets\ambulance.png" />
     <None Remove="Assets\fire_icon.png" />
@@ -50,6 +51,8 @@
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </Resource>
   </ItemGroup>
+
+
 
   <ItemGroup>
     <Folder Include="WpfDispatcherSimulationApp\" />

@@ -19,17 +19,17 @@
 
                     <StackPanel Grid.Column="0" Margin="0,0,5,0">
                         <TextBlock Text="Emergency type" FontWeight="SemiBold"/>
-                        <ComboBox Height="30" SelectedIndex="0">
+                        <ComboBox x:Name="EmergencyTypeComboBox" Height="30" SelectedIndex="0">
                             <ComboBoxItem Content="Choose a type"/>
+                            <ComboBoxItem Content="Medical"/>
                             <ComboBoxItem Content="Fire"/>
                             <ComboBoxItem Content="Police"/>
-                            <ComboBoxItem Content="Medical"/>
                         </ComboBox>
                     </StackPanel>
 
                     <StackPanel Grid.Column="1" Margin="5,0,0,0">
                         <TextBlock Text="Priority" FontWeight="SemiBold"/>
-                        <ComboBox Height="30" SelectedIndex="0">
+                        <ComboBox x:Name="PriorityComboBox" Height="30" SelectedIndex="0">
                             <ComboBoxItem Content="Choose a priority"/>
                             <ComboBoxItem Content="Low"/>
                             <ComboBoxItem Content="Medium"/>
@@ -40,10 +40,10 @@
                 </Grid>
 
                 <TextBlock Text="Description" FontWeight="SemiBold" Margin="0,10,0,0"/>
-                <TextBox Height="40" TextWrapping="Wrap" AcceptsReturn="True"/>
+                <TextBox x:Name="DescriptionTextBox" Height="40" TextWrapping="Wrap" AcceptsReturn="True"/>
 
-                <Button Content="Check answers &amp; save note" Background="#1B5A4E" Foreground="White"
-                 FontWeight="Bold" Padding="10,6" Margin="0,10,0,0" HorizontalAlignment="Left"/>
+                <Button x:Name="CheckAndSaveButton" Content="Check answers &amp; save note" Background="#1B5A4E" Foreground="White"
+                 FontWeight="Bold" Padding="10,6" Margin="0,10,0,0" HorizontalAlignment="Left" Click="SaveNote_Click"/>
             </StackPanel>
         </Border>
 

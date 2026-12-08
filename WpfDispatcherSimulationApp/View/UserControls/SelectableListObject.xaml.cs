@@ -14,9 +14,11 @@ namespace WpfDispatcherSimulationApp.View.UserControls
     public partial class SelectableListObjectUniq<T> : SelectableListObject
     {
         private static SelectedObjectView? selectedObjectViewer;
+        public DataIncident? dataIncident;
 
         public SelectableListObjectUniq(DataObject data, string iconPath) : base(data, iconPath, selectedObjectViewer!)
         {
+            if (data is DataIncident dataIncident) this.dataIncident = dataIncident;
         }
 
         public static void setObjectViewer(SelectedObjectView ObjectViewer)

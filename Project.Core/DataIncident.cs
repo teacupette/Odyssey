@@ -8,10 +8,10 @@ public class DataIncident : DataObject
     //private IncidentStatus incidentStatus;
     //private IncidentPriority incidentPriority;
     [JsonInclude] public string call { get; private set; }
-    [JsonInclude] public string description { get; private set; }
-    [JsonInclude] private IncidentType type { get; set; } //checked by user
-    [JsonInclude] private IncidentStatus status { get; set; } //changed automaticly
-    [JsonInclude] private IncidentPriority priority { get; set; } //checked by user
+    [JsonInclude] public string description { get; set; }
+    public IncidentType? typeGuess { get; set; } //checked by user
+    public IncidentStatus? statusGuess { get; set; } //changed automaticly
+    public IncidentPriority? priorityGuess { get; set; } //checked by user
     
     public DataIncident(int ID, string name, string call, string description, int[] position) : base(ID,name,position)
     {

@@ -4,15 +4,14 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:WpfDispatcherSimulationApp"
-        xmlns:View="clr-namespace:WpfDispatcherSimulationApp.View"
 
         mc:Ignorable="d"
         
         Title="Dispatcher Simulation System (DSS)" Height="600" Width="900" Icon="/Assets/fire_truck_icon.png">
 
     <Grid>
-        <View:StartScreen x:Name="startScreen" StartPressed="startScreen_StartPressed"/>
-        <View:MainScreen x:Name="mainScreen" ExitPressed="mainScreen_ExitPressed"/>
+        <local:StartScreen x:Name="startScreen" StartPressed="startScreen_StartPressed"/>
+        <local:MainScreen x:Name="mainScreen" ExitPressed="mainScreen_ExitPressed"/>
 
 
 

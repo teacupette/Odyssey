@@ -7,7 +7,7 @@ using System.Net.NetworkInformation;
 using System.Runtime.CompilerServices;
 using System.Security;
 
-
+/*
 D_IncidentCreator.MakeEmergencyUnitJson(
     [new EmergencyUnit(new DataEmergencyUnit(1,"Ambulance-FJ47",EmergencyUnitType.Ambulance, 1, AvailabilityStatus.Available, [1,1])),
     new EmergencyUnit(new DataEmergencyUnit(2,"Ambulance-CI90", EmergencyUnitType.Ambulance, 1, AvailabilityStatus.Available, [1,10])),
@@ -53,13 +53,14 @@ tests.ITest(2);
  ]);
 
 tests.STest(2);
+*/
+
 
 //Random Class Object
 Random randomiser = new Random();
 
-
 // START THE WPF MAP THINGY
-/*
+
 
 
 
@@ -171,5 +172,3 @@ double RouteLength(int[] A, int[] B)
 
 
 
-
-*/

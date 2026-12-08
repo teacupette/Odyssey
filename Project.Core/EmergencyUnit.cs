@@ -44,4 +44,9 @@ public class EmergencyUnit : MapObject
     {
         this.AssignedIncident = incident;
     }
+
+    public DataEmergencyUnit GetDataEmergencyUnit()
+    {
+        return dataEmergencyUnit;
+    }
 }

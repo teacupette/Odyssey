@@ -56,4 +56,9 @@ public class Incident : MapObject
     {
         return dataIncident.ID;
     }
+
+    public DataIncident GetDataIncident()
+    {
+        return dataIncident;
+    }
 }

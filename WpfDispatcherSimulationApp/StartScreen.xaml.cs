@@ -11,7 +11,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 
-namespace WpfDispatcherSimulationApp.View
+namespace WpfDispatcherSimulationApp
 {
     /// <summary>
     /// Interaction logic for StartScreen.xaml
