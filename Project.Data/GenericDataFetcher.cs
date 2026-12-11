@@ -4,10 +4,9 @@ namespace Project.Data;
 public static class DataFetcher<T>
 {
     // ------------------------------------------------------------------------
-    // The D_IncidentFetcher class serves to return Incident objects by their IncidentID (which is stored in the .json)
-    // Note: If multiple Incident objects have the same ID, the one that is first in the .json will be returned
+    // The DataFetcher class serves to return a list objects of the type <T> by use of the filename
+    // Note that file has to be a .Json
     // ------------------------------------------------------------------------
-    //static string filename = "../Project.Data/data/incidentData.json";
     public static T[] GetArrayOfTFrom(string filename)
     {
         if (!File.Exists(filename)) { throw new JsonDNEException(filename + " doesn't exist"); }
