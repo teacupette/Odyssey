@@ -1,5 +1,4 @@
 using System.Text.Json;
-using Project.Core;
 namespace Project.Data;
 
 public static class D_StationFetcher
@@ -9,20 +8,16 @@ public static class D_StationFetcher
     // Note: If multiple EmergencyUnit objects have the same ID, the one that is first in the .json will be returned
     // ------------------------------------------------------------------------
     static string filename = "../Project.Data/data/stationData.json";
-    public static Station GetStation(int StationID)
+    public static Object[] GetStation(int StationID)
     {
         if (!File.Exists(filename)) { throw new JsonDNEException(filename + " doesn't exist"); }
         
         string SData = File.ReadAllText(filename);
 
-        Station[]? stations = JsonSerializer.Deserialize<Station[]>(SData);
+        Object[]? stations = JsonSerializer.Deserialize<Object[]>(SData);
 
         if (stations == null) { throw new NullJsonException(filename + " is null and was referenced"); }
 
-        foreach (Station Current in stations)
-        {
-            if (Current.getStationID() == StationID) { return Current; }
-        }
-        throw new InvalidIDException(filename + " doesn't contain an Emergency with the requested ID");
+        return stations;
     }
 }

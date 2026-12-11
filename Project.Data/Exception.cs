@@ -1,6 +1,6 @@
 using System.Text.Json.Serialization;
 
-namespace Project.Core;
+namespace Project.Data;
 
 [Serializable]
 public class JsonDNEException : Exception

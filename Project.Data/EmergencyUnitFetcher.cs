@@ -1,5 +1,4 @@
 using System.Text.Json;
-using Project.Core;
 namespace Project.Data;
 
 public static class D_EmergencyUnitFetcher
@@ -9,20 +8,16 @@ public static class D_EmergencyUnitFetcher
     // Note: If multiple EmergencyUnit objects have the same ID, the one that is first in the .json will be returned
     // ------------------------------------------------------------------------
     static string filename = "../Project.Data/data/emergencyUnitData.json";
-    public static EmergencyUnit GetEmergencyUnit(int EmergencyUnitID)
+    public static Object[] GetEmergencyUnit(int EmergencyUnitID)
     {
         if (!File.Exists(filename)) { throw new JsonDNEException(filename + " doesn't exist"); }
         
         string EUData = File.ReadAllText(filename);
 
-        EmergencyUnit[]? emergencyUnits = JsonSerializer.Deserialize<EmergencyUnit[]>(EUData);
+        Object[]? emergencyUnits = JsonSerializer.Deserialize<Object[]>(EUData);
 
         if (emergencyUnits == null) { throw new NullJsonException(filename + " is null and was referenced"); }
 
-        foreach (EmergencyUnit Current in emergencyUnits)
-        {
-            if (Current.getUnitId() == EmergencyUnitID) { return Current; }
-        }
-        throw new InvalidIDException(filename + " doesn't contain an Emergency with the requested ID");
+        return emergencyUnits;
     }
 }
