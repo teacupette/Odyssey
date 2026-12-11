@@ -57,7 +57,6 @@ tests.STest(2);
 //Console.WriteLine(DataFetcher<Incident>.GetArrayOfTFrom(DataPaths.incidentsPath)[1].GetDataIncident().call);
 
 class GameLoop{
-
 //Random Class Object
 Random randomiser = new Random();
 
@@ -68,34 +67,62 @@ DateTime whenLoadNextIncident;
 double travelTimeConst = 2.5;
 double CompletionRestTime = 10;
 int IncidentsThisShift = 5;
-int incidentIDCap = 17;
+int incidentCount = 17;
 int EmergencyUnitIDCap = 10;
 int StationIDCap = 10;
 int incidentStartTimeLowerBound = 10;
 int incidentStartTimeUpperBound = 40;
-public void init(){
-    
-    DateTime[]? UnitClocks = new DateTime[EmergencyUnitIDCap];
+int ActiveIncidentID = 0;
+DateTime StartTime;
+DateTime[] UnitClocks;
+bool[] R_IncidentTypeMatch;
+int[] R_IncidentPriorityDelta;
+EmergencyUnit[] emergencyUnits;
+Station[] stations;
+Incident[] incidents;
+Incident[] IncidentsToRun;
+bool runloop = false;
+public void Init(){
 
-    EmergencyUnit[] emergencyUnits = new EmergencyUnit[EmergencyUnitIDCap];
+    DateTime[] UnitClocks = new DateTime[EmergencyUnitIDCap];
+
     emergencyUnits = D_DataFetcher<EmergencyUnit>.GetArrayOfTFrom(DataPaths.emergancyUnitsPath);
-    Station[] stations = new Station[StationIDCap];
     stations = D_DataFetcher<Station>.GetArrayOfTFrom(DataPaths.stationsPath);
-    Incident[]? incidents = new Incident[IncidentsThisShift];
-    int incidentArrayIDTracker = 0;
-}
-// FOR REPORT:
-bool[] R_IncidentTypeMatch = new bool[IncidentsThisShift];
-int[] R_IncidentPriorityDelta = new int[IncidentsThisShift];
+    incidents = D_DataFetcher<Incident>.GetArrayOfTFrom(DataPaths.incidentsPath);
 
-DateTime StartTime = DateTime.UtcNow;
-SetNextIncidentTime(5,10);
+    // FOR REPORT:
+    bool[] R_IncidentTypeMatch = new bool[IncidentsThisShift];
+    int[] R_IncidentPriorityDelta = new int[IncidentsThisShift];
+
+    DateTime StartTime = DateTime.UtcNow;
+
+    SetNextIncidentTime(5,10);
+    runloop = true;
+}
+void ConfigureIncidents()
+{
+    IncidentsToRun = new Incident[IncidentsThisShift];
+    HashSet<int> UsedIncidents = new HashSet<int>();
+    for (int i = 0; i < IncidentsThisShift; i++)
+        {
+            while (true)
+            {
+                int t_rand = randomiser.Next(incidentCount-1);
+                if (!UsedIncidents.Contains(t_rand))
+                {
+                    IncidentsToRun[i] = incidents[t_rand];
+                    UsedIncidents.Add(t_rand);
+                }
+            }
+            
+        }
+}
 void UpdateGame()
 {
     DateTime currentTime = DateTime.UtcNow;
     if (currentTime >= whenLoadNextIncident)
     {
-        StartRandomIncident();
+        StartNextIncident();
     }
     for (int i = 1; i < EmergencyUnitIDCap; i++)
     {
@@ -106,11 +133,13 @@ void UpdateGame()
         }
     }
 }
-void StartRandomIncident()
+void StartNextIncident()
 {
+    ActiveIncidentID++;
+    /*
     if (LoadedIncidents.Count<IncidentsThisShift)
     {
-        int t_rand = randomiser.Next(1,incidentIDCap);
+        int t_rand = randomiser.Next(1,incidentCount);
         if (!LoadedIncidents.Contains(t_rand))
         {
             LoadIncident(t_rand);
@@ -118,9 +147,9 @@ void StartRandomIncident()
         }
         else
         {
-            StartRandomIncident();
+            StartNextIncident();
         }
-    }
+    }*/
 }
 
 void SetNextIncidentTime(int minSec, int maxSec)
