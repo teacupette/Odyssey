@@ -54,9 +54,9 @@ tests.ITest(2);
 tests.STest(2);
 */
 
-Console.WriteLine(DataFetcher<Incident>.GetArrayOfTFrom(DataPaths.incidentsPath)[1].GetDataIncident().call);
+//Console.WriteLine(DataFetcher<Incident>.GetArrayOfTFrom(DataPaths.incidentsPath)[1].GetDataIncident().call);
 
-
+class GameLoop{
 
 //Random Class Object
 Random randomiser = new Random();
@@ -73,6 +73,7 @@ int EmergencyUnitIDCap = 10;
 int StationIDCap = 10;
 int incidentStartTimeLowerBound = 10;
 int incidentStartTimeUpperBound = 40;
+public void init(){
 EmergencyUnit[] emergencyUnits = new EmergencyUnit[EmergencyUnitIDCap];
 DateTime[]? UnitClocks = new DateTime[EmergencyUnitIDCap];
 for (int i = 1; i < EmergencyUnitIDCap; i++)
@@ -86,7 +87,7 @@ for (int i = 1; i < StationIDCap; i++)
 }
 Incident[]? incidents = new Incident[IncidentsThisShift];
 int incidentArrayIDTracker = 0;
-
+}
 // FOR REPORT:
 bool[] R_IncidentTypeMatch = new bool[IncidentsThisShift];
 int[] R_IncidentPriorityDelta = new int[IncidentsThisShift];
@@ -170,4 +171,4 @@ double RouteLength(int[] A, int[] B)
 }
 
 
-
+}
