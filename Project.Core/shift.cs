@@ -136,21 +136,9 @@ void UpdateGame()
 void StartNextIncident()
 {
     ActiveIncidentID++;
-    /*
-    if (LoadedIncidents.Count<IncidentsThisShift)
-    {
-        int t_rand = randomiser.Next(1,incidentCount);
-        if (!LoadedIncidents.Contains(t_rand))
-        {
-            LoadIncident(t_rand);
-            SetNextIncidentTime(incidentStartTimeLowerBound,incidentStartTimeUpperBound);
-        }
-        else
-        {
-            StartNextIncident();
-        }
-    }*/
 }
+
+public 
 
 void SetNextIncidentTime(int minSec, int maxSec)
 {
