@@ -1,6 +1,6 @@
 using Project.Core;
 using Project.Data;
-
+/*
 static class tests
 {
     public static void EUTest(int ID)
@@ -21,4 +21,4 @@ static class tests
         Console.WriteLine(D_StationFetcher.GetStation(ID).getUnitIDs());
     }
 }
-
+*/

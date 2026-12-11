@@ -55,13 +55,16 @@ tests.ITest(2);
 tests.STest(2);
 */
 
+Console.WriteLine(DataFetcher<Incident>.GetArrayOfTFrom(DataPaths.incidentPath)[1].GetDataIncident().call);
+
+
 
 //Random Class Object
 Random randomiser = new Random();
 
 // START THE WPF MAP THINGY
 
-
+/*
 
 
 HashSet<int> LoadedIncidents = new HashSet<int>();
@@ -172,3 +175,4 @@ double RouteLength(int[] A, int[] B)
 
 
 
+*/
