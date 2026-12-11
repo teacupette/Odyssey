@@ -74,19 +74,15 @@ int StationIDCap = 10;
 int incidentStartTimeLowerBound = 10;
 int incidentStartTimeUpperBound = 40;
 public void init(){
-EmergencyUnit[] emergencyUnits = new EmergencyUnit[EmergencyUnitIDCap];
-DateTime[]? UnitClocks = new DateTime[EmergencyUnitIDCap];
-for (int i = 1; i < EmergencyUnitIDCap; i++)
-{
-    emergencyUnits[i] = D_Data.GetEmergencyUnit(i);
-}
-Station[] stations = new Station[StationIDCap];
-for (int i = 1; i < StationIDCap; i++)
-{
-    stations[i] = D_StationFetcher.GetStation(i);
-}
-Incident[]? incidents = new Incident[IncidentsThisShift];
-int incidentArrayIDTracker = 0;
+    
+    DateTime[]? UnitClocks = new DateTime[EmergencyUnitIDCap];
+
+    EmergencyUnit[] emergencyUnits = new EmergencyUnit[EmergencyUnitIDCap];
+    emergencyUnits = D_DataFetcher<EmergencyUnit>.GetArrayOfTFrom(DataPaths.emergancyUnitsPath);
+    Station[] stations = new Station[StationIDCap];
+    stations = D_DataFetcher<Station>.GetArrayOfTFrom(DataPaths.stationsPath);
+    Incident[]? incidents = new Incident[IncidentsThisShift];
+    int incidentArrayIDTracker = 0;
 }
 // FOR REPORT:
 bool[] R_IncidentTypeMatch = new bool[IncidentsThisShift];
