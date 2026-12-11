@@ -55,7 +55,7 @@ tests.ITest(2);
 tests.STest(2);
 */
 
-Console.WriteLine(DataFetcher<Incident>.GetArrayOfTFrom(DataPaths.incidentsPath)[1].GetDataIncident().call);
+//Console.WriteLine(DataFetcher<Incident>.GetArrayOfTFrom(DataPaths.incidentsPath)[1].GetDataIncident().call);
 
 
 

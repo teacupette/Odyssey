@@ -1,7 +1,7 @@
 using System.Text.Json;
 namespace Project.Data;
 
-public static class DataFetcher<T>
+public static class D_DataFetcher<T>
 {
     // ------------------------------------------------------------------------
     // The DataFetcher class serves to return a list objects of the type <T> by use of the filename
