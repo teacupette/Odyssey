@@ -1,7 +1,7 @@
 using System.Text.Json.Serialization;
 namespace Project.Core;
 
-public class MapObject
+public abstract class MapObject
 {
     [JsonInclude] protected int[] position = new int[2]; //Just 2D
 
