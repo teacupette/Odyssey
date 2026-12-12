@@ -58,97 +58,99 @@ tests.STest(2);
 
 //Console.WriteLine(DataFetcher<Incident>.GetArrayOfTFrom(DataPaths.incidentsPath)[1].GetDataIncident().call);
 
-static class GameLoop{
-//Random Class Object
-static Random random = new Random();
-
-// START THE WPF MAP THINGY
-
-static HashSet<int> LoadedIncidents = new HashSet<int>();
-static DateTime whenLoadNextIncident;
-static double travelTimeConst = 2.5;
-static double CompletionRestTime = 10;
-static int IncidentsThisShift = 5;
-static int incidentCount = 17;
-static int EmergencyUnitIDCap = 10;
-static int StationIDCap = 10;
-static int incidentStartTimeLowerBound = 10;
-static int incidentStartTimeUpperBound = 40;
-static int ActiveIncidents = 0;
-static DateTime StartTime;
-static DateTime[] UnitClocks;
-static bool[] R_IncidentTypeMatch;
-static int[] R_IncidentPriorityDelta;
-static EmergencyUnit[] emergencyUnits;
-static Station[] stations;
-static Incident[] incidents;
-static Incident[] IncidentsToRun;
-static bool runloop = false;
-public static void Init(){
-
-    DateTime[] UnitClocks = new DateTime[EmergencyUnitIDCap];
-
-    emergencyUnits = D_DataFetcher<EmergencyUnit>.GetArrayOfTFrom(DataPaths.emergancyUnitsPath);
-    stations = D_DataFetcher<Station>.GetArrayOfTFrom(DataPaths.stationsPath);
-    incidents = D_DataFetcher<Incident>.GetArrayOfTFrom(DataPaths.incidentsPath);
-
-    // FOR REPORT:
-    bool[] R_IncidentTypeMatch = new bool[IncidentsThisShift];
-    int[] R_IncidentPriorityDelta = new int[IncidentsThisShift];
-
-    DateTime StartTime = DateTime.UtcNow;
-
-    SetNextIncidentTime(5,10);
-    runloop = true;
-}
-static void ConfigureIncidents()
+static class GameLoop
 {
-    IncidentsToRun = new Incident[IncidentsThisShift];
-    HashSet<int> UsedIncidents = new HashSet<int>();
-    for (int i = 0; i < IncidentsThisShift; i++)
+    //Random Class Object
+    static Random random = new Random();
+
+    // START THE WPF MAP THINGY
+
+    static HashSet<int> LoadedIncidents = new HashSet<int>();
+    static DateTime whenLoadNextIncident;
+    static readonly double travelTimeConst = 2.5;
+    static readonly double CompletionRestTime = 10;
+    static readonly int IncidentsThisShift = 5;
+    static readonly int IncidentCount = 17;
+    static readonly int EmergencyUnitCount = 10;
+    static readonly int StationCount = 10;
+    static readonly int incidentStartTimeLowerBound = 10;
+    static readonly int incidentStartTimeUpperBound = 40;
+    static int ActiveIncidents = 0;
+    static DateTime StartTime;
+    static DateTime[] UnitClocks;
+    static bool[] R_IncidentTypeMatch;
+    static int[] R_IncidentPriorityDelta;
+    static EmergencyUnit[] emergencyUnits;
+    static Station[] stations;
+    static Incident[] incidents;
+    static Incident[] IncidentsToRun;
+    static bool runloop = false;
+    public static void Init()
+    {
+
+        DateTime[] UnitClocks = new DateTime[EmergencyUnitCount];
+
+        emergencyUnits = D_DataFetcher<EmergencyUnit>.GetArrayOfTFrom(DataPaths.emergancyUnitsPath);
+        stations = D_DataFetcher<Station>.GetArrayOfTFrom(DataPaths.stationsPath);
+        incidents = D_DataFetcher<Incident>.GetArrayOfTFrom(DataPaths.incidentsPath);
+
+        // FOR REPORT:
+        bool[] R_IncidentTypeMatch = new bool[IncidentsThisShift];
+        int[] R_IncidentPriorityDelta = new int[IncidentsThisShift];
+
+        DateTime StartTime = DateTime.UtcNow;
+
+        SetNextIncidentTime(5, 10);
+        runloop = true;
+    }
+    static void ConfigureIncidents()
+    {
+        IncidentsToRun = new Incident[IncidentsThisShift];
+        HashSet<int> UsedIncidents = new HashSet<int>();
+        for (int i = 0; i < IncidentsThisShift; i++)
         {
             while (true)
             {
-                int t_rand = random.Next(incidentCount-1);
+                int t_rand = random.Next(IncidentCount - 1);
                 if (!UsedIncidents.Contains(t_rand))
                 {
                     IncidentsToRun[i] = incidents[t_rand];
                     UsedIncidents.Add(t_rand);
                 }
             }
-            
-        }
-}
-static void UpdateGame()
-{
-    DateTime currentTime = DateTime.UtcNow;
-    if (whenLoadNextIncident != default && currentTime >= whenLoadNextIncident)
-    {
-        StartNextIncident();
-    }
-    for (int i = 1; i < EmergencyUnitIDCap; i++)
-    {
-        if (UnitClocks[i] != default && UnitClocks[i] > currentTime)
-        {
-            emergencyUnits[i].SetStatus(AvailabilityStatus.Available);
-            UnitClocks[i] = default;
-        }
-    }
-}
-static void StartNextIncident()
-{
-    if (ActiveIncidents < IncidentsThisShift)
-    {
-        SetNextIncidentTime(incidentStartTimeLowerBound,incidentStartTimeUpperBound);
-        ActiveIncidents++;
-    }
-    else
-    {
-        whenLoadNextIncident = default;
-    }
-}
 
-public static DataIncident[] GetActiveIncidents()
+        }
+    }
+    static void UpdateGame()
+    {
+        DateTime currentTime = DateTime.UtcNow;
+        if (whenLoadNextIncident != default && currentTime >= whenLoadNextIncident)
+        {
+            StartNextIncident();
+        }
+        for (int i = 1; i < EmergencyUnitCount; i++)
+        {
+            if (UnitClocks[i] != default && UnitClocks[i] > currentTime)
+            {
+                emergencyUnits[i].SetStatus(AvailabilityStatus.Available);
+                UnitClocks[i] = default;
+            }
+        }
+    }
+    static void StartNextIncident()
+    {
+        if (ActiveIncidents < IncidentsThisShift)
+        {
+            SetNextIncidentTime(incidentStartTimeLowerBound, incidentStartTimeUpperBound);
+            ActiveIncidents++;
+        }
+        else
+        {
+            whenLoadNextIncident = default;
+        }
+    }
+
+    public static DataIncident[] GetActiveIncidents()
     {
         DataIncident[] t_dataIncident = new DataIncident[ActiveIncidents];
         for (int i = 0; i < ActiveIncidents; i++)
@@ -157,43 +159,60 @@ public static DataIncident[] GetActiveIncidents()
         }
         return t_dataIncident;
     }
-
-static void SetNextIncidentTime(int minSec, int maxSec)
-{
-    whenLoadNextIncident = DateTime.UtcNow.AddSeconds(random.Next(minSec,maxSec));
-}
-
-
-public static void W_GuessPriority(int incidentIndex, IncidentPriority priority)
-{
-    IncidentPriority t_correctpriority = incidents[incidentIndex].getIncidentPriority();
-    R_IncidentPriorityDelta[incidentIndex] = Math.Abs((int)t_correctpriority - (int)priority);
-    // MAKE REPORTING FEATURE
-}
-
-public static void W_GuessIncidentType(int incidentIndex, IncidentType type)
-{
-    IncidentType t_correcttype = incidents[incidentIndex].getIncidentType();
-    R_IncidentTypeMatch[incidentIndex] = t_correcttype==type;
-}
-
-public static bool W_SendEmergencyUnit(int TargetEmergencyUnitID, int TargetIncidentID)
-{
-    if (emergencyUnits[TargetEmergencyUnitID].GetStatus() == AvailabilityStatus.Available)
+    public static DataEmergencyUnit[] GetEmergencyUnits()
     {
-        UnitClocks[TargetEmergencyUnitID] = DateTime.UtcNow.AddSeconds(2*CompletionRestTime+2*travelTimeConst*RouteLength(emergencyUnits[TargetEmergencyUnitID].getPosition(),incidents[TargetIncidentID].getPosition()));
-        emergencyUnits[TargetEmergencyUnitID].SetStatus(AvailabilityStatus.Unavailable);
-        return true;
+        DataEmergencyUnit[] t_dataEmergencyUnit = new DataEmergencyUnit[EmergencyUnitCount];
+        for (int i = 0; i < EmergencyUnitCount; i++)
+        {
+            t_dataEmergencyUnit[i] = emergencyUnits[i].GetDataEmergencyUnit();
+        }
+        return t_dataEmergencyUnit;
     }
-    else
+    public static DataStation[] GetStations()
     {
-        return false;
+        DataStation[] t_dataStation = new DataStation[StationCount];
+        for (int i = 0; i < StationCount; i++)
+        {
+            t_dataStation[i] = stations[i].GetDataStation();
+        }
+        return t_dataStation;
     }
-}
-static double RouteLength(int[] A, int[] B)
-{
-    return Math.Abs(A[0]-B[0])+Math.Abs(A[1]-B[1]);
-}
+    static void SetNextIncidentTime(int minSec, int maxSec)
+    {
+        whenLoadNextIncident = DateTime.UtcNow.AddSeconds(random.Next(minSec, maxSec));
+    }
+
+
+    public static void W_GuessPriority(int incidentIndex, IncidentPriority priority)
+    {
+        IncidentPriority t_correctpriority = incidents[incidentIndex].getIncidentPriority();
+        R_IncidentPriorityDelta[incidentIndex] = Math.Abs((int)t_correctpriority - (int)priority);
+        // MAKE REPORTING FEATURE
+    }
+
+    public static void W_GuessIncidentType(int incidentIndex, IncidentType type)
+    {
+        IncidentType t_correcttype = incidents[incidentIndex].getIncidentType();
+        R_IncidentTypeMatch[incidentIndex] = t_correcttype == type;
+    }
+
+    public static bool W_SendEmergencyUnit(int TargetEmergencyUnitID, int TargetIncidentID)
+    {
+        if (emergencyUnits[TargetEmergencyUnitID].GetStatus() == AvailabilityStatus.Available)
+        {
+            UnitClocks[TargetEmergencyUnitID] = DateTime.UtcNow.AddSeconds(2 * CompletionRestTime + 2 * travelTimeConst * RouteLength(emergencyUnits[TargetEmergencyUnitID].getPosition(), incidents[TargetIncidentID].getPosition()));
+            emergencyUnits[TargetEmergencyUnitID].SetStatus(AvailabilityStatus.Unavailable);
+            return true;
+        }
+        else
+        {
+            return false;
+        }
+    }
+    static double RouteLength(int[] A, int[] B)
+    {
+        return Math.Abs(A[0] - B[0]) + Math.Abs(A[1] - B[1]);
+    }
 
 
 }
