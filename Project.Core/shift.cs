@@ -58,7 +58,7 @@ tests.STest(2);
 
 //Console.WriteLine(DataFetcher<Incident>.GetArrayOfTFrom(DataPaths.incidentsPath)[1].GetDataIncident().call);
 
-static class GameLoop
+public static class GameLoop
 {
     //Random Class Object
     static Random random = new Random();

@@ -1,5 +1,6 @@
 ﻿using Project.Core;
 using Project.Data;
+using System.Numerics;
 using System.Windows;
 using System.Windows.Controls;
 using WpfDispatcherSimulationApp.View.UserControls;
@@ -24,10 +25,20 @@ namespace WpfDispatcherSimulationApp
             SelectableListObjectUniq<DataStation>.setObjectViewer(objectView);
             SelectableListObjectUniq<DataEmergencyUnit>.setObjectViewer(objectView);
 
-
+            GameLoop.Init();
             //Loading Data Test
+
             try
             {
+                foreach (DataEmergencyUnit dataEmergencyUnit in GameLoop.GetEmergencyUnits())
+                {
+                    LoadDataToList(dataEmergencyUnit);
+                }
+                foreach (DataStation dataStation in GameLoop.GetStations())
+                {
+                    LoadDataToList(dataStation);
+                }
+                /*
                 for (int i = 1; i <= 17; i++)
                 {
                     LoadDataToList(D_IncidentFetcher.GetIncident(i).GetDataIncident());
@@ -42,8 +53,10 @@ namespace WpfDispatcherSimulationApp
                 {
                     LoadDataToList(D_StationFetcher.GetStation(i).GetDataStation());
                 }
+                */
             }
-            catch{
+            catch
+            {
                 MessageBox.Show(
                     $"The Execution dir might be wrong. \n Current dir: {Environment.CurrentDirectory}",
                     "Loading Error",
@@ -59,14 +72,14 @@ namespace WpfDispatcherSimulationApp
         {
             switch (data)
             {
-                case DataIncident incidentData: 
+                case DataIncident incidentData:
                     IncidentList.addNewObject(new SelectableListObjectUniq<DataIncident>(incidentData, "fire_icon.png")); //missing Incident Textrure System
                     break;
-                case DataEmergencyUnit emergencyUnitData: 
-                    UnitList.addNewObject(new SelectableListObjectUniq<DataEmergencyUnit>(emergencyUnitData, AssetTranslator.getAssetPath(emergencyUnitData.emergencyUnitType)));                   
+                case DataEmergencyUnit emergencyUnitData:
+                    UnitList.addNewObject(new SelectableListObjectUniq<DataEmergencyUnit>(emergencyUnitData, AssetTranslator.getAssetPath(emergencyUnitData.emergencyUnitType)));
                     break;
-                case DataStation stationData: 
-                    StationList.addNewObject(new SelectableListObjectUniq<DataStation>(stationData, AssetTranslator.getAssetPath(stationData.stationType))); 
+                case DataStation stationData:
+                    StationList.addNewObject(new SelectableListObjectUniq<DataStation>(stationData, AssetTranslator.getAssetPath(stationData.stationType)));
                     break;
                 default:
                     throw new Exception("Unknowen Data Object");
@@ -80,7 +93,7 @@ namespace WpfDispatcherSimulationApp
 
             IncidentControlPanel.ChangeIncident(incident.dataIncident!);
         }
-        
+
         private void ScaleMap_Click(object sender, RoutedEventArgs e)
         {
             mapDisplay.ScaleMap();
