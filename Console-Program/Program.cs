@@ -229,7 +229,9 @@ void IntroSettings(string[] args)
         Console.WriteLine($"TravelTimeConst: {travelTimeConst}");
         Console.WriteLine($"CompletionRestTime: {CompletionRestTime}");
         Console.WriteLine($"IncidentsThisShift: {IncidentsThisShift}");
-        Console.WriteLine("\nUse this input if you want to change your settings:\n s <setting name> <new value>");
+        Console.WriteLine($"incidentStartTimeLowerBound: {incidentStartTimeLowerBound}");
+        Console.WriteLine($"incidentStartTimeUpperBound: {incidentStartTimeUpperBound}");
+        Console.WriteLine("Use this input if you want to change your settings:\n s <setting name> <new value>");
         Console.WriteLine("Example: s CompletionRestTime 15");
     }
     else if (args.Length == 3) //User typed <"s"> <SettingName> <Value>
@@ -239,9 +241,9 @@ void IntroSettings(string[] args)
 
     void ChangeIntroSettings(string settingName, string value)
     {
-        switch (settingName.ToLower())
+        switch (settingName)
         {
-            case "travelTimeConst":
+            case "traveltimeconst":
                 if (double.TryParse(value, out double newTravel) && newTravel > 0)
                 {
                     travelTimeConst = newTravel;
@@ -253,7 +255,7 @@ void IntroSettings(string[] args)
                 }
                 break;
 
-            case "CompletionRestTime":
+            case "completionresttime":
                 if (double.TryParse(value, out double newRest) && newRest > 0)
                 {
                     CompletionRestTime = newRest;
@@ -265,7 +267,7 @@ void IntroSettings(string[] args)
                 }
                 break;
 
-            case "IncidentsThisShift":
+            case "incidentsthisshift":
                 if (int.TryParse(value, out int newIncidents) && newIncidents > 0)
                 {
                     IncidentsThisShift = newIncidents;
@@ -276,7 +278,7 @@ void IntroSettings(string[] args)
                 }
                 break;
 
-            case "incidentStartTimeLowerBound":
+            case "incidentstarttimelowerbound":
                 if (int.TryParse(value, out int newLowerBound) && newLowerBound > 0 && incidentStartTimeUpperBound > newLowerBound)
                 {
                     newLowerBound = incidentStartTimeLowerBound;
@@ -287,7 +289,7 @@ void IntroSettings(string[] args)
                 }
                 break;
             
-            case "incidentStartTimeUpperBound":
+            case "incidentstarttimeupperbound":
                 if (int.TryParse(value, out int newUpperBound) && newUpperBound > 0 && newUpperBound > incidentStartTimeLowerBound)
                 {
                     newUpperBound = incidentStartTimeUpperBound;
