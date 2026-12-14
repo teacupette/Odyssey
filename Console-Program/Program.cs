@@ -18,11 +18,11 @@ tests.STest(2);
 
 
 // **************** SETTINGS FIELD ***********************
-double travelTimeConst = 2.5;
+double travelTimeConst = 2.5; //How long units take to travel a certain distance
 double CompletionRestTime = 10;
 int IncidentsThisShift = 5;
-int incidentStartTimeLowerBound = 10;
-int incidentStartTimeUpperBound = 40;
+int incidentStartTimeLowerBound = 10; //Min. time for an incident to take place
+int incidentStartTimeUpperBound = 40; //Max. time for an incident to take place
 // ************** END SETTINGS FIELD *********************
 
 
@@ -223,4 +223,84 @@ void IntroSettings(string[] args)
     //      1              2                3
     //  (settings) (name of setting) (desired value)
 
+    if (args.Length == 1) //User only typed "settings" or "s"
+    {
+        Console.WriteLine("-----Current settings-----");
+        Console.WriteLine($"TravelTimeConst: {travelTimeConst}");
+        Console.WriteLine($"CompletionRestTime: {CompletionRestTime}");
+        Console.WriteLine($"IncidentsThisShift: {IncidentsThisShift}");
+        Console.WriteLine("\nUse this input if you want to change your settings:\n s <setting name> <new value>");
+        Console.WriteLine("Example: s CompletionRestTime 15");
+    }
+    else if (args.Length == 3) //User typed <"s"> <SettingName> <Value>
+    {
+        ChangeIntroSettings(args[1], args[2]);
+    }
+
+    void ChangeIntroSettings(string settingName, string value)
+    {
+        switch (settingName.ToLower())
+        {
+            case "travelTimeConst":
+                if (double.TryParse(value, out double newTravel) && newTravel > 0)
+                {
+                    travelTimeConst = newTravel;
+                    Console.WriteLine($"travelTimeConst set to {travelTimeConst}");
+                }
+                else
+                {
+                    Console.WriteLine("Invalid value: must be a number greater than 0");
+                }
+                break;
+
+            case "CompletionRestTime":
+                if (double.TryParse(value, out double newRest) && newRest > 0)
+                {
+                    CompletionRestTime = newRest;
+                    Console.WriteLine($"CompletionRestTime set to {CompletionRestTime}");
+                }
+                else
+                {
+                    Console.WriteLine("Invalid value: must be a number greater than 0");
+                }
+                break;
+
+            case "IncidentsThisShift":
+                if (int.TryParse(value, out int newIncidents) && newIncidents > 0)
+                {
+                    IncidentsThisShift = newIncidents;
+                }
+                else
+                {
+                    Console.WriteLine("Invalid value: must be a whole number, greater than 0");
+                }
+                break;
+
+            case "incidentStartTimeLowerBound":
+                if (int.TryParse(value, out int newLowerBound) && newLowerBound > 0 && incidentStartTimeUpperBound > newLowerBound)
+                {
+                    newLowerBound = incidentStartTimeLowerBound;
+                }
+                else
+                {
+                    Console.WriteLine("Invalid value: must be a whole number, greater than 0 and smaller than incidentStartTimeUpperBound");
+                }
+                break;
+            
+            case "incidentStartTimeUpperBound":
+                if (int.TryParse(value, out int newUpperBound) && newUpperBound > 0 && newUpperBound > incidentStartTimeLowerBound)
+                {
+                    newUpperBound = incidentStartTimeUpperBound;
+                }
+                else
+                {
+                    Console.WriteLine("Invalid value: must be a whole number, greater than 0 and greater than incidentStartTimeLowerBound");
+                }
+                break;
+
+            default:
+                InvalidCommand(mri);
+                break;
+        }
+    }
 }
