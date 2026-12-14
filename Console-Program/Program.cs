@@ -12,3 +12,15 @@ tests.EUTest(2);
 tests.ITest(2);
 tests.STest(2);
 */
+
+string[] ValSim(string? input)
+{
+    if (input == null)
+    {
+        return [];
+    }
+    return [];
+}
+
+Console.Write("Input :> ");
+Console.ReadLine();
