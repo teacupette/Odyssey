@@ -75,7 +75,7 @@ public static class GameLoop
     static readonly int StationCount = 10;
     static readonly int incidentStartTimeLowerBound = 10;
     static readonly int incidentStartTimeUpperBound = 40;
-    static int ActiveIncidents = 0;
+    static int ActiveIncidentCount = 0;
     static DateTime StartTime;
     static DateTime[] UnitClocks;
     static bool[] R_IncidentTypeMatch;
@@ -139,10 +139,10 @@ public static class GameLoop
     }
     static void StartNextIncident()
     {
-        if (ActiveIncidents < IncidentsThisShift)
+        if (ActiveIncidentCount < IncidentsThisShift)
         {
             SetNextIncidentTime(incidentStartTimeLowerBound, incidentStartTimeUpperBound);
-            ActiveIncidents++;
+            ActiveIncidentCount++;
         }
         else
         {
@@ -152,8 +152,8 @@ public static class GameLoop
 
     public static DataIncident[] GetActiveIncidents()
     {
-        DataIncident[] t_dataIncident = new DataIncident[ActiveIncidents];
-        for (int i = 0; i < ActiveIncidents; i++)
+        DataIncident[] t_dataIncident = new DataIncident[ActiveIncidentCount];
+        for (int i = 0; i < ActiveIncidentCount; i++)
         {
             t_dataIncident[i] = IncidentsToRun[i].GetDataIncident();
         }
@@ -179,30 +179,53 @@ public static class GameLoop
     }
     static void SetNextIncidentTime(int minSec, int maxSec)
     {
+        // Default Values JIC
+        if (minSec < 0) { minSec = 20; }
+        if (maxSec < 0) { maxSec = 20; }
+        // Flip values if mistake
+        if (minSec > maxSec)
+        {
+            int t = minSec;
+            minSec = maxSec;
+            maxSec = t;
+        }
         whenLoadNextIncident = DateTime.UtcNow.AddSeconds(random.Next(minSec, maxSec));
     }
 
 
     public static void W_GuessPriority(int incidentIndex, IncidentPriority priority)
     {
-        IncidentPriority t_correctpriority = incidents[incidentIndex].getIncidentPriority();
-        R_IncidentPriorityDelta[incidentIndex] = Math.Abs((int)t_correctpriority - (int)priority);
-        // MAKE REPORTING FEATURE
+        if (incidentIndex >= 0 && incidentIndex < ActiveIncidentCount)
+        {
+            IncidentPriority t_correctpriority = incidents[incidentIndex].getIncidentPriority();
+            R_IncidentPriorityDelta[incidentIndex] = Math.Abs((int)t_correctpriority - (int)priority);
+            // MAKE REPORTING FEATURE
+        }
     }
 
     public static void W_GuessIncidentType(int incidentIndex, IncidentType type)
     {
-        IncidentType t_correcttype = incidents[incidentIndex].getIncidentType();
-        R_IncidentTypeMatch[incidentIndex] = t_correcttype == type;
+        if (incidentIndex >= 0 && incidentIndex < ActiveIncidentCount)
+        {
+            IncidentType t_correcttype = incidents[incidentIndex].getIncidentType();
+            R_IncidentTypeMatch[incidentIndex] = t_correcttype == type;
+        }
     }
 
     public static bool W_SendEmergencyUnit(int TargetEmergencyUnitID, int TargetIncidentID)
     {
-        if (emergencyUnits[TargetEmergencyUnitID].GetStatus() == AvailabilityStatus.Available)
+        if (TargetEmergencyUnitID > 0 && TargetEmergencyUnitID < EmergencyUnitCount && TargetIncidentID > 0 && TargetIncidentID < ActiveIncidentCount)
         {
-            UnitClocks[TargetEmergencyUnitID] = DateTime.UtcNow.AddSeconds(2 * CompletionRestTime + 2 * travelTimeConst * RouteLength(emergencyUnits[TargetEmergencyUnitID].getPosition(), incidents[TargetIncidentID].getPosition()));
-            emergencyUnits[TargetEmergencyUnitID].SetStatus(AvailabilityStatus.Unavailable);
-            return true;
+            if (emergencyUnits[TargetEmergencyUnitID].GetStatus() == AvailabilityStatus.Available)
+            {
+                UnitClocks[TargetEmergencyUnitID] = DateTime.UtcNow.AddSeconds(2 * CompletionRestTime + 2 * travelTimeConst * RouteLength(emergencyUnits[TargetEmergencyUnitID].getPosition(), incidents[TargetIncidentID].getPosition()));
+                emergencyUnits[TargetEmergencyUnitID].SetStatus(AvailabilityStatus.Unavailable);
+                return true;
+            }
+            else
+            {
+                return false;
+            }
         }
         else
         {
