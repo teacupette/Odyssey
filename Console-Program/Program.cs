@@ -21,8 +21,8 @@ tests.STest(2);
 double travelTimeConst = 2.5; //How long units take to travel a certain distance
 double CompletionRestTime = 10;
 int IncidentsThisShift = 5;
-int incidentStartTimeLowerBound = 10; //Min. time for an incident to take place
-int incidentStartTimeUpperBound = 40; //Max. time for an incident to take place
+double incidentStartTimeLowerBound = 10; //Min. time for an incident to take place
+double incidentStartTimeUpperBound = 40; //Max. time for an incident to take place
 // ************** END SETTINGS FIELD *********************
 
 
@@ -236,73 +236,40 @@ void IntroSettings(string[] args)
     }
     else if (args.Length == 3) //User typed <"s"> <SettingName> <Value>
     {
-        ChangeIntroSettings(args[1], args[2]);
-    }
-
-    void ChangeIntroSettings(string settingName, string value)
-    {
-        switch (settingName)
+        if (double.TryParse(args[0], out double newValue) && newValue > 0)
         {
-            case "traveltimeconst":
-                if (double.TryParse(value, out double newTravel) && newTravel > 0)
-                {
-                    travelTimeConst = newTravel;
-                    Console.WriteLine($"travelTimeConst set to {travelTimeConst}");
-                }
-                else
-                {
-                    Console.WriteLine("Invalid value: must be a number greater than 0");
-                }
-                break;
+            switch (args[1])
+            {
+                case "traveltimecost":
+                    travelTimeConst = newValue;
+                    break;
 
-            case "completionresttime":
-                if (double.TryParse(value, out double newRest) && newRest > 0)
-                {
-                    CompletionRestTime = newRest;
-                    Console.WriteLine($"CompletionRestTime set to {CompletionRestTime}");
-                }
-                else
-                {
-                    Console.WriteLine("Invalid value: must be a number greater than 0");
-                }
-                break;
+                case "completionresttime":
+                    CompletionRestTime = newValue;
+                    break;
 
-            case "incidentsthisshift":
-                if (int.TryParse(value, out int newIncidents) && newIncidents > 0)
-                {
-                    IncidentsThisShift = newIncidents;
-                }
-                else
-                {
-                    Console.WriteLine("Invalid value: must be a whole number, greater than 0");
-                }
-                break;
+                case "incidentsthisshift":
+                    IncidentsThisShift = (int)newValue;
+                    break;
 
-            case "incidentstarttimelowerbound":
-                if (int.TryParse(value, out int newLowerBound) && newLowerBound > 0 && incidentStartTimeUpperBound > newLowerBound)
-                {
-                    newLowerBound = incidentStartTimeLowerBound;
-                }
-                else
-                {
-                    Console.WriteLine("Invalid value: must be a whole number, greater than 0 and smaller than incidentStartTimeUpperBound");
-                }
-                break;
-            
-            case "incidentstarttimeupperbound":
-                if (int.TryParse(value, out int newUpperBound) && newUpperBound > 0 && newUpperBound > incidentStartTimeLowerBound)
-                {
-                    newUpperBound = incidentStartTimeUpperBound;
-                }
-                else
-                {
-                    Console.WriteLine("Invalid value: must be a whole number, greater than 0 and greater than incidentStartTimeLowerBound");
-                }
-                break;
+                case "incidentstarttimelowerbound":
+                    if (newValue > incidentStartTimeUpperBound) { Console.WriteLine("min cannot be more than max"); break; }
+                    incidentStartTimeLowerBound = newValue;
+                    break;
 
-            default:
-                InvalidCommand(mri);
-                break;
+                case "incidentstarttimeupperbound":
+                    if (newValue < incidentStartTimeLowerBound) { Console.WriteLine("max cannot be smaller than min"); break; }
+                    incidentStartTimeUpperBound = newValue;
+                    break;
+
+                default:
+                    Console.WriteLine("Incorrect setting name (setting dne)");
+                    break;
+            }
+        }
+        else
+        {
+            Console.WriteLine("Invalid Value: must be a number greater than 0");
         }
     }
 }

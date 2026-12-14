@@ -73,8 +73,8 @@ public static class GameLoop
     static readonly int IncidentCount = 17;
     static readonly int EmergencyUnitCount = 10;
     static readonly int StationCount = 10;
-    static readonly int incidentStartTimeLowerBound = 10;
-    static readonly int incidentStartTimeUpperBound = 40;
+    static readonly double incidentStartTimeLowerBound = 10;
+    static readonly double incidentStartTimeUpperBound = 40;
     static int ActiveIncidentCount = 0;
     static DateTime StartTime;
     static DateTime[] UnitClocks;
@@ -177,7 +177,7 @@ public static class GameLoop
         }
         return t_dataStation;
     }
-    static void SetNextIncidentTime(int minSec, int maxSec)
+    static void SetNextIncidentTime(double minSec, double maxSec)
     {
         // Default Values JIC
         if (minSec < 0) { minSec = 20; }
@@ -185,11 +185,11 @@ public static class GameLoop
         // Flip values if mistake
         if (minSec > maxSec)
         {
-            int t = minSec;
+            double t = minSec;
             minSec = maxSec;
             maxSec = t;
         }
-        whenLoadNextIncident = DateTime.UtcNow.AddSeconds(random.Next(minSec, maxSec));
+        whenLoadNextIncident = DateTime.UtcNow.AddSeconds(random.NextDouble() * (maxSec - minSec) + minSec);
     }
 
 
