@@ -102,10 +102,7 @@ void Termin(string InputLine = "T:\\> ")
 }
 
 
-/*
-GVI();
-foreach (string? e in mri) { Console.WriteLine(e); }
-//Console.WriteLine(mri); */
+
 void MainLoop()
 {
     Termin();
@@ -136,6 +133,7 @@ void IntroHelp(string[] args)
     // First element will be "help"
     // GOAL : Print short manual on how to use all Intro commands (start, help, settings, quit)
     // GOAL : Print detailed instructions on a certain intro command if specified
+    // GOAL : Note that GameHelp handles actual functionality in the game loop and is ran when running "help" when the game is active
 
 }
 
