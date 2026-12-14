@@ -1,8 +1,0 @@
-{
-  "profiles": {
-    "WpfDispatcherSimulationApp": {
-      "commandName": "Project",
-      "workingDirectory": "$(ProjectDir)"
-    }
-  }
-}
