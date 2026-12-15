@@ -262,7 +262,21 @@ void GuessHandler(string[] args)
     // First element will be "set" or "s"
     // This methods serves to keep the main loop cleaner
     // go to GuessPriority() or GuessType() depending on the 2nd element, if it's invalid then print an error message with the user's mistake, add typo check if you wanna go the extra mile
-
+    if (args.Length == 1){
+        Console.WriteLine("Parameter not given!");
+    } else {
+        if(args[1] == "priority")
+        {
+            GuessPriority(args);
+        } else if(args[1] == "type")
+        {
+            GuessType(args);
+        }
+        else
+        {
+            Console.WriteLine("Parameter not recognized! Check for possible typos or invalid parameters");
+        }
+    }
 }
 
 void GuessPriority(string[] args)
@@ -272,7 +286,7 @@ void GuessPriority(string[] args)
     // GOAL : use GameLoop.W_GuessPriority() to submit the desired priority to the back end
     // GOAL : save the desired priority to the local incidentdata
     // GOAL : limit guessing to once per incident
-
+    
 }
 
 void GuessType(string[] args)
