@@ -67,20 +67,20 @@ public static class GameLoop
 
     static HashSet<int> LoadedIncidents = new HashSet<int>();
     static DateTime whenLoadNextIncident;
-    static readonly double travelTimeConst = 2.5;
-    static readonly double CompletionRestTime = 10;
-    static readonly int IncidentsThisShift = 5;
+    static double travelTimeConst = 2.5;
+    static double CompletionRestTime = 10;
+    static int IncidentsThisShift = 5;
     static readonly int IncidentCount = 17;
     static readonly int EmergencyUnitCount = 10;
     static readonly int StationCount = 10;
-    static readonly double incidentStartTimeLowerBound = 10;
-    static readonly double incidentStartTimeUpperBound = 40;
+    static double incidentStartTimeLowerBound = 10;
+    static double incidentStartTimeUpperBound = 40;
     static int ActiveIncidentCount = 0;
     static DateTime StartTime;
     static DateTime[] UnitClocks;
     static DateTime[] IncidentClocks;
-    static bool[] R_IncidentTypeMatch;
-    static int[] R_IncidentPriorityDelta;
+    static IncidentType[] R_IncidentTypeGuess;
+    static IncidentPriority[] R_IncidentPriorityGuess;
     static bool[] EMSArrived;
     static EmergencyUnit[] emergencyUnits;
     static Station[] stations;
@@ -97,8 +97,8 @@ public static class GameLoop
         incidents = D_DataFetcher<Incident>.GetArrayOfTFrom(DataPaths.incidentsPath);
 
         EMSArrived = new bool[IncidentsThisShift];
-        R_IncidentTypeMatch = new bool[IncidentsThisShift];
-        R_IncidentPriorityDelta = new int[IncidentsThisShift];
+        R_IncidentTypeGuess = new IncidentType[IncidentsThisShift];
+        R_IncidentPriorityGuess = new IncidentPriority[IncidentsThisShift];
 
         DateTime StartTime = DateTime.UtcNow;
         ConfigureIncidents();
@@ -208,9 +208,7 @@ public static class GameLoop
     {
         if (incidentIndex >= 0 && incidentIndex < ActiveIncidentCount)
         {
-            IncidentPriority t_correctpriority = IncidentsToRun[incidentIndex].getIncidentPriority();
-            R_IncidentPriorityDelta[incidentIndex] = Math.Abs((int)t_correctpriority - (int)priority);
-            // MAKE REPORTING FEATURE
+            R_IncidentPriorityGuess[incidentIndex] = priority;
         }
     }
 
@@ -218,8 +216,7 @@ public static class GameLoop
     {
         if (incidentIndex >= 0 && incidentIndex < ActiveIncidentCount)
         {
-            IncidentType t_correcttype = IncidentsToRun[incidentIndex].getIncidentType();
-            R_IncidentTypeMatch[incidentIndex] = t_correcttype == type;
+            R_IncidentTypeGuess[incidentIndex] = type;
         }
     }
 
@@ -230,10 +227,12 @@ public static class GameLoop
             if (emergencyUnits[TargetEmergencyUnitID].GetStatus() == AvailabilityStatus.Available && IncidentsToRun[TargetIncidentID].getIncidentStatus() == IncidentStatus.Incoming)
             {
                 double t_traveltime = CompletionRestTime + travelTimeConst * RouteLength(emergencyUnits[TargetEmergencyUnitID].getPosition(), incidents[TargetIncidentID].getPosition());
+
                 IncidentsToRun[TargetIncidentID].setStatus(IncidentStatus.Active);
                 IncidentClocks[TargetIncidentID] = DateTime.UtcNow.AddSeconds(t_traveltime);
-                UnitClocks[TargetEmergencyUnitID] = DateTime.UtcNow.AddSeconds(2 * t_traveltime);
+
                 emergencyUnits[TargetEmergencyUnitID].SetStatus(AvailabilityStatus.Unavailable);
+                UnitClocks[TargetEmergencyUnitID] = DateTime.UtcNow.AddSeconds(2 * t_traveltime);
                 return true;
             }
             else
@@ -251,5 +250,8 @@ public static class GameLoop
         return Math.Abs(A[0] - B[0]) + Math.Abs(A[1] - B[1]);
     }
 
-
+    static void GetReport()
+    {
+        // TO DO : Check if the player sent the correct type of emergency unit
+    }
 }
