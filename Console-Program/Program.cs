@@ -151,7 +151,6 @@ void ListType(string[] args)
     // First element will be "list" or "l"
     // the correct aliases for the types are : (emergencyunits, units, u) or (stations, s) or (incidents, i)
     // GOAL : Print list of all desired properties (IDs and Names ARE A MUST) of the desired type (try to make them uniform length so it makes a nice table)
-
 }
 
 void IntroStartGame()
@@ -225,18 +224,19 @@ void IntroSettings(string[] args)
 
     if (args.Length == 1) //User only typed "settings" or "s"
     {
-        Console.WriteLine("-----Current settings-----");
-        Console.WriteLine($"TravelTimeConst: {travelTimeConst}");
-        Console.WriteLine($"CompletionRestTime: {CompletionRestTime}");
-        Console.WriteLine($"IncidentsThisShift: {IncidentsThisShift}");
-        Console.WriteLine($"incidentStartTimeLowerBound: {incidentStartTimeLowerBound}");
-        Console.WriteLine($"incidentStartTimeUpperBound: {incidentStartTimeUpperBound}");
-        Console.WriteLine("Use this input if you want to change your settings:\n s <setting name> <new value>");
-        Console.WriteLine("Example: s CompletionRestTime 15");
+        Console.WriteLine("----------Current settings----------");
+        Console.WriteLine($"TravelTimeConst:\t\t{travelTimeConst}");
+        Console.WriteLine($"CompletionRestTime:\t\t{CompletionRestTime}");
+        Console.WriteLine($"IncidentsThisShift:\t\t{IncidentsThisShift}");
+        Console.WriteLine($"incidentStartTimeLowerBound:\t{incidentStartTimeLowerBound}");
+        Console.WriteLine($"incidentStartTimeUpperBound:\t{incidentStartTimeUpperBound}");
+        Console.WriteLine("\nUse this input if you want to change your settings: s <setting name> <new value>");
+        Console.WriteLine("Example: s CompletionRestTime 15\n");
     }
+    else if (args.Length == 2) { Console.WriteLine("Missing value"); }
     else if (args.Length == 3) //User typed <"s"> <SettingName> <Value>
     {
-        if (double.TryParse(args[0], out double newValue) && newValue > 0)
+        if (double.TryParse(args[2], out double newValue) && newValue > 0)
         {
             switch (args[1])
             {
@@ -263,7 +263,7 @@ void IntroSettings(string[] args)
                     break;
 
                 default:
-                    Console.WriteLine("Incorrect setting name (setting dne)");
+                    Console.WriteLine("Incorrect setting name (setting does not exist)");
                     break;
             }
         }
