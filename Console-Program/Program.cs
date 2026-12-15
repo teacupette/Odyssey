@@ -242,6 +242,14 @@ void GuessType(string[] args)
 
 }
 
+void ViewIncident(string[] args)
+{
+    // live cmd
+    // First element will be "view" or "v"
+    // GOAL : If the 2nd element is an incident name or id, then show the call, description, etc. otherwise call out the error and use InvalidCommand()
+
+}
+
 void IntroSettings(string[] args)
 {
     // intro cmd
