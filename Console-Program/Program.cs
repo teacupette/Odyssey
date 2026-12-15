@@ -163,6 +163,64 @@ void IntroHelp(string[] args)
 
 void GameHelp(string[] args)
 {
+    if (args.Length == 1)
+    {
+        Console.WriteLine("list (l) - lists incident types and their respective properties");
+        Console.WriteLine("set (s) - sets the priority or type of an incident");
+        Console.WriteLine("assign (a) - assigns a unit to an incident");
+        Console.WriteLine("start - starts the game");
+        Console.WriteLine("help - displays a list of commands, or the specifics of a command");
+    }
+    else
+    {
+        switch (args[1])
+        {
+
+            case "list":
+            case "l":
+                Console.WriteLine("List command");
+                Console.WriteLine("list (Item)");
+                Console.WriteLine("Lists the types and properties of the item");
+                Console.WriteLine("Possible items are emergency unit, incident or station");
+                break;
+
+            case "set":
+            case "s":
+                Console.WriteLine("Set command");
+                Console.WriteLine("set priority <incident ID> <priority level>");
+                Console.WriteLine("Sets the priority of an incident to a specified level");
+                Console.WriteLine("Possible priorities are low (l), medium (m) and high (h)");
+                Console.WriteLine("set type <incident ID> <type>");
+                Console.WriteLine("Sets the type of an incident");
+                Console.WriteLine("Possible types are medical (m), police (p) and fire (f)");
+                break;
+
+            case "assign":
+            case "a":
+                Console.WriteLine("Assign command");
+                Console.WriteLine("assign <unit id / name> <incident id / name>");
+                Console.WriteLine("Assign a unit with a specified ID or Name to an incident of specified ID");
+                break;
+
+            case "start":
+                Console.WriteLine("Start command");
+                Console.WriteLine("start");
+                Console.WriteLine("Starts the game");
+                break;
+
+            case "help":
+                Console.WriteLine("Help Command");
+                Console.WriteLine("help <command>");
+                Console.WriteLine("Displays a detailed description of the specified command");
+                break;
+
+            default:
+                Console.WriteLine("Invalid parameter for help");
+                InvalidCommand();
+                break;
+        }
+    }
+
     // live cmd
     // First element will be "help"
     // GOAL : Print manual on how to use all non-intro (live) commands
@@ -211,27 +269,41 @@ void GuessHandler(string[] args)
 {
     // First element will be "set" or "s"
     // This methods serves to keep the main loop cleaner
-    // go to GuessPriority() or GuessType() depending on the 2nd element, if it's invalid then print an error message with the user's mistake, add typo check if you wanna go the extra mile
-
+    // 2nd element will be incident ID
+    // go to GuessPriority() or GuessType() depending on the 3rd element, if it's invalid then print an error message with the user's mistake, add typo check if you wanna go the extra mile
+    
+    if (args.Length < 3){
+        Console.WriteLine("Parameters not given/missing!");
+    } else {
+        if(args[1] == "priority")
+        {
+            GuessPriority(args);
+        } else if(args[1] == "type")
+        {
+            GuessType(args);
+        }
+        else
+        {
+            Console.WriteLine("Parameter not recognized! Check for possible typos or invalid parameters");
+        }
+    }
 }
 
 void GuessPriority(string[] args)
 {
     // live cmd
-    // First element will be "set" or "s", 2nd element will be ("priority" or "p")
-    // GOAL : use GameLoop.W_GuessPriority() to submit the desired priority to the back end
+    // First element will be "set" or "s", 2nd element will be Incident ID, 3rd element will be ("priority" or "p")
+    // GOAL : use GameLoop.W_GuessPriority() to submit the desired priority to the back end (also allow 1 letter aliases for the priorities)
     // GOAL : save the desired priority to the local incidentdata
-    // GOAL : limit guessing to once per incident
 
 }
 
 void GuessType(string[] args)
 {
     // live cmd
-    // First element will be "set" or "s", 2nd element will be ("type" or "t")
-    // GOAL : use GameLoop.W_GuessIncidentType() to submit the desired type to the back end
+    // First element will be "set" or "s", 2nd element will be Incident ID, 3rd element will be ("type" or "t")
+    // GOAL : use GameLoop.W_GuessIncidentType() to submit the desired type to the back end (also allow 1 letter aliases for the types)
     // GOAL : save the desired type to the local incidentdata
-    // GOAL : limit guessing to once per incident
 
 }
 
