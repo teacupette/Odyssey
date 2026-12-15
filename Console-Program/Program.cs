@@ -29,9 +29,9 @@ double incidentStartTimeUpperBound = 40; //Max. time for an incident to take pla
 
 bool ingame = false;
 string[] mri;
-DataEmergencyUnit[] emergencyUnits;
-DataStation[] stations;
-DataIncident[] incidents;
+DataEmergencyUnit[] emergencyUnits = [];
+DataStation[] stations = [];
+DataIncident[] incidents = [];
 
 void Termin(string InputLine = "T:\\> ")
 {
@@ -241,10 +241,70 @@ void GameHelp(string[] args)
 
 void ListType(string[] args)
 {
+    if (args.Length == 1) //User typed "list" or "l"
+    {
+        Console.WriteLine("----------Available lists----------");
+        Console.WriteLine("Emergency units:\tunits, u");
+        Console.WriteLine("Emergency stations:\tstations, s");
+        Console.WriteLine("Incidents:\tincidents, i");
+        Console.WriteLine("\nInput: l <list type>");
+        Console.WriteLine("Example: l units\n");
+    }
+    else if (args.Length == 2)//User typed <"l"> <list type>
+    {
+        switch (args[1])
+        {
+
+            case "units":
+            case "u":
+                Console.WriteLine("----------Emergency units----------");
+                string headerUnits = String.Format("| {0,-10} | {1,-10} | {2,-10} |", "Units", "ID", "Status");
+                Console.WriteLine(headerUnits);
+
+                foreach (DataEmergencyUnit obj in emergencyUnits)
+                {
+                    string ListUnits = String.Format("| {0,-10} | {1,-10} | {2,-10} |", obj.name, obj.ID, obj.status);
+                    Console.WriteLine(ListUnits);
+                }
+            break;
+
+            case "stations":
+            case "s":
+                Console.WriteLine("----------Stations----------");
+                string headerStations = String.Format("| {0,-10} | {1,-10} |", "Station", "ID");
+                Console.WriteLine(headerStations);
+
+                foreach (DataStation obj in stations)
+                {
+                    string ListUnits = String.Format("| {0,-10} | {1,-10} |", obj.name, obj.ID);
+                    Console.WriteLine(ListUnits);
+                }
+            break;
+
+            //////////////////Is there a way to add priority?//////////////////
+            case "incidents": 
+            case "i":
+                Console.WriteLine("----------Incidents----------");
+                string headerIncidents = string.Format("| {0,-10} | {1,-10} |", "Name", "ID"); 
+                Console.WriteLine(headerIncidents);
+
+                foreach (DataIncident obj in incidents)
+                {
+                    string ListIncidents = string.Format("| {0,-10} | {1,-10} |", obj.name, obj.ID);
+                    Console.WriteLine(ListIncidents);
+                }
+            break;
+
+            default:
+            Console.WriteLine("Incorrect list name");
+            break;
+        }
+    }
     // live cmd
     // First element will be "list" or "l"
     // the correct aliases for the types are : (emergencyunits, units, u) or (stations, s) or (incidents, i)
-    // GOAL : Print list of all desired properties (IDs and Names ARE A MUST) of the desired type (try to make them uniform length so it makes a nice table)
+    // GOAL : Print list of all desired properties (IDs and Names ARE A MUST) of the desired type 
+    // (try to make them uniform length so it makes a nice table)
 }
 
 void IntroStartGame()
