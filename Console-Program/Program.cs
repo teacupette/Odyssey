@@ -146,7 +146,12 @@ void GameHelp(string[] args)
 {
     if(args.Length == 1)
     {
-        //TODO
+        Console.WriteLine("list (l) - lists incident types and their respective properties");
+        Console.WriteLine("set (s) - sets the priority or type of an incident");
+        Console.WriteLine("assign (a) - assigns a unit to an incident");
+        Console.WriteLine("start - starts the game");
+        Console.WriteLine("help - displays a list of commands, or the specifics of a command");
+        Console.WriteLine("settings - displays the settings, or allows you to change the values of a setting");
     } else
     {
         switch(args[1]){
@@ -155,17 +160,52 @@ void GameHelp(string[] args)
             case "l":
                  
                 Console.WriteLine("List command");
-                Console.WriteLine("List (Item)");
+                Console.WriteLine("list (Item)");
                 Console.WriteLine("Lists the types and properties of the item");
                 Console.WriteLine("Possible items are emergency unit, incident or station");
                 break;
 
             case "set":
             case "s":
+
                 Console.WriteLine("Set command");
-                Console.WriteLine("Set priority (priority level)");
+                Console.WriteLine("set priority (priority level)");
                 Console.WriteLine("Sets the priority of an incident to a specified level");
-                
+                Console.WriteLine("Possible priorities are "); //TODO WHEN WE KNOW THE ARGUMENTS
+                Console.WriteLine("set type (type)");
+                Console.WriteLine("Sets the type of an incident (Limited to one guess per incident!)");
+                Console.WriteLine("Possible types are"); //TODO WHEN WE KNOW THE ARGUMENTS
+                break;
+
+            case "assign":
+            case "a":
+
+                Console.WriteLine("Assign command");
+                Console.WriteLine("assign (unit ID/name) (Incident ID)");
+                Console.WriteLine("Assign a unit with a specified ID or Name to an incident of specified ID");
+                break;
+            
+            case "start":
+
+                Console.WriteLine("Start command");
+                Console.WriteLine("start");
+                Console.WriteLine("Starts the game");
+                break;
+
+            case "help":
+
+                Console.WriteLine("Help Command");
+                Console.WriteLine("help (Command)");
+                Console.WriteLine("Displays a detailed description of the specified command");
+                break;
+
+            case "settings":
+
+                Console.WriteLine("Settings command");
+                Console.WriteLine("settings");
+                Console.WriteLine("Displays a list of the current settings");
+                Console.WriteLine("settings (setting name) (value)");
+                Console.WriteLine("Changes the value of a specific setting from the list");
                 break;
         }   
     }
