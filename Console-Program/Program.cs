@@ -120,7 +120,7 @@ void GetIncidents()
     DataIncident[] t_ActiveIncidents = GameLoop.GetActiveIncidents();
     for (int i = 0; i < t_ActiveIncidents.Length; i++)
     {
-        if (Equals(t_ActiveIncidents[i],incidents[i]))
+        if (Equals(t_ActiveIncidents[i], incidents[i]))
         {
             continue;
         }
@@ -132,7 +132,7 @@ void GetIncidents()
         {
             incidents[i].statusGuess = t_ActiveIncidents[i].statusGuess;
         }
-            
+
     }
 
 
@@ -170,6 +170,7 @@ void GameHelp(string[] args)
         Console.WriteLine("set (s) - sets the priority or type of an incident");
         Console.WriteLine("assign (a) - assigns a unit to an incident");
         Console.WriteLine("start - starts the game");
+        Console.WriteLine("clear (c) - clears the terminal");
         Console.WriteLine("help - displays a list of commands, or the specifics of a command");
     }
     else
@@ -183,6 +184,7 @@ void GameHelp(string[] args)
                 Console.WriteLine("list (Item)");
                 Console.WriteLine("Lists the types and properties of the item");
                 Console.WriteLine("Possible items are emergency unit, incident or station");
+                Console.WriteLine("Alias : l");
                 break;
 
             case "set":
@@ -194,6 +196,7 @@ void GameHelp(string[] args)
                 Console.WriteLine("set type <incident ID> <type>");
                 Console.WriteLine("Sets the type of an incident");
                 Console.WriteLine("Possible types are medical (m), police (p) and fire (f)");
+                Console.WriteLine("Alias : s");
                 break;
 
             case "assign":
@@ -201,12 +204,20 @@ void GameHelp(string[] args)
                 Console.WriteLine("Assign command");
                 Console.WriteLine("assign <unit id / name> <incident id / name>");
                 Console.WriteLine("Assign a unit with a specified ID or Name to an incident of specified ID");
+                Console.WriteLine("Alias : a");
                 break;
 
             case "start":
                 Console.WriteLine("Start command");
                 Console.WriteLine("start");
                 Console.WriteLine("Starts the game");
+                break;
+
+            case "clear":
+            case "c":
+                Console.WriteLine("Clear the console");
+                Console.WriteLine("clear");
+                Console.WriteLine("Alias : c");
                 break;
 
             case "help":
