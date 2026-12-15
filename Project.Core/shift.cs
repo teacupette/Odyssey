@@ -81,6 +81,7 @@ public static class GameLoop
     static DateTime[] IncidentClocks;
     static bool[] R_IncidentTypeMatch;
     static int[] R_IncidentPriorityDelta;
+    static bool[] EMSArrived;
     static EmergencyUnit[] emergencyUnits;
     static Station[] stations;
     static Incident[] incidents;
@@ -95,9 +96,9 @@ public static class GameLoop
         stations = D_DataFetcher<Station>.GetArrayOfTFrom(DataPaths.stationsPath);
         incidents = D_DataFetcher<Incident>.GetArrayOfTFrom(DataPaths.incidentsPath);
 
-        bool[] EMSArrived = new bool[IncidentsThisShift];
-        bool[] R_IncidentTypeMatch = new bool[IncidentsThisShift];
-        int[] R_IncidentPriorityDelta = new int[IncidentsThisShift];
+        EMSArrived = new bool[IncidentsThisShift];
+        R_IncidentTypeMatch = new bool[IncidentsThisShift];
+        R_IncidentPriorityDelta = new int[IncidentsThisShift];
 
         DateTime StartTime = DateTime.UtcNow;
         ConfigureIncidents();
@@ -116,6 +117,7 @@ public static class GameLoop
                 if (!UsedIncidents.Contains(t_rand))
                 {
                     IncidentsToRun[i] = incidents[t_rand];
+                    IncidentsToRun[i].setStatus(IncidentStatus.Incoming);
                     UsedIncidents.Add(t_rand);
                 }
             }
@@ -141,7 +143,7 @@ public static class GameLoop
         {
             if (IncidentClocks[i] != default && IncidentClocks[i] > currentTime)
             {
-                incidents[i].setStatus(IncidentStatus.Completed);
+                EMSArrived[i] = true;
                 IncidentClocks[i] = default;
             }
         }
@@ -206,7 +208,7 @@ public static class GameLoop
     {
         if (incidentIndex >= 0 && incidentIndex < ActiveIncidentCount)
         {
-            IncidentPriority t_correctpriority = incidents[incidentIndex].getIncidentPriority();
+            IncidentPriority t_correctpriority = IncidentsToRun[incidentIndex].getIncidentPriority();
             R_IncidentPriorityDelta[incidentIndex] = Math.Abs((int)t_correctpriority - (int)priority);
             // MAKE REPORTING FEATURE
         }
@@ -216,7 +218,7 @@ public static class GameLoop
     {
         if (incidentIndex >= 0 && incidentIndex < ActiveIncidentCount)
         {
-            IncidentType t_correcttype = incidents[incidentIndex].getIncidentType();
+            IncidentType t_correcttype = IncidentsToRun[incidentIndex].getIncidentType();
             R_IncidentTypeMatch[incidentIndex] = t_correcttype == type;
         }
     }
@@ -225,9 +227,12 @@ public static class GameLoop
     {
         if (TargetEmergencyUnitID > 0 && TargetEmergencyUnitID < EmergencyUnitCount && TargetIncidentID > 0 && TargetIncidentID < ActiveIncidentCount)
         {
-            if (emergencyUnits[TargetEmergencyUnitID].GetStatus() == AvailabilityStatus.Available)
+            if (emergencyUnits[TargetEmergencyUnitID].GetStatus() == AvailabilityStatus.Available && IncidentsToRun[TargetIncidentID].getIncidentStatus() == IncidentStatus.Incoming)
             {
-                UnitClocks[TargetEmergencyUnitID] = DateTime.UtcNow.AddSeconds(2 * CompletionRestTime + 2 * travelTimeConst * RouteLength(emergencyUnits[TargetEmergencyUnitID].getPosition(), incidents[TargetIncidentID].getPosition()));
+                double t_traveltime = CompletionRestTime + travelTimeConst * RouteLength(emergencyUnits[TargetEmergencyUnitID].getPosition(), incidents[TargetIncidentID].getPosition());
+                IncidentsToRun[TargetIncidentID].setStatus(IncidentStatus.Active);
+                IncidentClocks[TargetIncidentID] = DateTime.UtcNow.AddSeconds(t_traveltime);
+                UnitClocks[TargetEmergencyUnitID] = DateTime.UtcNow.AddSeconds(2 * t_traveltime);
                 emergencyUnits[TargetEmergencyUnitID].SetStatus(AvailabilityStatus.Unavailable);
                 return true;
             }
