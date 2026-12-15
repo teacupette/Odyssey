@@ -207,6 +207,9 @@ void GameHelp(string[] args)
                 Console.WriteLine("settings (setting name) (value)");
                 Console.WriteLine("Changes the value of a specific setting from the list");
                 break;
+            default:
+                InvalidCommand();
+                break;
         }   
     }
     
