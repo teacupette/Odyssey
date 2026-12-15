@@ -144,6 +144,32 @@ void IntroHelp(string[] args)
 
 void GameHelp(string[] args)
 {
+    if(args.Length == 1)
+    {
+        //TODO
+    } else
+    {
+        switch(args[1]){
+
+            case "list":
+            case "l":
+                 
+                Console.WriteLine("List command");
+                Console.WriteLine("List (Item)");
+                Console.WriteLine("Lists the types and properties of the item");
+                Console.WriteLine("Possible items are emergency unit, incident or station");
+                break;
+
+            case "set":
+            case "s":
+                Console.WriteLine("Set command");
+                Console.WriteLine("Set priority (priority level)");
+                Console.WriteLine("Sets the priority of an incident to a specified level");
+                
+                break;
+        }   
+    }
+    
     // live cmd
     // First element will be "help"
     // GOAL : Print manual on how to use all non-intro (live) commands
