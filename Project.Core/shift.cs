@@ -99,7 +99,7 @@ public static class GameLoop
         int[] R_IncidentPriorityDelta = new int[IncidentsThisShift];
 
         DateTime StartTime = DateTime.UtcNow;
-
+        ConfigureIncidents();
         SetNextIncidentTime(5, 10);
         runloop = true;
     }
@@ -121,7 +121,7 @@ public static class GameLoop
 
         }
     }
-    static void UpdateGame()
+    public static void UpdateGame()
     {
         DateTime currentTime = DateTime.UtcNow;
         if (whenLoadNextIncident != default && currentTime >= whenLoadNextIncident)
@@ -189,7 +189,7 @@ public static class GameLoop
             minSec = maxSec;
             maxSec = t;
         }
-        whenLoadNextIncident = DateTime.UtcNow.AddSeconds(random.NextDouble() * (maxSec - minSec) + minSec);
+        whenLoadNextIncident = whenLoadNextIncident.AddSeconds(random.NextDouble() * (maxSec - minSec) + minSec);
     }
 
 

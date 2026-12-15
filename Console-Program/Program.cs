@@ -39,7 +39,8 @@ void Termin(string InputLine = "T:\\> ")
     string? input = Console.ReadLine();
     if (input == null)
     {
-        mri = ["InvalidInput"];
+        InvalidCommand();
+        return;
     }
     else
     {
@@ -48,7 +49,7 @@ void Termin(string InputLine = "T:\\> ")
     }
 
     if (mri[0] == "quit") { Environment.Exit(0); }
-
+    if (mri[0] == "clear" || mri[0] == "c") { Console.Clear(); return; }
     if (ingame)
     {
         switch (mri[0])
@@ -105,6 +106,7 @@ void Termin(string InputLine = "T:\\> ")
 
 void MainLoop()
 {
+    if (ingame) { GameLoop.UpdateGame(); }
     Termin();
 }
 while (true)
@@ -120,10 +122,13 @@ void GetIncidents()
 
 }
 
-void InvalidCommand(string[] args)
+void InvalidCommand(string[] args = null)
 {
     // this method is ran when the input fits no category
-    // GOAL : Print that the user has given an invalid cmd, maybe typo check    
+    // GOAL : Print that the user has given an invalid cmd, maybe typo check
+
+    // TEMPORARY NEXT LINE :
+    Console.WriteLine("INVALID COMMAND GENERIC");
 
 }
 
@@ -240,7 +245,7 @@ void IntroSettings(string[] args)
         {
             switch (args[1])
             {
-                case "traveltimecost":
+                case "traveltimeconst":
                     travelTimeConst = newValue;
                     break;
 
@@ -271,5 +276,9 @@ void IntroSettings(string[] args)
         {
             Console.WriteLine("Invalid Value: must be a number greater than 0");
         }
+    }
+    else
+    {
+        InvalidCommand(mri);
     }
 }
