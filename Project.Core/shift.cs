@@ -78,6 +78,7 @@ public static class GameLoop
     static int ActiveIncidentCount = 0;
     static DateTime StartTime;
     static DateTime[] UnitClocks;
+    static DateTime[] IncidentClocks;
     static bool[] R_IncidentTypeMatch;
     static int[] R_IncidentPriorityDelta;
     static EmergencyUnit[] emergencyUnits;
@@ -94,7 +95,7 @@ public static class GameLoop
         stations = D_DataFetcher<Station>.GetArrayOfTFrom(DataPaths.stationsPath);
         incidents = D_DataFetcher<Incident>.GetArrayOfTFrom(DataPaths.incidentsPath);
 
-        // FOR REPORT:
+        bool[] EMSArrived = new bool[IncidentsThisShift];
         bool[] R_IncidentTypeMatch = new bool[IncidentsThisShift];
         int[] R_IncidentPriorityDelta = new int[IncidentsThisShift];
 
@@ -128,12 +129,20 @@ public static class GameLoop
         {
             StartNextIncident();
         }
-        for (int i = 1; i < EmergencyUnitCount; i++)
+        for (int i = 0; i < EmergencyUnitCount; i++)
         {
             if (UnitClocks[i] != default && UnitClocks[i] > currentTime)
             {
                 emergencyUnits[i].SetStatus(AvailabilityStatus.Available);
                 UnitClocks[i] = default;
+            }
+        }
+        for (int i = 0; i < IncidentsThisShift; i++)
+        {
+            if (IncidentClocks[i] != default && IncidentClocks[i] > currentTime)
+            {
+                incidents[i].setStatus(IncidentStatus.Completed);
+                IncidentClocks[i] = default;
             }
         }
     }

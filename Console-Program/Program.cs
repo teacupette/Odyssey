@@ -37,6 +37,7 @@ void Termin(string InputLine = "T:\\> ")
 {
     Console.Write(InputLine);
     string? input = Console.ReadLine();
+    if (ingame) { GameLoop.UpdateGame(); }
     if (input == null)
     {
         InvalidCommand();
@@ -251,13 +252,17 @@ void GuessHandler(string[] args)
     // First element will be "set" or "s"
     // This methods serves to keep the main loop cleaner
     // go to GuessPriority() or GuessType() depending on the 2nd element, if it's invalid then print an error message with the user's mistake, add typo check if you wanna go the extra mile
-    if (args.Length == 1){
+    if (args.Length == 1)
+    {
         Console.WriteLine("Parameter not given!");
-    } else {
-        if(args[1] == "priority")
+    }
+    else
+    {
+        if (args[1] == "priority")
         {
             GuessPriority(args);
-        } else if(args[1] == "type")
+        }
+        else if (args[1] == "type")
         {
             GuessType(args);
         }
