@@ -117,7 +117,26 @@ while (true)
 
 void GetIncidents()
 {
-    // incidents will be periodically
+    DataIncident[] t_ActiveIncidents = GameLoop.GetActiveIncidents();
+    for (int i = 0; i < t_ActiveIncidents.Length; i++)
+    {
+        if (Equals(t_ActiveIncidents[i],incidents[i]))
+        {
+            continue;
+        }
+        if (incidents[i] == null)
+        {
+            incidents[i] = t_ActiveIncidents[i];
+        }
+        if (incidents[i].statusGuess != t_ActiveIncidents[i].statusGuess)
+        {
+            incidents[i].statusGuess = t_ActiveIncidents[i].statusGuess;
+        }
+            
+    }
+
+
+    // incidents will be periodically made accessible
     // GOAL : assure that new incidents are loaded to incidents[]
     // GOAL : assure that already saved data is not overwritten
 
