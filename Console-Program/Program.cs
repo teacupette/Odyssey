@@ -159,9 +159,9 @@ void IntroHelp(string[] args)
     {
         Console.WriteLine("start - starts the programm");
         Console.WriteLine("help - displays a list of commands, or the specifics of a command");
-        Console.WriteLine("settings - shows changeable settings, or lets one change the settings");
+        Console.WriteLine("setting (s) - shows changeable settings, or lets one change the settings");
         Console.WriteLine("quit - stops the programm");
-        Console.WriteLine("clear - clears the terminal");
+        Console.WriteLine("clear (c) - clears the terminal");
     }
     else
     {
@@ -191,12 +191,6 @@ void IntroHelp(string[] args)
                 Console.WriteLine("quit");
                 Console.WriteLine("Stops the programm");
 
-                break;
-
-            case "clear":
-                Console.WriteLine("Clear command");
-                Console.WriteLine("clear");
-                Console.WriteLine("Clears the terminal");
                 break;
 
             default:
