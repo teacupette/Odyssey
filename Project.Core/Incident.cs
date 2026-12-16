@@ -22,12 +22,12 @@ public class Incident : MapObject
         this.dataIncident = dataIncident;
     }
 
-    public void updateStatus(IncidentStatus status)
+    public void setStatus(IncidentStatus status)
     {
         this.status = status;
     }
 
-    public void updatePriority(IncidentPriority priority)
+    public void setPriority(IncidentPriority priority)
     {
         this.priority = priority;
     }

@@ -30,14 +30,15 @@ double incidentStartTimeUpperBound = 40; //Max. time for an incident to take pla
 
 bool ingame = false;
 string[] mri;
-DataEmergencyUnit[] emergencyUnits;
-DataStation[] stations;
-DataIncident[] incidents;
+DataEmergencyUnit[] emergencyUnits = [];
+DataStation[] stations = [];
+DataIncident[] incidents = [];
 
 void Termin(string InputLine = "T:\\> ")
 {
     Console.Write(InputLine);
     string? input = Console.ReadLine();
+    if (ingame) { GameLoop.UpdateGame(); }
     if (input == null)
     {
         InvalidCommand();
@@ -120,7 +121,7 @@ void GetIncidents()
     DataIncident[] t_ActiveIncidents = GameLoop.GetActiveIncidents();
     for (int i = 0; i < t_ActiveIncidents.Length; i++)
     {
-        if (Equals(t_ActiveIncidents[i],incidents[i]))
+        if (Equals(t_ActiveIncidents[i], incidents[i]))
         {
             continue;
         }
@@ -132,7 +133,7 @@ void GetIncidents()
         {
             incidents[i].statusGuess = t_ActiveIncidents[i].statusGuess;
         }
-            
+
     }
 
 
@@ -221,6 +222,7 @@ void GameHelp(string[] args)
         Console.WriteLine("set (s) - sets the priority or type of an incident");
         Console.WriteLine("assign (a) - assigns a unit to an incident");
         Console.WriteLine("start - starts the game");
+        Console.WriteLine("clear (c) - clears the terminal");
         Console.WriteLine("help - displays a list of commands, or the specifics of a command");
     }
     else
@@ -234,6 +236,7 @@ void GameHelp(string[] args)
                 Console.WriteLine("list (Item)");
                 Console.WriteLine("Lists the types and properties of the item");
                 Console.WriteLine("Possible items are emergency unit, incident or station");
+                Console.WriteLine("Alias : l");
                 break;
 
             case "set":
@@ -245,6 +248,7 @@ void GameHelp(string[] args)
                 Console.WriteLine("set type <incident ID> <type>");
                 Console.WriteLine("Sets the type of an incident");
                 Console.WriteLine("Possible types are medical (m), police (p) and fire (f)");
+                Console.WriteLine("Alias : s");
                 break;
 
             case "assign":
@@ -252,12 +256,20 @@ void GameHelp(string[] args)
                 Console.WriteLine("Assign command");
                 Console.WriteLine("assign <unit id / name> <incident id / name>");
                 Console.WriteLine("Assign a unit with a specified ID or Name to an incident of specified ID");
+                Console.WriteLine("Alias : a");
                 break;
 
             case "start":
                 Console.WriteLine("Start command");
                 Console.WriteLine("start");
                 Console.WriteLine("Starts the game");
+                break;
+
+            case "clear":
+            case "c":
+                Console.WriteLine("Clear the console");
+                Console.WriteLine("clear");
+                Console.WriteLine("Alias : c");
                 break;
 
             case "help":
@@ -281,10 +293,70 @@ void GameHelp(string[] args)
 
 void ListType(string[] args)
 {
+    if (args.Length == 1) //User typed "list" or "l"
+    {
+        Console.WriteLine("----------Available lists----------");
+        Console.WriteLine("Emergency units:\tunits, u");
+        Console.WriteLine("Emergency stations:\tstations, s");
+        Console.WriteLine("Incidents:\tincidents, i");
+        Console.WriteLine("\nInput: l <list type>");
+        Console.WriteLine("Example: l units\n");
+    }
+    else if (args.Length == 2)//User typed <"l"> <list type>
+    {
+        switch (args[1])
+        {
+
+            case "units":
+            case "u":
+                Console.WriteLine("----------Emergency units----------");
+                string headerUnits = String.Format("| {0,-10} | {1,-10} | {2,-10} |", "Units", "ID", "Status");
+                Console.WriteLine(headerUnits);
+
+                foreach (DataEmergencyUnit obj in emergencyUnits)
+                {
+                    string ListUnits = String.Format("| {0,-10} | {1,-10} | {2,-10} |", obj.name, obj.ID, obj.status);
+                    Console.WriteLine(ListUnits);
+                }
+            break;
+
+            case "stations":
+            case "s":
+                Console.WriteLine("----------Stations----------");
+                string headerStations = String.Format("| {0,-10} | {1,-10} |", "Station", "ID");
+                Console.WriteLine(headerStations);
+
+                foreach (DataStation obj in stations)
+                {
+                    string ListUnits = String.Format("| {0,-10} | {1,-10} |", obj.name, obj.ID);
+                    Console.WriteLine(ListUnits);
+                }
+            break;
+
+            //////////////////Is there a way to add priority?//////////////////
+            case "incidents": 
+            case "i":
+                Console.WriteLine("----------Incidents----------");
+                string headerIncidents = string.Format("| {0,-10} | {1,-10} |", "Name", "ID"); 
+                Console.WriteLine(headerIncidents);
+
+                foreach (DataIncident obj in incidents)
+                {
+                    string ListIncidents = string.Format("| {0,-10} | {1,-10} |", obj.name, obj.ID);
+                    Console.WriteLine(ListIncidents);
+                }
+            break;
+
+            default:
+            Console.WriteLine("Incorrect list name");
+            break;
+        }
+    }
     // live cmd
     // First element will be "list" or "l"
     // the correct aliases for the types are : (emergencyunits, units, u) or (stations, s) or (incidents, i)
-    // GOAL : Print list of all desired properties (IDs and Names ARE A MUST) of the desired type (try to make them uniform length so it makes a nice table)
+    // GOAL : Print list of all desired properties (IDs and Names ARE A MUST) of the desired type 
+    // (try to make them uniform length so it makes a nice table)
 }
 
 void IntroStartGame()
@@ -323,14 +395,18 @@ void GuessHandler(string[] args)
     // This methods serves to keep the main loop cleaner
     // 2nd element will be incident ID
     // go to GuessPriority() or GuessType() depending on the 3rd element, if it's invalid then print an error message with the user's mistake, add typo check if you wanna go the extra mile
-    
-    if (args.Length < 3){
+
+    if (args.Length < 3)
+    {
         Console.WriteLine("Parameters not given/missing!");
-    } else {
-        if(args[1] == "priority")
+    }
+    else
+    {
+        if (args[1] == "priority")
         {
             GuessPriority(args);
-        } else if(args[1] == "type")
+        }
+        else if (args[1] == "type")
         {
             GuessType(args);
         }
