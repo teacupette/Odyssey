@@ -172,7 +172,7 @@ void IntroHelp(string[] args)
                 Console.WriteLine("start");
                 Console.WriteLine("Starts the programm");
                 break;
-            
+
             case "help":
                 Console.WriteLine("Help command");
                 Console.WriteLine("help <command>");
@@ -185,7 +185,7 @@ void IntroHelp(string[] args)
                 Console.WriteLine("<s/settings> <SettingName> <Value>");
                 Console.WriteLine("Change a specific setting to a specifc value");
                 break;
-            
+
             case "quit":
                 Console.WriteLine("Quit command");
                 Console.WriteLine("quit");
@@ -304,46 +304,44 @@ void ListType(string[] args)
             case "units":
             case "u":
                 Console.WriteLine("----------Emergency units----------");
-                string headerUnits = String.Format("| {0,-10} | {1,-10} | {2,-10} |", "Units", "ID", "Status");
-                Console.WriteLine(headerUnits);
+                Console.WriteLine("| {0,-10} | {1,-10} | {2,-10} |", "Units", "ID", "Status");
 
                 foreach (DataEmergencyUnit obj in emergencyUnits)
                 {
                     string ListUnits = String.Format("| {0,-10} | {1,-10} | {2,-10} |", obj.name, obj.ID, obj.status);
                     Console.WriteLine(ListUnits);
                 }
-            break;
+                break;
 
             case "stations":
             case "s":
                 Console.WriteLine("----------Stations----------");
-                string headerStations = String.Format("| {0,-10} | {1,-10} |", "Station", "ID");
-                Console.WriteLine(headerStations);
+                Console.WriteLine("| {0,-10} | {1,-10} |", "Station", "ID");
 
                 foreach (DataStation obj in stations)
                 {
                     string ListUnits = String.Format("| {0,-10} | {1,-10} |", obj.name, obj.ID);
                     Console.WriteLine(ListUnits);
                 }
-            break;
+                break;
 
             //////////////////Is there a way to add priority?//////////////////
-            case "incidents": 
+            case "incidents":
             case "i":
                 Console.WriteLine("----------Incidents----------");
-                string headerIncidents = string.Format("| {0,-10} | {1,-10} |", "Name", "ID"); 
-                Console.WriteLine(headerIncidents);
+                Console.WriteLine("| {0,-10} | {1,-10} |", "Name", "ID");
 
                 foreach (DataIncident obj in incidents)
                 {
                     string ListIncidents = string.Format("| {0,-10} | {1,-10} |", obj.name, obj.ID);
                     Console.WriteLine(ListIncidents);
                 }
-            break;
+                Console.WriteLine("For more details, use the view input: v <Name> or v <ID>");
+                break;
 
             default:
-            Console.WriteLine("Incorrect list name");
-            break;
+                Console.WriteLine("Incorrect list name");
+                break;
         }
     }
     // live cmd
@@ -431,6 +429,27 @@ void GuessType(string[] args)
 
 void ViewIncident(string[] args)
 {
+    if (args.Length == 1)
+    {
+        ListType(new string[] {"list", "incidents"}); //Moves to case "incidents" within ListType, needs testing
+    }
+    else if (args.Length == 2)
+    {
+        foreach (DataIncident obj in incidents)
+        {
+            if (args[1] == obj.name || args[1] == obj.ID.ToString())
+            {
+                Console.WriteLine($"----------Description----------\n{obj.description}");
+                Console.WriteLine($"----------Call----------\n{obj.call}");
+            }
+        }
+    }
+    else
+    {
+        Console.WriteLine("Invalid incident name or ID");
+        InvalidCommand();
+    }
+
     // live cmd
     // First element will be "view" or "v"
     // GOAL : If the 2nd element is an incident name or id, then show the call, description, etc. otherwise call out the error and use InvalidCommand()
