@@ -8,6 +8,7 @@ using System.Security;
 using System.Linq.Expressions;
 using System.Runtime.InteropServices;
 using System.Net;
+using System.ComponentModel;
 
 /*
 tests.EUTest(2);
@@ -153,9 +154,60 @@ void InvalidCommand(string[] args = null)
 
 void IntroHelp(string[] args)
 {
+    if (args.Length == 1)
+    {
+        Console.WriteLine("start - starts the programm");
+        Console.WriteLine("help - displays a list of commands, or the specifics of a command");
+        Console.WriteLine("settings - shows changeable settings, or lets one change the settings");
+        Console.WriteLine("quit - stops the programm");
+        Console.WriteLine("clear - clears the terminal");
+    }
+    else
+    {
+        switch (args[1])
+        {
+            case "start":
+                Console.WriteLine("Start command");
+                Console.WriteLine("start");
+                Console.WriteLine("Starts the programm");
+                break;
+            
+            case "help":
+                Console.WriteLine("Help command");
+                Console.WriteLine("help <command>");
+                Console.WriteLine("Displays a detailed description of the specified command");
+                break;
+
+            case "settings":
+            case "s":
+                Console.WriteLine("Settings command");
+                Console.WriteLine("<s/settings> <SettingName> <Value>");
+                Console.WriteLine("Change a specific setting to a specifc value");
+                break;
+            
+            case "quit":
+                Console.WriteLine("Quit command");
+                Console.WriteLine("quit");
+                Console.WriteLine("Stops the programm");
+
+                break;
+
+            case "clear":
+                Console.WriteLine("Clear command");
+                Console.WriteLine("clear");
+                Console.WriteLine("Clears the terminal");
+                break;
+
+            default:
+                Console.WriteLine("Invalid parameter for help");
+                InvalidCommand();
+                break;
+        }
+    }
+
     // intro cmd
     // First element will be "help"
-    // GOAL : Print short manual on how to use all Intro commands (start, help, settings, quit)
+    // GOAL : Print short manual on how to use all Intro commands (start, help, settings, quit, clear)
     // GOAL : Print detailed instructions on a certain intro command if specified
     // GOAL : Note that GameHelp handles actual functionality in the game loop and is ran when running "help" when the game is active
 
