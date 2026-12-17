@@ -95,9 +95,9 @@ public static class GameLoop
 
         ConfigureClocks();
 
-        emergencyUnits = D_DataFetcher<EmergencyUnit>.GetArrayOfTFrom(DataPaths.emergancyUnitsPath);
-        stations = D_DataFetcher<Station>.GetArrayOfTFrom(DataPaths.stationsPath);
-        incidents = D_DataFetcher<Incident>.GetArrayOfTFrom(DataPaths.incidentsPath);
+        emergencyUnits = D_DataFetcher<EmergencyUnit>.GetArrayOf("EmergencyUnits");
+        stations = D_DataFetcher<Station>.GetArrayOf("Stations");
+        incidents = D_DataFetcher<Incident>.GetArrayOf("Incidents");
 
         EMSArrived = new bool[IncidentsThisShift];
         R_IncidentTypeGuess = new IncidentType[IncidentsThisShift];
