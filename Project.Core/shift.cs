@@ -61,7 +61,6 @@ tests.STest(2);
 public static class GameLoop
 {
     static Random random = new Random();
-    static HashSet<int> LoadedIncidents = new HashSet<int>();
     static DateTime whenLoadNextIncident;
     static double travelTimeConst = 2.5;
     static double CompletionRestTime = 10;
@@ -82,36 +81,39 @@ public static class GameLoop
     static EmergencyUnit[] emergencyUnits;
     static Station[] stations;
     static Incident[] incidents;
-    static Incident[] IncidentsToRun;
+    static Incident[] LiveIncidents;
     static bool runloop = false;
     public static void Init(double traveltimeconst = 2.5, double completionresttime = 10, int incidentsthisshift = 5, double incidentstarttimelowerbound = 15, double incidentstarttimeupperbound = 30)
     {
+        Console.WriteLine("Pass 1");
         travelTimeConst = traveltimeconst;
         CompletionRestTime = completionresttime;
         IncidentsThisShift = incidentsthisshift;
         incidentStartTimeLowerBound = incidentstarttimelowerbound;
         incidentStartTimeUpperBound = incidentstarttimeupperbound;
-
+        Console.WriteLine("Pass 2");
         DateTime[] UnitClocks = new DateTime[EmergencyUnitCount];
         DateTime[] IncidentClocks = new DateTime[IncidentCount];
-
+        Console.WriteLine("Pass 3");
         emergencyUnits = D_DataFetcher<EmergencyUnit>.GetArrayOfTFrom(DataPaths.emergancyUnitsPath);
         stations = D_DataFetcher<Station>.GetArrayOfTFrom(DataPaths.stationsPath);
         incidents = D_DataFetcher<Incident>.GetArrayOfTFrom(DataPaths.incidentsPath);
-
+        Console.WriteLine("Pass 4");
         EMSArrived = new bool[IncidentsThisShift];
         R_IncidentTypeGuess = new IncidentType[IncidentsThisShift];
         R_IncidentPriorityGuess = new IncidentPriority[IncidentsThisShift];
         R_IncidentEUSent = new HashSet<EmergencyUnitType>[IncidentsThisShift];
-
+        Console.WriteLine("Pass 5");
         DateTime StartTime = DateTime.UtcNow;
         ConfigureIncidents();
+        whenLoadNextIncident = StartTime;
         SetNextIncidentTime(5, 10);
         runloop = true;
+        Console.WriteLine("Pass 6");
     }
     static void ConfigureIncidents()
     {
-        IncidentsToRun = new Incident[IncidentsThisShift];
+        LiveIncidents = new Incident[IncidentsThisShift];
         HashSet<int> UsedIncidents = new HashSet<int>();
         for (int i = 0; i < IncidentsThisShift; i++)
         {
@@ -120,8 +122,8 @@ public static class GameLoop
                 int t_rand = random.Next(IncidentCount - 1);
                 if (!UsedIncidents.Contains(t_rand))
                 {
-                    IncidentsToRun[i] = incidents[t_rand];
-                    IncidentsToRun[i].setStatus(IncidentStatus.Incoming);
+                    LiveIncidents[i] = incidents[t_rand];
+                    LiveIncidents[i].setStatus(IncidentStatus.Incoming);
                     UsedIncidents.Add(t_rand);
                 }
             }
@@ -171,7 +173,7 @@ public static class GameLoop
         DataIncident[] t_dataIncident = new DataIncident[ActiveIncidentCount];
         for (int i = 0; i < ActiveIncidentCount; i++)
         {
-            t_dataIncident[i] = IncidentsToRun[i].GetDataIncident();
+            t_dataIncident[i] = LiveIncidents[i].GetDataIncident();
         }
         return t_dataIncident;
     }
@@ -229,11 +231,11 @@ public static class GameLoop
     {
         if (TargetEmergencyUnitID > 0 && TargetEmergencyUnitID < EmergencyUnitCount && TargetIncidentID > 0 && TargetIncidentID < ActiveIncidentCount)
         {
-            if (emergencyUnits[TargetEmergencyUnitID].GetStatus() == AvailabilityStatus.Available && IncidentsToRun[TargetIncidentID].getIncidentStatus() == IncidentStatus.Incoming)
+            if (emergencyUnits[TargetEmergencyUnitID].GetStatus() == AvailabilityStatus.Available && LiveIncidents[TargetIncidentID].getIncidentStatus() == IncidentStatus.Incoming)
             {
                 double t_traveltime = CompletionRestTime + travelTimeConst * RouteLength(emergencyUnits[TargetEmergencyUnitID].getPosition(), incidents[TargetIncidentID].getPosition());
 
-                IncidentsToRun[TargetIncidentID].setStatus(IncidentStatus.Active);
+                LiveIncidents[TargetIncidentID].setStatus(IncidentStatus.Active);
                 IncidentClocks[TargetIncidentID] = DateTime.UtcNow.AddSeconds(t_traveltime);
 
                 emergencyUnits[TargetEmergencyUnitID].SetStatus(AvailabilityStatus.Unavailable);
@@ -259,10 +261,24 @@ public static class GameLoop
 
     static void GetReport()
     {
-        // TO DO : Check if the player sent the correct type of emergency unit
+
     }
     static void AssembleReport()
     {
+        // REPORT WILL NEED :
+        // Correct EU Types
+        // Guessed EU Types
 
+        // Check is all incidents have received help
+        // Correct incident types
+        // Guessed incident types
+
+        // Correct incident priorities
+        // Guessed incident priorities
+
+        // # of incidents
+
+        // Output score and what player did wrong
+        // Getting the report ends the game
     }
 }
