@@ -86,41 +86,45 @@ public static class GameLoop
     static bool runloop = false;
     public static void Init(double traveltimeconst = 2.5, double completionresttime = 10, int incidentsthisshift = 5, double incidentstarttimelowerbound = 15, double incidentstarttimeupperbound = 30)
     {
-        //Console.WriteLine("Pass 1");
+
         travelTimeConst = traveltimeconst;
         CompletionRestTime = completionresttime;
         IncidentsThisShift = incidentsthisshift;
         incidentStartTimeLowerBound = incidentstarttimelowerbound;
         incidentStartTimeUpperBound = incidentstarttimeupperbound;
-        //Console.WriteLine("Pass 2");
-        DateTime[] UnitClocks = new DateTime[EmergencyUnitCount];
-        DateTime[] IncidentClocks = new DateTime[IncidentCount];
-        //Console.WriteLine("Pass 3");
+
+        ConfigureClocks();
+
         emergencyUnits = D_DataFetcher<EmergencyUnit>.GetArrayOfTFrom(DataPaths.emergancyUnitsPath);
         stations = D_DataFetcher<Station>.GetArrayOfTFrom(DataPaths.stationsPath);
         incidents = D_DataFetcher<Incident>.GetArrayOfTFrom(DataPaths.incidentsPath);
-        //Console.WriteLine("Pass 4");
+
         EMSArrived = new bool[IncidentsThisShift];
         R_IncidentTypeGuess = new IncidentType[IncidentsThisShift];
         R_IncidentPriorityGuess = new IncidentPriority[IncidentsThisShift];
         R_IncidentEUSent = new HashSet<EmergencyUnitType>[IncidentsThisShift];
-        //Console.WriteLine("Pass 5");
+
         DateTime StartTime = DateTime.UtcNow;
-        //Console.WriteLine("Pass 5.1");
+
         ConfigureIncidents();
-        //Console.WriteLine("Pass 5.2");
+
         whenLoadNextIncident = StartTime;
-        //Console.WriteLine("Pass 5.3");
+
         SetNextIncidentTime(5, 10);
-        //Console.WriteLine("Pass 5.4");
+
         runloop = true;
-        //Console.WriteLine("Pass 6");
+    }
+    static void ConfigureClocks()
+    {
+        UnitClocks = new DateTime[EmergencyUnitCount];
+        for (int i = 0; i < EmergencyUnitCount; i++) { UnitClocks[i] = DateTime.MinValue; }
+        IncidentClocks = new DateTime[IncidentCount];
+        for (int i = 0; i < IncidentsThisShift; i++) { IncidentClocks[i] = DateTime.MinValue; }
     }
     static void ConfigureIncidents()
     {
         LiveIncidents = new Incident[IncidentsThisShift];
         HashSet<int> UsedIncidents = new HashSet<int>();
-        Console.WriteLine("Pass 5.1.1");
         for (int i = 0; i < IncidentsThisShift; i++)
         {
             while (UsedIncidents.Count < IncidentsThisShift)
@@ -132,28 +136,21 @@ public static class GameLoop
                     LiveIncidents[i].setStatus(IncidentStatus.Incoming);
                     UsedIncidents.Add(t_rand);
                 }
-                /*
-                foreach (int el in UsedIncidents)
-                {
-                    Console.Write(el + " ");
-                }
-                Console.WriteLine(t_rand);
-                Thread.Sleep(5000);*/
             }
-
         }
     }
     public static void UpdateGame()
     {
         if (!runloop) { return; }
         DateTime currentTime = DateTime.UtcNow;
-        if (whenLoadNextIncident != default && currentTime >= whenLoadNextIncident)
+        if (whenLoadNextIncident != DateTime.MinValue && currentTime >= whenLoadNextIncident)
         {
             StartNextIncident();
         }
         for (int i = 0; i < EmergencyUnitCount; i++)
         {
-            if (UnitClocks[i] != default && UnitClocks[i] > currentTime)
+            Console.WriteLine(UnitClocks[i]);
+            if (UnitClocks[i] != DateTime.MinValue && UnitClocks[i] >= currentTime)
             {
                 emergencyUnits[i].SetStatus(AvailabilityStatus.Available);
                 UnitClocks[i] = default;
@@ -161,7 +158,7 @@ public static class GameLoop
         }
         for (int i = 0; i < IncidentsThisShift; i++)
         {
-            if (IncidentClocks[i] != default && IncidentClocks[i] > currentTime)
+            if (IncidentClocks[i] != DateTime.MinValue && IncidentClocks[i] > currentTime)
             {
                 EMSArrived[i] = true;
                 IncidentClocks[i] = default;

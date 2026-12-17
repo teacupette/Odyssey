@@ -38,7 +38,7 @@ void Termin(string InputLine = "T:\\> ")
 {
     Console.Write(InputLine);
     string? input = Console.ReadLine();
-    //if (ingame) { GameLoop.UpdateGame(); }
+    if (ingame) { GameLoop.UpdateGame(); GetIncidents(); }
     if (input == null)
     {
         InvalidCommand();
@@ -52,6 +52,7 @@ void Termin(string InputLine = "T:\\> ")
 
     if (mri[0] == "quit") { Environment.Exit(0); }
     if (mri[0] == "clear" || mri[0] == "c") { Console.Clear(); return; }
+    if (mri[0] == "u") { GameLoop.UpdateGame(); return; }
     if (ingame)
     {
         switch (mri[0])
@@ -108,7 +109,7 @@ void Termin(string InputLine = "T:\\> ")
 
 void MainLoop()
 {
-    //if (ingame) { GameLoop.UpdateGame(); }
+    if (ingame) { GameLoop.UpdateGame(); }
     Termin();
 }
 while (true)
@@ -356,10 +357,8 @@ void IntroStartGame()
     // MISSING BACK END IMPLEMENTATION (IMPOSSIBLE AS OF NOW)
     // ingame = true; is provisional for debugging but it will be contained
     // GOAL : run GameLoop.Init() with the desired settings and then go to the game loop on the front end aswell.
+
     GameLoop.Init();
-
-    // some useful commands you probably should run some variants of
-
     emergencyUnits = GameLoop.GetEmergencyUnits();
     stations = GameLoop.GetStations();
     incidents = new DataIncident[IncidentsThisShift];
