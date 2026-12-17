@@ -37,7 +37,7 @@ DataIncident[] incidents = [];
 void Termin(string InputLine = "T:\\> ")
 {
     Console.Write(InputLine);
-    string? input = Console.ReadLine();
+    string? input = Console.ReadLine().TrimEnd();
     if (ingame) { GameLoop.UpdateGame(); GetIncidents(); }
     if (input == null)
     {
