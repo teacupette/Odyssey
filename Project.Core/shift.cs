@@ -2,12 +2,6 @@ using static System.Math;
 using static System.Random;
 using Project.Data;
 using System.Dynamic;
-using System.Net.NetworkInformation;
-using System.Runtime.CompilerServices;
-using System.Security;
-using System.Diagnostics;
-using System.Data;
-using System.Linq.Expressions;
 namespace Project.Core;
 /*
 D_IncidentCreator.MakeEmergencyUnitJson(
@@ -78,6 +72,12 @@ public static class GameLoop
     static HashSet<EmergencyUnitType>[] R_IncidentEUSent;
     static IncidentType[] R_IncidentTypeGuess;
     static IncidentPriority[] R_IncidentPriorityGuess;
+    static readonly int RP_PenaltyWrongEUSent = 20;
+    static readonly int RP_CorrectEUSent = 50;
+    static readonly int RP_PenaltyWrongPriorityGuessed = 20;
+    static readonly int RP_CorrectPriorityGuessed = 50;
+    static readonly int RP_PenaltyWrongTypeGuessed = 50;
+    static readonly int RP_CorrectTypeGuessed = 50;
     static bool[] EMSArrived;
     static EmergencyUnit[] emergencyUnits;
     static Station[] stations;
@@ -149,7 +149,6 @@ public static class GameLoop
         }
         for (int i = 0; i < EmergencyUnitCount; i++)
         {
-            Console.WriteLine(UnitClocks[i]);
             if (UnitClocks[i] != DateTime.MinValue && UnitClocks[i] >= currentTime)
             {
                 emergencyUnits[i].SetStatus(AvailabilityStatus.Available);
@@ -269,26 +268,63 @@ public static class GameLoop
         return Math.Abs(A[0] - B[0]) + Math.Abs(A[1] - B[1]);
     }
 
-    static void GetReport()
+    public static DataReport? GetReport()
     {
+        // Check if all incidents have received help
+        if (ActiveIncidentCount != IncidentsThisShift) { return null; }
 
-    }
-    static void AssembleReport()
-    {
-        // REPORT WILL NEED :
-        // Correct EU Types
-        // Guessed EU Types
+        // Every element of R_IncidentEUSent must have at least 1 member (it's a set)
+        foreach (HashSet<EmergencyUnitType> set in R_IncidentEUSent) { if (set.Count == 0) { return null; } }
 
-        // Check is all incidents have received help
-        // Correct incident types
-        // Guessed incident types
-
-        // Correct incident priorities
-        // Guessed incident priorities
-
-        // # of incidents
-
-        // Output score and what player did wrong
+        // Check if every incident recieved an emergency unit and has an assigned type & priority
+        foreach (Incident incident in LiveIncidents)
+        {
+            if (incident.getIncidentStatus() != IncidentStatus.Completed) { return null; }
+            // WAIT FOR JAKUB THEN FINISH!!!!!!!!!!
+        }
         // Getting the report ends the game
+
+        return AssembleReport();
+    }
+    static DataReport AssembleReport()
+    {
+        int t_score = 0;
+        // REPORT WILL NEED :
+        // Correct incident types
+        IncidentType[] t_CorrectIncidentTypes = new IncidentType[IncidentsThisShift];
+        // Guessed incident types = R_IncidentTypeGuess
+        // Correct EU Types
+        EmergencyUnitType[] t_CorrectEUTypes = new EmergencyUnitType[IncidentsThisShift];
+        // Correct incident priorities
+        IncidentPriority[] t_CorrectIncidentPriorities = new IncidentPriority[IncidentsThisShift];
+        // Guessed incident priorities = R_IncidentPriorityGuess
+
+        for (int i = 0; i < IncidentsThisShift; i++)
+        {
+            // Format correct values into arrays for the report
+            t_CorrectIncidentTypes[i] = LiveIncidents[i].getIncidentType();
+            t_CorrectEUTypes[i] = (EmergencyUnitType)t_CorrectIncidentTypes[i];
+            t_CorrectIncidentPriorities[i] = LiveIncidents[i].getIncidentPriority();
+
+            // Compare sent EU to desired
+            int t_gotEUright = 0;
+            if (R_IncidentEUSent[i].Contains(t_CorrectEUTypes[i]))
+            {
+                t_score += RP_CorrectEUSent;
+                t_gotEUright = 1;
+            }
+            t_score -= (R_IncidentEUSent[i].Count() - t_gotEUright) * RP_PenaltyWrongEUSent;
+
+            // Compare guessed priority to desired
+            int t_prioritydelta = Abs((int)t_CorrectIncidentPriorities[i]) - Abs((int)R_IncidentPriorityGuess[i]);
+            if (t_prioritydelta == 0) { t_score += RP_CorrectPriorityGuessed; }
+            else { t_score -= t_prioritydelta * RP_PenaltyWrongPriorityGuessed; }
+
+            // Compare guessed type to desired
+            if (R_IncidentTypeGuess[i] == t_CorrectIncidentTypes[i]) { t_score += RP_CorrectTypeGuessed; }
+            else { t_score -= RP_PenaltyWrongTypeGuessed; }
+        }
+
+        return new DataReport(t_score, t_CorrectIncidentTypes, R_IncidentTypeGuess, t_CorrectEUTypes, R_IncidentEUSent, t_CorrectIncidentPriorities, R_IncidentPriorityGuess);
     }
 }
