@@ -291,9 +291,9 @@ void ListType(string[] args)
     if (args.Length == 1) //User typed "list" or "l"
     {
         Console.WriteLine("----------Available lists----------");
-        Console.WriteLine("Emergency units:\tunits, u");
-        Console.WriteLine("Emergency stations:\tstations, s");
-        Console.WriteLine("Incidents:\tincidents, i");
+        Console.WriteLine("Emergency units:\tunits (u)");
+        Console.WriteLine("Emergency stations:\tstations (s)");
+        Console.WriteLine("Incidents:\t\tincidents (i)");
         Console.WriteLine("\nInput: l <list type>");
         Console.WriteLine("Example: l units\n");
     }
@@ -304,37 +304,36 @@ void ListType(string[] args)
 
             case "units":
             case "u":
-                Console.WriteLine("----------Emergency units----------");
-                Console.WriteLine("| {0,-10} | {1,-10} | {2,-10} |", "Units", "ID", "Status");
+                Console.WriteLine("---------------Emergency units---------------");
+                Console.WriteLine("| {0,-20} | {1,-5} | {2,-10} |", "Units", "ID", "Status");
 
                 foreach (DataEmergencyUnit obj in emergencyUnits)
                 {
-                    string ListUnits = String.Format("| {0,-10} | {1,-10} | {2,-10} |", obj.name, obj.ID, obj.status);
+                    string ListUnits = String.Format("| {0,-20} | {1,-5} | {2,-10} |", obj?.name, obj?.ID, obj?.status);
                     Console.WriteLine(ListUnits);
                 }
                 break;
 
             case "stations":
             case "s":
-                Console.WriteLine("----------Stations----------");
-                Console.WriteLine("| {0,-10} | {1,-10} |", "Station", "ID");
+                Console.WriteLine("------------Stations------------");
+                Console.WriteLine("| {0,-20} | {1,-5} |", "Station", "ID");
 
                 foreach (DataStation obj in stations)
                 {
-                    string ListUnits = String.Format("| {0,-10} | {1,-10} |", obj.name, obj.ID);
+                    string ListUnits = String.Format("| {0,-20} | {1,-5} |", obj?.name, obj?.ID);
                     Console.WriteLine(ListUnits);
                 }
                 break;
 
-            //////////////////Is there a way to add priority?//////////////////
             case "incidents":
             case "i":
-                Console.WriteLine("----------Incidents----------");
-                Console.WriteLine("| {0,-10} | {1,-10} |", "Name", "ID");
+                Console.WriteLine("----------------------------------------------Incidents----------------------------------------------");
+                Console.WriteLine("| {0,-20} | {1,-5} | {2,-20} | {3,-20} | {4,-20} |", "Name", "ID", "Status", "Priority", "Type");
 
                 foreach (DataIncident obj in incidents)
                 {
-                    string ListIncidents = string.Format("| {0,-10} | {1,-10} |", obj.name, obj.ID);
+                    string ListIncidents = string.Format("| {0,-20} | {1,-5} | {2,-20} | {3,-20} | {4,-20} |", obj?.name, obj?.ID, obj?.statusGuess, obj?.priorityGuess, obj?.typeGuess);
                     Console.WriteLine(ListIncidents);
                 }
                 Console.WriteLine("For more details, use the view input: v <Name> or v <ID>");
