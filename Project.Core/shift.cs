@@ -68,7 +68,7 @@ public static class GameLoop
     static int IncidentsThisShift = 5;
     static readonly int IncidentCount = 17;
     static readonly int EmergencyUnitCount = 10;
-    static readonly int StationCount = 10;
+    static readonly int StationCount = 3;
     static double incidentStartTimeLowerBound = 10;
     static double incidentStartTimeUpperBound = 40;
     static int ActiveIncidentCount = 0;
