@@ -82,6 +82,7 @@ void Termin(string InputLine = "T:\\> ")
                 break;
 
             case "report":
+            case "r":
                 TryReport();
                 break;
 
@@ -223,15 +224,19 @@ void GameHelp(string[] args)
     if (args.Length == 1)
     {
         Console.WriteLine("list (l) - lists incident types and their respective properties");
+        Console.WriteLine("view (v) + id - displays information about the incident that has that id");
         Console.WriteLine("set (s) - sets the priority or type of an incident");
         Console.WriteLine("assign (a) - assigns a unit to an incident");
-        Console.WriteLine("start - starts the game");
+        //Console.WriteLine("start - starts the game"); ???
+        Console.WriteLine("report (r) - WIP"); //needs to be changed
+
         Console.WriteLine("clear (c) - clears the terminal");
         Console.WriteLine("help - displays a list of commands, or the specifics of a command");
+        Console.WriteLine("quit - quits the app");
     }
     else
     {
-        switch (args[1])
+        switch (args[1]) //missing view (v) and report (r)
         {
 
             case "list":
