@@ -38,7 +38,7 @@ void Termin(string InputLine = "T:\\> ")
 {
     Console.Write(InputLine);
     string? input = Console.ReadLine();
-    if (ingame) { GameLoop.UpdateGame(); }
+    if (ingame) { GameLoop.UpdateGame(); GetIncidents(); }
     if (input == null)
     {
         InvalidCommand();
