@@ -357,10 +357,8 @@ void IntroStartGame()
     // MISSING BACK END IMPLEMENTATION (IMPOSSIBLE AS OF NOW)
     // ingame = true; is provisional for debugging but it will be contained
     // GOAL : run GameLoop.Init() with the desired settings and then go to the game loop on the front end aswell.
+
     GameLoop.Init();
-
-    // some useful commands you probably should run some variants of
-
     emergencyUnits = GameLoop.GetEmergencyUnits();
     stations = GameLoop.GetStations();
     incidents = new DataIncident[IncidentsThisShift];
