@@ -127,7 +127,7 @@ public static class GameLoop
         HashSet<int> UsedIncidents = new HashSet<int>();
         for (int i = 0; i < IncidentsThisShift; i++)
         {
-            while (UsedIncidents.Count < IncidentsThisShift)
+            while (true)
             {
                 int t_rand = random.Next(IncidentCount);
                 if (!UsedIncidents.Contains(t_rand))
