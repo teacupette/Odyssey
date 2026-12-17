@@ -345,9 +345,12 @@ void ListType(string[] args)
                 Console.WriteLine("----------------------------------------------Incidents----------------------------------------------");
                 Console.WriteLine("| {0,-50} | {1,-5} | {2,-20} | {3,-20} | {4,-20} |", "Name", "ID", "Status", "Priority", "Type");
 
+                int t_index = 0;
                 foreach (DataIncident obj in incidents)
                 {
-                    string ListIncidents = string.Format("| {0,-50} | {1,-5} | {2,-20} | {3,-20} | {4,-20} |", obj?.name, obj?.ID, obj?.statusGuess, obj?.priorityGuess, obj?.typeGuess);
+                    if (obj == null) { continue; }
+                    string ListIncidents = string.Format("| {0,-50} | {1,-5} | {2,-20} | {3,-20} | {4,-20} |", obj?.name, t_index, obj?.statusGuess, obj?.priorityGuess, obj?.typeGuess);
+                    t_index++;
                     Console.WriteLine(ListIncidents);
                 }
                 Console.WriteLine("For more details, use the view input: v <Name> or v <ID>");
@@ -368,7 +371,7 @@ void ListType(string[] args)
 void IntroStartGame()
 {
     // intro cmd
-    // MISSING BACK END IMPLEMENTATION (IMPOSSIBLE AS OF NOW)
+
     // ingame = true; is provisional for debugging but it will be contained
     // GOAL : run GameLoop.Init() with the desired settings and then go to the game loop on the front end aswell.
 
@@ -377,6 +380,8 @@ void IntroStartGame()
     stations = GameLoop.GetStations();
     incidents = new DataIncident[IncidentsThisShift];
     ingame = true;
+    Console.Clear();
+    Console.WriteLine("Simulator is live!");
 
 }
 
