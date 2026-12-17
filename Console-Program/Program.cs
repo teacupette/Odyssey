@@ -66,6 +66,11 @@ void Termin(string InputLine = "T:\\> ")
                 ListType(mri);
                 break;
 
+            case "view":
+            case "v":
+                ViewIncident(mri);
+                break;
+
             case "set":
             case "s":
                 GuessHandler(mri);
@@ -333,11 +338,11 @@ void ListType(string[] args)
             case "incidents":
             case "i":
                 Console.WriteLine("----------------------------------------------Incidents----------------------------------------------");
-                Console.WriteLine("| {0,-20} | {1,-5} | {2,-20} | {3,-20} | {4,-20} |", "Name", "ID", "Status", "Priority", "Type");
+                Console.WriteLine("| {0,-50} | {1,-5} | {2,-20} | {3,-20} | {4,-20} |", "Name", "ID", "Status", "Priority", "Type");
 
                 foreach (DataIncident obj in incidents)
                 {
-                    string ListIncidents = string.Format("| {0,-20} | {1,-5} | {2,-20} | {3,-20} | {4,-20} |", obj?.name, obj?.ID, obj?.statusGuess, obj?.priorityGuess, obj?.typeGuess);
+                    string ListIncidents = string.Format("| {0,-50} | {1,-5} | {2,-20} | {3,-20} | {4,-20} |", obj?.name, obj?.ID, obj?.statusGuess, obj?.priorityGuess, obj?.typeGuess);
                     Console.WriteLine(ListIncidents);
                 }
                 Console.WriteLine("For more details, use the view input: v <Name> or v <ID>");
@@ -443,16 +448,17 @@ void ViewIncident(string[] args)
 {
     if (args.Length == 1)
     {
-        ListType(new string[] { "list", "incidents" }); //Moves to case "incidents" within ListType, needs testing
+        ListType(new string[] { "list", "incidents" }); //Moves to case "incidents" within ListType
     }
     else if (args.Length == 2)
     {
         foreach (DataIncident obj in incidents)
         {
+            if (obj == null) { continue; } //Temp., until the gameloop is fixed
             if (args[1] == obj.name || args[1] == obj.ID.ToString())
             {
-                Console.WriteLine($"----------Description----------\n{obj.description}");
-                Console.WriteLine($"----------Call----------\n{obj.call}");
+                Console.WriteLine($"----------Description----------\n{obj?.description}");
+                Console.WriteLine($"----------Call----------\n{obj?.call}");
             }
         }
     }
