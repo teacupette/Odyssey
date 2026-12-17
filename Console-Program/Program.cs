@@ -52,7 +52,7 @@ void Termin(string InputLine = "T:\\> ")
 
     if (mri[0] == "quit") { Environment.Exit(0); }
     if (mri[0] == "clear" || mri[0] == "c") { Console.Clear(); return; }
-    if (mri[0] == "u") { GameLoop.UpdateGame(); return; }
+    // if (mri[0] == "u") { GameLoop.UpdateGame(); return; }
     if (ingame)
     {
         switch (mri[0])
