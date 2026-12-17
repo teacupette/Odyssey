@@ -313,12 +313,12 @@ void ListType(string[] args)
 
             case "units":
             case "u":
-                Console.WriteLine("---------------Emergency units---------------");
-                Console.WriteLine("| {0,-20} | {1,-5} | {2,-10} |", "Units", "ID", "Status");
+                Console.WriteLine("---------------------Emergency units---------------------");
+                Console.WriteLine("| {0,-20} | {1,-5} | {2,-30} | {3, -10}", "Units", "ID", "Type", "Status");
 
                 foreach (DataEmergencyUnit obj in emergencyUnits)
                 {
-                    string ListUnits = String.Format("| {0,-20} | {1,-5} | {2,-10} |", obj?.name, obj?.ID, obj?.status);
+                    string ListUnits = String.Format("| {0,-20} | {1,-5} | {2,-30} | {3,-10} |", obj?.name, obj?.ID, obj?.emergencyUnitType, obj?.status);
                     Console.WriteLine(ListUnits);
                 }
                 break;

@@ -7,11 +7,11 @@ public enum AvailabilityStatus
 }
 public enum EmergencyUnitType
 {
-    Ambulance = 1,
-    Firetruck = 2,
-    FiretruckLadder = 4,
-    FiretruckTraffic = 5,
-    PoliceCar = 3
+    Ambulance = 0,
+    Firetruck = 1,
+    FiretruckLadder = 2,
+    FiretruckTraffic = 3,
+    PoliceCar = 4
 }
 public enum IncidentPriority
 {
@@ -28,9 +28,9 @@ public enum IncidentStatus
 }
 public enum IncidentType
 {
-    Medical = 1,
-    Fire = 2,
-    Police = 3
+    Medical = 0,
+    Fire = 1,
+    Police = 2
 }
 
 public enum StationType
