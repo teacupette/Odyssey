@@ -129,12 +129,13 @@ public static class GameLoop
         {
             while (UsedIncidents.Count < IncidentsThisShift)
             {
-                int t_rand = random.Next(IncidentCount - 1);
+                int t_rand = random.Next(IncidentCount);
                 if (!UsedIncidents.Contains(t_rand))
                 {
                     LiveIncidents[i] = incidents[t_rand];
                     LiveIncidents[i].setStatus(IncidentStatus.Incoming);
                     UsedIncidents.Add(t_rand);
+                    break;
                 }
             }
         }
