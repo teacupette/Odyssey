@@ -7,6 +7,7 @@ using System.Runtime.CompilerServices;
 using System.Security;
 using System.Diagnostics;
 using System.Data;
+using System.Linq.Expressions;
 namespace Project.Core;
 /*
 D_IncidentCreator.MakeEmergencyUnitJson(
@@ -85,39 +86,44 @@ public static class GameLoop
     static bool runloop = false;
     public static void Init(double traveltimeconst = 2.5, double completionresttime = 10, int incidentsthisshift = 5, double incidentstarttimelowerbound = 15, double incidentstarttimeupperbound = 30)
     {
-        Console.WriteLine("Pass 1");
+        //Console.WriteLine("Pass 1");
         travelTimeConst = traveltimeconst;
         CompletionRestTime = completionresttime;
         IncidentsThisShift = incidentsthisshift;
         incidentStartTimeLowerBound = incidentstarttimelowerbound;
         incidentStartTimeUpperBound = incidentstarttimeupperbound;
-        Console.WriteLine("Pass 2");
+        //Console.WriteLine("Pass 2");
         DateTime[] UnitClocks = new DateTime[EmergencyUnitCount];
         DateTime[] IncidentClocks = new DateTime[IncidentCount];
-        Console.WriteLine("Pass 3");
+        //Console.WriteLine("Pass 3");
         emergencyUnits = D_DataFetcher<EmergencyUnit>.GetArrayOfTFrom(DataPaths.emergancyUnitsPath);
         stations = D_DataFetcher<Station>.GetArrayOfTFrom(DataPaths.stationsPath);
         incidents = D_DataFetcher<Incident>.GetArrayOfTFrom(DataPaths.incidentsPath);
-        Console.WriteLine("Pass 4");
+        //Console.WriteLine("Pass 4");
         EMSArrived = new bool[IncidentsThisShift];
         R_IncidentTypeGuess = new IncidentType[IncidentsThisShift];
         R_IncidentPriorityGuess = new IncidentPriority[IncidentsThisShift];
         R_IncidentEUSent = new HashSet<EmergencyUnitType>[IncidentsThisShift];
-        Console.WriteLine("Pass 5");
+        //Console.WriteLine("Pass 5");
         DateTime StartTime = DateTime.UtcNow;
+        //Console.WriteLine("Pass 5.1");
         ConfigureIncidents();
+        //Console.WriteLine("Pass 5.2");
         whenLoadNextIncident = StartTime;
+        //Console.WriteLine("Pass 5.3");
         SetNextIncidentTime(5, 10);
+        //Console.WriteLine("Pass 5.4");
         runloop = true;
-        Console.WriteLine("Pass 6");
+        //Console.WriteLine("Pass 6");
     }
     static void ConfigureIncidents()
     {
         LiveIncidents = new Incident[IncidentsThisShift];
         HashSet<int> UsedIncidents = new HashSet<int>();
+        Console.WriteLine("Pass 5.1.1");
         for (int i = 0; i < IncidentsThisShift; i++)
         {
-            while (true)
+            while (UsedIncidents.Count < IncidentsThisShift)
             {
                 int t_rand = random.Next(IncidentCount - 1);
                 if (!UsedIncidents.Contains(t_rand))
@@ -126,6 +132,13 @@ public static class GameLoop
                     LiveIncidents[i].setStatus(IncidentStatus.Incoming);
                     UsedIncidents.Add(t_rand);
                 }
+                /*
+                foreach (int el in UsedIncidents)
+                {
+                    Console.Write(el + " ");
+                }
+                Console.WriteLine(t_rand);
+                Thread.Sleep(5000);*/
             }
 
         }
