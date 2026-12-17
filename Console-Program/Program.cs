@@ -76,6 +76,10 @@ void Termin(string InputLine = "T:\\> ")
                 AssignUnit(mri);
                 break;
 
+            case "report":
+                TryReport();
+                break;
+
             default:
                 InvalidCommand(mri);
                 break;
@@ -407,6 +411,14 @@ void GuessHandler(string[] args)
             Console.WriteLine("Parameter not recognized! Check for possible typos or invalid parameters");
         }
     }
+}
+void TryReport()
+{
+    // live cmd
+    // use GameLoop.GetReport(); to get a report when the game is finished, note that the method will return null if you haven't submitted everything necessary
+    // GOAL : if it returns null -> inform the player
+    // GOAL : if it returns an actual DataReport object then end the game and display the data
+
 }
 
 void GuessPriority(string[] args)
