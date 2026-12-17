@@ -38,7 +38,7 @@ void Termin(string InputLine = "T:\\> ")
 {
     Console.Write(InputLine);
     string? input = Console.ReadLine();
-    //if (ingame) { GameLoop.UpdateGame(); }
+    if (ingame) { GameLoop.UpdateGame(); }
     if (input == null)
     {
         InvalidCommand();
@@ -52,6 +52,7 @@ void Termin(string InputLine = "T:\\> ")
 
     if (mri[0] == "quit") { Environment.Exit(0); }
     if (mri[0] == "clear" || mri[0] == "c") { Console.Clear(); return; }
+    if (mri[0] == "u") { GameLoop.UpdateGame(); return; }
     if (ingame)
     {
         switch (mri[0])
@@ -108,7 +109,7 @@ void Termin(string InputLine = "T:\\> ")
 
 void MainLoop()
 {
-    //if (ingame) { GameLoop.UpdateGame(); }
+    if (ingame) { GameLoop.UpdateGame(); }
     Termin();
 }
 while (true)

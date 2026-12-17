@@ -93,8 +93,7 @@ public static class GameLoop
         incidentStartTimeLowerBound = incidentstarttimelowerbound;
         incidentStartTimeUpperBound = incidentstarttimeupperbound;
 
-        DateTime[] UnitClocks = new DateTime[EmergencyUnitCount];
-        DateTime[] IncidentClocks = new DateTime[IncidentCount];
+        ConfigureClocks();
 
         emergencyUnits = D_DataFetcher<EmergencyUnit>.GetArrayOfTFrom(DataPaths.emergancyUnitsPath);
         stations = D_DataFetcher<Station>.GetArrayOfTFrom(DataPaths.stationsPath);
@@ -114,6 +113,13 @@ public static class GameLoop
         SetNextIncidentTime(5, 10);
 
         runloop = true;
+    }
+    static void ConfigureClocks()
+    {
+        UnitClocks = new DateTime[EmergencyUnitCount];
+        for (int i = 0; i < EmergencyUnitCount; i++) { UnitClocks[i] = DateTime.MinValue; }
+        IncidentClocks = new DateTime[IncidentCount];
+        for (int i = 0; i < IncidentsThisShift; i++) { IncidentClocks[i] = DateTime.MinValue; }
     }
     static void ConfigureIncidents()
     {
@@ -137,13 +143,14 @@ public static class GameLoop
     {
         if (!runloop) { return; }
         DateTime currentTime = DateTime.UtcNow;
-        if (whenLoadNextIncident != default && currentTime >= whenLoadNextIncident)
+        if (whenLoadNextIncident != DateTime.MinValue && currentTime >= whenLoadNextIncident)
         {
             StartNextIncident();
         }
         for (int i = 0; i < EmergencyUnitCount; i++)
         {
-            if (UnitClocks[i] != default && UnitClocks[i] > currentTime)
+            Console.WriteLine(UnitClocks[i]);
+            if (UnitClocks[i] != DateTime.MinValue && UnitClocks[i] >= currentTime)
             {
                 emergencyUnits[i].SetStatus(AvailabilityStatus.Available);
                 UnitClocks[i] = default;
@@ -151,7 +158,7 @@ public static class GameLoop
         }
         for (int i = 0; i < IncidentsThisShift; i++)
         {
-            if (IncidentClocks[i] != default && IncidentClocks[i] > currentTime)
+            if (IncidentClocks[i] != DateTime.MinValue && IncidentClocks[i] > currentTime)
             {
                 EMSArrived[i] = true;
                 IncidentClocks[i] = default;
