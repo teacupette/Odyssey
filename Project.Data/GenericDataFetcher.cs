@@ -14,9 +14,10 @@ public static class D_DataFetcher<T>
         {"Stations","../Project.Data/data/stationData.json"},
         {"EmergencyUnits","../Project.Data/data/emergencyUnitData.json"}
     };
-    public static T[] GetArrayOf(string from)
+    public static T[] GetArrayOf(string name)
     {
-        string filename = filePaths[from];
+        if (!filePaths.ContainsKey(name)) { throw new JsonInvalidTypeException(name + " is not a valid type"); }
+        string filename = filePaths[name];
 
         if (!File.Exists(filename)) { throw new JsonDNEException(filename + " doesn't exist"); }
 
@@ -24,7 +25,7 @@ public static class D_DataFetcher<T>
 
         T[]? incidents = JsonSerializer.Deserialize<T[]>(IData);
 
-        if (incidents == null) { throw new NullJsonException(filename + " is null and was referenced"); }
+        if (incidents == null) { throw new JsonNullException(filename + " is null and was referenced"); }
 
         return incidents;
     }

@@ -5,21 +5,15 @@ namespace Project.Data;
 [Serializable]
 public class JsonDNEException : Exception
 {
-    public JsonDNEException(){}
-    public JsonDNEException(string message) : base(message){}
-    public JsonDNEException(string message, Exception DefaultMapDNEException) : base (message, DefaultMapDNEException){}
+    public JsonDNEException(string message) : base(message) { }
 }
 [Serializable]
-public class InvalidIDException : Exception
+public class JsonInvalidTypeException : Exception
 {
-    public InvalidIDException(){}
-    public InvalidIDException(string message) : base(message){}
-    public InvalidIDException(string message, Exception invalidIdException) : base(message, invalidIdException){}
+    public JsonInvalidTypeException(string message) : base(message) { }
 }
 [Serializable]
-public class NullJsonException : Exception
+public class JsonNullException : Exception
 {
-    public NullJsonException(){}
-    public NullJsonException(string message) : base(message){}
-    public NullJsonException(string message, Exception invalidIdException) : base(message, invalidIdException){}
+    public JsonNullException(string message) : base(message) { }
 }
