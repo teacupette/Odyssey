@@ -27,6 +27,15 @@ Dictionary<string, IncidentType> IncidentType_LOOKUP = new Dictionary<string, In
     ["police"] = IncidentType.Police,
     ["p"] = IncidentType.Police
 };
+Dictionary<string, IncidentPriority> IncidentPriority_LOOKUP = new Dictionary<string, IncidentPriority>
+{
+    ["low"] = IncidentPriority.Low,
+    ["l"] = IncidentPriority.Low,
+    ["medium"] = IncidentPriority.Medium,
+    ["m"] = IncidentPriority.Medium,
+    ["high"] = IncidentPriority.High,
+    ["h"] = IncidentPriority.High
+};
 //***************  END LOOKUP TABLES  *********************
 
 
@@ -463,25 +472,33 @@ void GuessType(string[] args)
     // First element will be "set" or "s", 2nd element will be Incident ID, 3rd element will be ("type" or "t")
     // GOAL : use GameLoop.W_GuessIncidentType() to submit the desired type to the back end (also allow 1 letter aliases for the types)
     // GOAL : save the desired type to the local incidentdata
-
-    int selectedIncidentId = Convert.ToInt32(args[2]);
-    
-    if (incidents.FirstOrDefault(_incident => _incident !=  null && _incident.ID == selectedIncidentId) == default)
+    if (args.Length < 4)
     {
-        Console.WriteLine($"Incident with the ID: \"{selectedIncidentId}\" dose not exist");
+        Console.WriteLine("Parameters not given/missing!");
         return;
     }
 
-    if (!IncidentType_LOOKUP.ContainsKey(args[3]))
+    try
     {
-        Console.WriteLine($"\"{args[3]}\" is not a valid Incident Type");
+        int selectedIncidentId = Convert.ToInt32(args[2]);
+        DataIncident selectedIncident = incidents[selectedIncidentId];
+
+        if (!IncidentType_LOOKUP.ContainsKey(args[3]))
+        {
+            Console.WriteLine($"\"{args[3]}\" is not a valid Incident Type");
+            return;
+        }
+
+
+        GameLoop.W_GuessIncidentType(selectedIncidentId, IncidentType_LOOKUP[args[3]]);
+        selectedIncident.typeGuess = IncidentType_LOOKUP[args[3]];
+        }
+
+    catch
+    {
+        Console.WriteLine($"Incident with the ID: \"{args[2]}\" dose not exist");
         return;
     }
-
-
-    GameLoop.W_GuessIncidentType(selectedIncidentId, IncidentType_LOOKUP[args[3]]);
-    incidents.FirstOrDefault(_incident => _incident.ID == selectedIncidentId).typeGuess = IncidentType_LOOKUP[args[3]];
-
 }
 
 void ViewIncident(string[] args)

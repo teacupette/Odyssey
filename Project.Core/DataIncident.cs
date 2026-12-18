@@ -10,15 +10,25 @@ public class DataIncident : DataObject
     [JsonInclude] public string call { get; private set; }
     [JsonInclude] public string description { get; set; }
     [JsonPropertyName("type")]
-    public IncidentType? typeGuess { get; set; } //checked by user
+    public IncidentType? _typeGuess { get; set; } //checked by user
     [JsonPropertyName("status")]
     public IncidentStatus? statusGuess { get; set; } //changed automaticly
     [JsonPropertyName("priority")]
-    public IncidentPriority? priorityGuess { get; set; } //checked by user
+    public IncidentPriority? _priorityGuess { get; set; } //checked by user
+
+
+    public IncidentPriority? priorityGuess { get; set; } 
+    public IncidentType? typeGuess { get; set; } 
+
     
     public DataIncident(int ID, string name, string call, string description, int[] position) : base(ID,name,position)
     {
         this.call = call;
         this.description = description;
+
+
+        //tmp solution (by Marc)
+        this.priorityGuess = null;
+        this.typeGuess = null;
     }
 }
