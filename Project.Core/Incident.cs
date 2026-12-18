@@ -5,34 +5,22 @@ namespace Project.Core;
 public class Incident : MapObject
 {
     [JsonInclude] private DataIncident dataIncident;
-    [JsonInclude] private IncidentType type { get; set; } //checked by user
-    [JsonInclude] private IncidentStatus status { get; set; } //changed automaticly
-    [JsonInclude] private IncidentPriority priority { get; set; } //checked by user
+    [JsonInclude] private IncidentType type { get; set; }
+    [JsonInclude] private IncidentPriority priority { get; set; }
 
 
 
 
-    public Incident(IncidentType type, IncidentStatus status, IncidentPriority priority, DataIncident dataIncident) : base(dataIncident.position)
+    public Incident(IncidentType type, IncidentPriority priority, DataIncident dataIncident) : base(dataIncident.position)
     {
         this.type = type;
-        this.status = status;
         this.priority = priority;
         this.dataIncident = dataIncident;
     }
 
     public void setStatus(IncidentStatus status)
     {
-        this.status = status;
-    }
-
-    public void setPriority(IncidentPriority priority)
-    {
-        this.priority = priority;
-    }
-
-    public string getInformation()
-    {
-        return dataIncident.description; //this is just temporary
+        dataIncident.status = status;
     }
 
     public IncidentType getIncidentType()
@@ -47,12 +35,7 @@ public class Incident : MapObject
 
     public IncidentStatus getIncidentStatus()
     {
-        return status;
-    }
-
-    public int getIncidentId()
-    {
-        return dataIncident.ID;
+        return dataIncident.status;
     }
 
     public DataIncident GetDataIncident()

@@ -9,26 +9,15 @@ public class DataIncident : DataObject
     //private IncidentPriority incidentPriority;
     [JsonInclude] public string call { get; private set; }
     [JsonInclude] public string description { get; set; }
-    [JsonPropertyName("type")]
-    public IncidentType? _typeGuess { get; set; } = IncidentType.Unassigned; //checked by user
-    [JsonPropertyName("status")]
-    public IncidentStatus? statusGuess { get; set; } //changed automaticly
-    [JsonPropertyName("priority")]
-    public IncidentPriority? _priorityGuess { get; set; } = IncidentPriority.Unassigned; //checked by user
+
+    public IncidentStatus status { get; set; } = IncidentStatus.Incoming;
+    public IncidentPriority? priorityGuess { get; set; } = IncidentPriority.Unassigned;
+    public IncidentType? typeGuess { get; set; } = IncidentType.Unassigned;
 
 
-    public IncidentPriority? priorityGuess { get; set; }
-    public IncidentType? typeGuess { get; set; }
-
-
-    public DataIncident(int ID, string name, string call, string description, int[] position) : base(ID, name, position)
+    public DataIncident(string name, string call, string description, int[] position) : base(name, position)
     {
         this.call = call;
         this.description = description;
-
-
-        //tmp solution (by Marc)
-        this.priorityGuess = null;
-        this.typeGuess = null;
     }
 }

@@ -1,4 +1,4 @@
-
+/*
 using System.Text.Json;
 using Project.Core;
 namespace Project.Data;
@@ -74,8 +74,8 @@ tests.ITest(2);
  ]);
 
 tests.STest(2);
-*/
-}
 
+}
+*/
 
 

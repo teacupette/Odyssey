@@ -9,16 +9,14 @@ public enum EmergencyUnitType
 {
     Ambulance = 1,
     Firetruck = 2,
-    FiretruckLadder = 4,
-    FiretruckTraffic = 5,
     PoliceCar = 3
 }
 public enum IncidentPriority
 {
     Unassigned = 0,
-    Low,
-    Medium,
-    High,
+    Low = 1,
+    Medium = 2,
+    High = 3,
 
 }
 public enum IncidentStatus

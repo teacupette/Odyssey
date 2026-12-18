@@ -146,7 +146,7 @@ public static class GameLoop
         for (int i = 0; i < ActiveIncidentCount; i++)
         {
             t_dataIncident[i] = LiveIncidents[i].GetDataIncident();
-            t_dataIncident[i].statusGuess = LiveIncidents[i].getIncidentStatus();
+            t_dataIncident[i].status = LiveIncidents[i].getIncidentStatus();
         }
         return t_dataIncident;
     }
