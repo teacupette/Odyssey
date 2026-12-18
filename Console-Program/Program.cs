@@ -438,12 +438,25 @@ void GuessHandler(string[] args)
 void TryReport()
 {
     // live cmd
+    // Command r
     // use GameLoop.GetReport(); to get a report when the game is finished, note that the method will return null if you haven't submitted everything necessary
     // GOAL : if it returns null -> inform the player
     // GOAL : if it returns an actual DataReport object then end the game and display the data
-
+    DataReport? Report = GameLoop.GetReport();
+    if(Report == null)
+    {
+        Console.WriteLine("You have not submitted everything necessary to end your shift or there is nothing to report on!");
+    } else
+    {
+        Console.WriteLine("Shift over!");
+        Console.WriteLine("Score:" + Report.Score);
+        Console.WriteLine("Correct Type Guesses:" + Report.CorrectType);
+        Console.WriteLine("Correct Units Sent:" + Report.CorrectUnitsSent);
+        Console.WriteLine("Correct Priorities Assigned:" + Report.CorrectPriorities);
+        Console.WriteLine("The shift lasted from:" + Report.TimeStart + "to" + Report.TimeEnd);
+        Console.WriteLine("Game over! Thank you for your service :)");
+    }
 }
-
 void GuessPriority(string[] args)
 {
     // live cmd
