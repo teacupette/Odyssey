@@ -177,7 +177,7 @@ public static class GameLoop
             if (UnitClocks[i] != DateTime.MinValue && UnitClocks[i] >= currentTime)
             {
                 emergencyUnits[i].SetStatus(AvailabilityStatus.Available);
-                UnitClocks[i] = default;
+                UnitClocks[i] = DateTime.MinValue;
             }
         }
         for (int i = 0; i < IncidentsThisShift; i++)
@@ -185,7 +185,7 @@ public static class GameLoop
             if (IncidentClocks[i] != DateTime.MinValue && IncidentClocks[i] > currentTime)
             {
                 EMSArrived[i] = true;
-                IncidentClocks[i] = default;
+                IncidentClocks[i] = DateTime.MinValue;
             }
         }
     }
