@@ -75,7 +75,7 @@ void Termin(string InputLine = "T:\\> ")
 
             case "view":
             case "v":
-                //ViewIncident(mri);
+                ViewIncident(mri);
                 break;
 
             case "set":
@@ -529,7 +529,7 @@ void GuessType(string[] args)
         return;
     }
 }
-/*
+
 void ViewIncident(string[] args)
 {
     if (args.Length == 1)
@@ -538,14 +538,16 @@ void ViewIncident(string[] args)
     }
     else if (args.Length == 2)
     {
+        int t_index = 0;
         foreach (DataIncident obj in incidents)
         {
             if (obj == null) { continue; } //Temp., until the gameloop is fixed
-            if (args[1] == obj.name || args[1] == obj.ID.ToString())
+            if (args[1] == obj.name || args[1] == t_index.ToString())
             {
                 Console.WriteLine($"----------Description----------\n{obj?.description}");
                 Console.WriteLine($"----------Call----------\n{obj?.call}");
             }
+            t_index++;
         }
     }
     else
@@ -559,7 +561,7 @@ void ViewIncident(string[] args)
     // GOAL : If the 2nd element is an incident name or id, then show the call, description, etc. otherwise call out the error and use InvalidCommand()
 
 }
-*/
+
 void IntroSettings(string[] args)
 {
     // intro cmd
