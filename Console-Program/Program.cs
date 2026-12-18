@@ -48,7 +48,7 @@ double incidentStartTimeUpperBound = 40; //Max. time for an incident to take pla
 // ************** END SETTINGS FIELD *********************
 
 
-
+int t_index = 0;
 bool ingame = false;
 string[] mri;
 DataEmergencyUnit[] emergencyUnits = [];
@@ -334,6 +334,7 @@ void ListType(string[] args)
     }
     else if (args.Length == 2)//User typed <"l"> <list type>
     {
+        int t_index = 0;
         switch (args[1])
         {
 
@@ -341,11 +342,11 @@ void ListType(string[] args)
             case "u":
                 Console.WriteLine("---------------------Emergency units---------------------");
                 Console.WriteLine("| {0,-20} | {1,-5} | {2,-30} | {3, -10}", "Units", "ID", "Type", "Status");
-
                 foreach (DataEmergencyUnit obj in emergencyUnits)
                 {
-                    string ListUnits = String.Format("| {0,-20} | {1,-5} | {2,-30} | {3,-10} |", obj?.name, obj?.ID, obj?.emergencyUnitType, obj?.status);
+                    string ListUnits = String.Format("| {0,-20} | {1,-5} | {2,-30} | {3,-10} |", obj?.name, t_index, obj?.emergencyUnitType, obj?.status);
                     Console.WriteLine(ListUnits);
+                    t_index++;
                 }
                 break;
 
@@ -356,8 +357,9 @@ void ListType(string[] args)
 
                 foreach (DataStation obj in stations)
                 {
-                    string ListUnits = String.Format("| {0,-20} | {1,-5} |", obj?.name, obj?.ID);
+                    string ListUnits = String.Format("| {0,-20} | {1,-5} |", obj?.name, t_index);
                     Console.WriteLine(ListUnits);
+                    t_index++;
                 }
                 break;
 
@@ -366,7 +368,6 @@ void ListType(string[] args)
                 Console.WriteLine("----------------------------------------------Incidents----------------------------------------------");
                 Console.WriteLine("| {0,-50} | {1,-5} | {2,-20} | {3,-20} | {4,-20} |", "Name", "ID", "Status", "Priority", "Type");
 
-                int t_index = 0;
                 foreach (DataIncident obj in incidents)
                 {
                     if (obj == null) { continue; }
@@ -485,7 +486,7 @@ void GuessPriority(string[] args)
 
         GameLoop.W_GuessPriority(selectedIncidentId, IncidentPriority_LOOKUP[args[3]]);
         selectedIncident.priorityGuess = IncidentPriority_LOOKUP[args[3]];
-        }
+    }
 
     catch
     {
@@ -521,7 +522,7 @@ void GuessType(string[] args)
 
         GameLoop.W_GuessIncidentType(selectedIncidentId, IncidentType_LOOKUP[args[3]]);
         selectedIncident.typeGuess = IncidentType_LOOKUP[args[3]];
-        }
+    }
 
     catch
     {

@@ -7,34 +7,46 @@ namespace Project.Core;
 public static class GameLoop
 {
     static Random random = new Random();
+
+    static DateTime StartTime;
     static DateTime whenLoadNextIncident;
+    static DateTime[] UnitClocks;
+    static DateTime[] IncidentClocks;
+
+
+    static int IncidentCount;
+    static int EmergencyUnitCount;
+    static int StationCount;
+
+
+    const int RP_PenaltyWrongEUSent = 20;
+    const int RP_CorrectEUSent = 50;
+    const int RP_PenaltyWrongPriorityGuessed = 20;
+    const int RP_CorrectPriorityGuessed = 50;
+    const int RP_PenaltyWrongTypeGuessed = 50;
+    const int RP_CorrectTypeGuessed = 50;
+
+
     static double travelTimeConst = 2.5;
     static double CompletionRestTime = 10;
     static int IncidentsThisShift = 5;
-    static readonly int IncidentCount = 17;
-    static readonly int EmergencyUnitCount = 10;
-    static readonly int StationCount = 3;
     static double incidentStartTimeLowerBound = 10;
     static double incidentStartTimeUpperBound = 40;
-    static int ActiveIncidentCount = 0;
-    static DateTime StartTime;
-    static DateTime[] UnitClocks;
-    static DateTime[] IncidentClocks;
+
+
     static HashSet<EmergencyUnitType>[] R_IncidentEUSent;
     static IncidentType[] R_IncidentTypeGuess;
     static IncidentPriority[] R_IncidentPriorityGuess;
-    static readonly int RP_PenaltyWrongEUSent = 20;
-    static readonly int RP_CorrectEUSent = 50;
-    static readonly int RP_PenaltyWrongPriorityGuessed = 20;
-    static readonly int RP_CorrectPriorityGuessed = 50;
-    static readonly int RP_PenaltyWrongTypeGuessed = 50;
-    static readonly int RP_CorrectTypeGuessed = 50;
     static bool[] EMSArrived;
+
+    static int ActiveIncidentCount = 0;
     static EmergencyUnit[] emergencyUnits;
     static Station[] stations;
     static Incident[] incidents;
+
     static Incident[] LiveIncidents;
-    static bool runloop = false;
+
+    static bool isInitialised = false;
     public static void Init(double traveltimeconst = 2.5, double completionresttime = 10, int incidentsthisshift = 5, double incidentstarttimelowerbound = 15, double incidentstarttimeupperbound = 30)
     {
 
@@ -44,18 +56,21 @@ public static class GameLoop
         incidentStartTimeLowerBound = incidentstarttimelowerbound;
         incidentStartTimeUpperBound = incidentstarttimeupperbound;
 
-        ConfigureClocks();
-
         emergencyUnits = D_DataFetcher<EmergencyUnit>.GetArrayOf("EmergencyUnits");
         stations = D_DataFetcher<Station>.GetArrayOf("Stations");
         incidents = D_DataFetcher<Incident>.GetArrayOf("Incidents");
+
+        EmergencyUnitCount = emergencyUnits.Length;
+        StationCount = stations.Length;
+        IncidentCount = incidents.Length;
 
         EMSArrived = new bool[IncidentsThisShift];
         R_IncidentTypeGuess = new IncidentType[IncidentsThisShift];
         R_IncidentPriorityGuess = new IncidentPriority[IncidentsThisShift];
         R_IncidentEUSent = new HashSet<EmergencyUnitType>[IncidentsThisShift];
 
-        DateTime StartTime = DateTime.UtcNow;
+        StartTime = DateTime.UtcNow;
+        ConfigureClocks();
 
         ConfigureIncidents();
 
@@ -63,13 +78,13 @@ public static class GameLoop
 
         SetNextIncidentTime(5, 10);
 
-        runloop = true;
+        isInitialised = true;
     }
     static void ConfigureClocks()
     {
         UnitClocks = new DateTime[EmergencyUnitCount];
         for (int i = 0; i < EmergencyUnitCount; i++) { UnitClocks[i] = DateTime.MinValue; }
-        IncidentClocks = new DateTime[IncidentCount];
+        IncidentClocks = new DateTime[IncidentsThisShift];
         for (int i = 0; i < IncidentsThisShift; i++) { IncidentClocks[i] = DateTime.MinValue; }
     }
     static void ConfigureIncidents()
@@ -93,7 +108,7 @@ public static class GameLoop
     }
     public static void UpdateGame()
     {
-        if (!runloop) { return; }
+        if (!isInitialised) { return; }
         DateTime currentTime = DateTime.UtcNow;
         if (whenLoadNextIncident != DateTime.MinValue && currentTime >= whenLoadNextIncident)
         {
@@ -194,7 +209,7 @@ public static class GameLoop
         {
             if (emergencyUnits[TargetEmergencyUnitID].GetStatus() == AvailabilityStatus.Available && LiveIncidents[TargetIncidentID].getIncidentStatus() == IncidentStatus.Incoming)
             {
-                double t_traveltime = CompletionRestTime + travelTimeConst * RouteLength(emergencyUnits[TargetEmergencyUnitID].getPosition(), incidents[TargetIncidentID].getPosition());
+                double t_traveltime = CompletionRestTime + travelTimeConst * RouteLength(emergencyUnits[TargetEmergencyUnitID].getPosition(), LiveIncidents[TargetIncidentID].getPosition());
 
                 LiveIncidents[TargetIncidentID].setStatus(IncidentStatus.Active);
                 IncidentClocks[TargetIncidentID] = DateTime.UtcNow.AddSeconds(t_traveltime);
@@ -233,6 +248,10 @@ public static class GameLoop
         {
             if (incident.getIncidentStatus() != IncidentStatus.Completed) { return null; }
             // WAIT FOR JAKUB THEN FINISH!!!!!!!!!!
+        }
+        foreach (bool HasArrived in EMSArrived)
+        {
+            if (!HasArrived) { return null; }
         }
         // Getting the report ends the game
 
@@ -277,6 +296,17 @@ public static class GameLoop
             else { t_score -= RP_PenaltyWrongTypeGuessed; }
         }
 
-        return new DataReport(t_score, t_CorrectIncidentTypes, R_IncidentTypeGuess, t_CorrectEUTypes, R_IncidentEUSent, t_CorrectIncidentPriorities, R_IncidentPriorityGuess);
+        return new DataReport
+        (
+            t_score,
+            t_CorrectIncidentTypes,
+            R_IncidentTypeGuess,
+            t_CorrectEUTypes,
+            R_IncidentEUSent,
+            t_CorrectIncidentPriorities,
+            R_IncidentPriorityGuess,
+            StartTime,
+            DateTime.UtcNow
+        );
     }
 }

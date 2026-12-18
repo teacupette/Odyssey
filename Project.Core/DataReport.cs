@@ -9,7 +9,20 @@ public class DataReport
     public HashSet<EmergencyUnitType>[] GuessedUnitsSent;
     public IncidentPriority[] CorrectPriorities;
     public IncidentPriority[] GuessedPriorities;
-    public DataReport(int score, IncidentType[] correcttype, IncidentType[] guessedtype, EmergencyUnitType[] correctunitssent, HashSet<EmergencyUnitType>[] guessedunitssent, IncidentPriority[] correctpriorities, IncidentPriority[] guessedpriorities)
+    public DateTime TimeStart;
+    public DateTime TimeEnd;
+    public DataReport
+    (
+        int score,
+        IncidentType[] correcttype,
+        IncidentType[] guessedtype,
+        EmergencyUnitType[] correctunitssent,
+        HashSet<EmergencyUnitType>[] guessedunitssent,
+        IncidentPriority[] correctpriorities,
+        IncidentPriority[] guessedpriorities,
+        DateTime starttime,
+        DateTime endtime
+    )
     {
         Score = score;
         CorrectType = correcttype;
@@ -18,5 +31,7 @@ public class DataReport
         GuessedUnitsSent = guessedunitssent;
         CorrectPriorities = correctpriorities;
         GuessedPriorities = guessedpriorities;
+        TimeStart = starttime;
+        TimeEnd = endtime;
     }
 }
