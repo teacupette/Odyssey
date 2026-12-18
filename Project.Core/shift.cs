@@ -35,12 +35,16 @@ public static class GameLoop
     static double incidentStartTimeUpperBound;
 
 
+    // Tracking player inputs
     static HashSet<EmergencyUnitType>[] R_IncidentEUSent;
     static IncidentType[] R_IncidentTypeGuess;
     static IncidentPriority[] R_IncidentPriorityGuess;
+
+
+    // Has each incident received help from a vehicle
     static bool[] EMSArrived;
 
-    static int ActiveIncidentCount = 0;
+    static int ActiveIncidentCount;
     static EmergencyUnit[] emergencyUnits;
     static Station[] stations;
     static Incident[] incidents;
@@ -65,22 +69,24 @@ public static class GameLoop
         StationCount = stations.Length;
         IncidentCount = incidents.Length;
 
+        ActiveIncidentCount = 0;
+        ConfigureIncidents();
+
         EMSArrived = new bool[IncidentsThisShift];
         R_IncidentTypeGuess = new IncidentType[IncidentsThisShift];
         R_IncidentPriorityGuess = new IncidentPriority[IncidentsThisShift];
         R_IncidentEUSent = new HashSet<EmergencyUnitType>[IncidentsThisShift];
 
+
         StartTime = DateTime.UtcNow;
         ConfigureClocks();
-
-        ConfigureIncidents();
-
         whenLoadNextIncident = StartTime;
-
         SetNextIncidentTime(5, 10);
+
 
         isInitialised = true;
     }
+
     static void ConfigureClocks()
     {
         UnitClocks = new DateTime[EmergencyUnitCount];
@@ -88,8 +94,12 @@ public static class GameLoop
         IncidentClocks = new DateTime[IncidentsThisShift];
         for (int i = 0; i < IncidentsThisShift; i++) { IncidentClocks[i] = DateTime.MinValue; }
     }
+
     static void ConfigureIncidents()
     {
+        if (IncidentsThisShift > IncidentCount) { IncidentsThisShift = IncidentCount; }
+
+        // Create an array of random non-repeating incidents with the desired size
         LiveIncidents = new Incident[IncidentsThisShift];
         HashSet<int> UsedIncidents = new HashSet<int>();
         for (int i = 0; i < IncidentsThisShift; i++)
@@ -107,6 +117,44 @@ public static class GameLoop
             }
         }
     }
+
+    static void SetNextIncidentTime(double minSec = 20, double maxSec = 20)
+    {
+        if (minSec < 0) { minSec = 20; }
+        if (maxSec < 0) { maxSec = 20; }
+
+        if (minSec > maxSec)
+        {
+            double t = minSec;
+            minSec = maxSec;
+            maxSec = t;
+        }
+        // See mathematical explanation in documentation
+        whenLoadNextIncident = whenLoadNextIncident.AddSeconds(random.NextDouble() * (maxSec - minSec) + minSec);
+    }
+
+
+    public static DataIncident[] GetActiveIncidents()
+    {
+        DataIncident[] t_dataIncident = new DataIncident[ActiveIncidentCount];
+        for (int i = 0; i < ActiveIncidentCount; i++) { t_dataIncident[i] = LiveIncidents[i].GetDataIncident(); }
+        return t_dataIncident;
+    }
+    public static DataEmergencyUnit[] GetEmergencyUnits()
+    {
+        DataEmergencyUnit[] t_dataEmergencyUnit = new DataEmergencyUnit[EmergencyUnitCount];
+        for (int i = 0; i < EmergencyUnitCount; i++) { t_dataEmergencyUnit[i] = emergencyUnits[i].GetDataEmergencyUnit(); }
+        return t_dataEmergencyUnit;
+    }
+    public static DataStation[] GetStations()
+    {
+        DataStation[] t_dataStation = new DataStation[StationCount];
+        for (int i = 0; i < StationCount; i++) { t_dataStation[i] = stations[i].GetDataStation(); }
+        return t_dataStation;
+    }
+
+
+
     public static void UpdateGame()
     {
         if (!isInitialised) { return; }
@@ -132,6 +180,8 @@ public static class GameLoop
             }
         }
     }
+
+
     static void StartNextIncident()
     {
         if (ActiveIncidentCount < IncidentsThisShift)
@@ -143,48 +193,6 @@ public static class GameLoop
         {
             whenLoadNextIncident = default;
         }
-    }
-
-    public static DataIncident[] GetActiveIncidents()
-    {
-        DataIncident[] t_dataIncident = new DataIncident[ActiveIncidentCount];
-        for (int i = 0; i < ActiveIncidentCount; i++)
-        {
-            t_dataIncident[i] = LiveIncidents[i].GetDataIncident();
-        }
-        return t_dataIncident;
-    }
-    public static DataEmergencyUnit[] GetEmergencyUnits()
-    {
-        DataEmergencyUnit[] t_dataEmergencyUnit = new DataEmergencyUnit[EmergencyUnitCount];
-        for (int i = 0; i < EmergencyUnitCount; i++)
-        {
-            t_dataEmergencyUnit[i] = emergencyUnits[i].GetDataEmergencyUnit();
-        }
-        return t_dataEmergencyUnit;
-    }
-    public static DataStation[] GetStations()
-    {
-        DataStation[] t_dataStation = new DataStation[StationCount];
-        for (int i = 0; i < StationCount; i++)
-        {
-            t_dataStation[i] = stations[i].GetDataStation();
-        }
-        return t_dataStation;
-    }
-    static void SetNextIncidentTime(double minSec, double maxSec)
-    {
-        // Default Values JIC
-        if (minSec < 0) { minSec = 20; }
-        if (maxSec < 0) { maxSec = 20; }
-        // Flip values if mistake
-        if (minSec > maxSec)
-        {
-            double t = minSec;
-            minSec = maxSec;
-            maxSec = t;
-        }
-        whenLoadNextIncident = whenLoadNextIncident.AddSeconds(random.NextDouble() * (maxSec - minSec) + minSec);
     }
 
 
@@ -236,6 +244,7 @@ public static class GameLoop
         return Math.Abs(A[0] - B[0]) + Math.Abs(A[1] - B[1]);
     }
 
+
     public static DataReport? GetReport()
     {
         // Check if all incidents have received help
@@ -255,6 +264,7 @@ public static class GameLoop
             if (!HasArrived) { return null; }
         }
         // Getting the report ends the game
+        isInitialised = false;
 
         return AssembleReport();
     }
