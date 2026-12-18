@@ -235,7 +235,7 @@ void GameHelp(string[] args)
         Console.WriteLine("set (s) - sets the priority or type of an incident");
         Console.WriteLine("assign (a) - assigns a unit to an incident");
         //Console.WriteLine("start - starts the game"); ???
-        Console.WriteLine("report (r) - WIP"); //needs to be changed
+        Console.WriteLine("report (r) - if you've submitted everything needed for ongoing incidents, stops the game and gives you a report on how you did``"); //needs to be changed
 
         Console.WriteLine("clear (c) - clears the terminal");
         Console.WriteLine("help - displays a list of commands, or the specifics of a command");
@@ -249,12 +249,22 @@ void GameHelp(string[] args)
             case "list":
             case "l":
                 Console.WriteLine("List command");
-                Console.WriteLine("list (Item)");
+                Console.WriteLine("list <Item>");
                 Console.WriteLine("Lists the types and properties of the item");
                 Console.WriteLine("Possible items are emergency unit, incident or station");
                 Console.WriteLine("Alias : l");
                 break;
 
+            case "view":
+            case "v":
+                Console.WriteLine("View Command");
+                Console.WriteLine("view");
+                Console.WriteLine("On its own, the command will show you a list of all current incidents");
+                Console.WriteLine("view <incident name/ID>");
+                Console.WriteLine("This command will show you the call and specific details about the specified incident");
+                Console.WriteLine("Alias : v");
+                break;
+                // Same thing as the report section, im unsure if i fully understand the code, so pls check, thank u in advance :)
             case "set":
             case "s":
                 Console.WriteLine("Set command");
@@ -280,7 +290,14 @@ void GameHelp(string[] args)
                 Console.WriteLine("start");
                 Console.WriteLine("Starts the game");
                 break;
-
+            case "report":
+            case "r":
+                Console.WriteLine("Report command");
+                Console.WriteLine("report");
+                Console.WriteLine("Makes a report of your shift if you've assigned everything needed to all ongoing incidents");
+                Console.WriteLine("Alias : r");
+                break;
+                // Pls check this over, i still am sick so i might have missed smtn ^^'
             case "clear":
             case "c":
                 Console.WriteLine("Clear the console");
@@ -443,19 +460,45 @@ void TryReport()
     // GOAL : if it returns null -> inform the player
     // GOAL : if it returns an actual DataReport object then end the game and display the data
     DataReport? Report = GameLoop.GetReport();
+    int RightTypes = 0;
+    int RightUnits = 0;
+    int RightPriorities = 0;
     if(Report == null)
     {
         Console.WriteLine("You have not submitted everything necessary to end your shift or there is nothing to report on!");
-    } else
-    {
-        Console.WriteLine("Shift over!");
-        Console.WriteLine("Score:" + Report.Score);
-        Console.WriteLine("Correct Type Guesses:" + Report.CorrectType);
-        Console.WriteLine("Correct Units Sent:" + Report.CorrectUnitsSent);
-        Console.WriteLine("Correct Priorities Assigned:" + Report.CorrectPriorities);
-        Console.WriteLine("The shift lasted from:" + Report.TimeStart + "to" + Report.TimeEnd);
-        Console.WriteLine("Game over! Thank you for your service :)");
+        return;
     }
+    Console.WriteLine("Shift over!");
+    Console.WriteLine("Score:" + Report.Score);
+    for(int i = 0; i < IncidentsThisShift; i++)
+    {
+        
+        Console.WriteLine("For incident ID " + i);
+        Console.WriteLine("The correct type was: " + Report.CorrectType[i].ToString() + "and your guess was: " + Report.GuessedType[i].ToString());
+        Console.WriteLine("The correct units to send were: " + Report.CorrectUnitsSent[i].ToString() + "and you sent: " + Report.GuessedUnitsSent[i].ToString());
+        Console.WriteLine("The correct priority was: " + Report.CorrectPriorities[i].ToString() + "and you assigned it: " + Report.GuessedPriorities[i].ToString());
+        if((int)Report.CorrectType[i] == (int)Report.GuessedType[i])
+        {
+            RightTypes += 1;
+        }
+        if(Report.CorrectUnitsSent[i].ToString() == Report.GuessedUnitsSent[i].ToString())
+        {
+            RightUnits += 1;
+        }
+        if((int)Report.CorrectPriorities[i] == (int)Report.GuessedPriorities[i])
+        {
+            RightPriorities += 1;
+        }
+    }
+    Console.WriteLine("So all in all:");
+    Console.WriteLine("You've correctly assigned " + RightTypes + "types of emergencies");
+    Console.WriteLine("You've correctly sent " + RightUnits + "units to incidents");
+    Console.WriteLine("And you've correctly assigned " + RightPriorities + "priorities of incidents");
+        // Console.WriteLine("Correct Type Guesses:" + Report.CorrectType.ToString());
+        // Console.WriteLine("Correct Units Sent:" + Report.CorrectUnitsSent.ToString());
+        // Console.WriteLine("Correct Priorities Assigned:" + Report.CorrectPriorities.ToString());
+    Console.WriteLine("The shift lasted from:" + Report.TimeStart + "to" + Report.TimeEnd);
+    Console.WriteLine("Game over! Thank you for your service :)");
 }
 void GuessPriority(string[] args)
 {
