@@ -434,11 +434,11 @@ void GuessHandler(string[] args)
     }
     else
     {
-        if (args[1] == "priority")
+        if (args[1] == "priority" || args[1] == "p")
         {
             GuessPriority(args);
         }
-        else if (args[1] == "type")
+        else if (args[1] == "type" || args[1] == "t")
         {
             GuessType(args);
         }
@@ -463,6 +463,35 @@ void GuessPriority(string[] args)
     // First element will be "set" or "s", 2nd element will be Incident ID, 3rd element will be ("priority" or "p")
     // GOAL : use GameLoop.W_GuessPriority() to submit the desired priority to the back end (also allow 1 letter aliases for the priorities)
     // GOAL : save the desired priority to the local incidentdata
+
+
+    if (args.Length < 4)
+    {
+        Console.WriteLine("Parameters not given/missing!");
+        return;
+    }
+
+    try
+    {
+        int selectedIncidentId = Convert.ToInt32(args[2]);
+        DataIncident selectedIncident = incidents[selectedIncidentId];
+
+        if (!IncidentPriority_LOOKUP.ContainsKey(args[3]))
+        {
+            Console.WriteLine($"\"{args[3]}\" is not a valid Incident Priority");
+            return;
+        }
+
+
+        GameLoop.W_GuessPriority(selectedIncidentId, IncidentPriority_LOOKUP[args[3]]);
+        selectedIncident.priorityGuess = IncidentPriority_LOOKUP[args[3]];
+        }
+
+    catch
+    {
+        Console.WriteLine($"Incident with the ID: \"{args[2]}\" dose not exist");
+        return;
+    }
 
 }
 
