@@ -1,4 +1,4 @@
-/*
+
 using System.Text.Json;
 using Project.Core;
 namespace Project.Data;
@@ -12,7 +12,7 @@ public static class D_IncidentCreator
     static string EUfilename = "../Project.Data/data/emergencyUnitData.json";
     static string Ifilename = "../Project.Data/data/incidentData.json";
     static string Sfilename = "../Project.Data/data/stationData.json";
-    private static readonly JsonSerializerOptions JsonOptions = new(){WriteIndented = false};
+    private static readonly JsonSerializerOptions JsonOptions = new() { WriteIndented = true };
     public static void MakeEmergencyUnitJson(EmergencyUnit[] emergencyUnits)
     {
         string jsonString = JsonSerializer.Serialize(emergencyUnits, JsonOptions);
@@ -28,10 +28,8 @@ public static class D_IncidentCreator
         string jsonString = JsonSerializer.Serialize(stations, JsonOptions);
         File.WriteAllText(Sfilename, jsonString);
     }
-}*/
-
-/*
-D_IncidentCreator.MakeEmergencyUnitJson(
+    /*
+    D_IncidentCreator.MakeEmergencyUnitJson(
     [new EmergencyUnit(new DataEmergencyUnit(1,"Ambulance-FJ47",EmergencyUnitType.Ambulance, 1, AvailabilityStatus.Available, [1,1])),
     new EmergencyUnit(new DataEmergencyUnit(2,"Ambulance-CI90", EmergencyUnitType.Ambulance, 1, AvailabilityStatus.Available, [1,10])),
     new EmergencyUnit(new DataEmergencyUnit(3,"Firetruck-RX26", EmergencyUnitType.Firetruck, 1, AvailabilityStatus.Available, [100,12])),
@@ -77,3 +75,7 @@ tests.ITest(2);
 
 tests.STest(2);
 */
+}
+
+
+

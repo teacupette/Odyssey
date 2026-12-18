@@ -52,9 +52,15 @@ public static class GameLoop
     static Incident[] LiveIncidents;
 
     static bool isInitialised = false;
-    public static void Init(double traveltimeconst = 2.5, double completionresttime = 10, int incidentsthisshift = 5, double incidentstarttimelowerbound = 15, double incidentstarttimeupperbound = 30)
+    public static void Init
+    (
+        double traveltimeconst = 2.5,
+        double completionresttime = 10,
+        int incidentsthisshift = 5,
+        double incidentstarttimelowerbound = 15,
+        double incidentstarttimeupperbound = 30
+    )
     {
-
         travelTimeConst = traveltimeconst;
         CompletionRestTime = completionresttime;
         IncidentsThisShift = incidentsthisshift;
@@ -137,7 +143,11 @@ public static class GameLoop
     public static DataIncident[] GetActiveIncidents()
     {
         DataIncident[] t_dataIncident = new DataIncident[ActiveIncidentCount];
-        for (int i = 0; i < ActiveIncidentCount; i++) { t_dataIncident[i] = LiveIncidents[i].GetDataIncident(); }
+        for (int i = 0; i < ActiveIncidentCount; i++)
+        {
+            t_dataIncident[i] = LiveIncidents[i].GetDataIncident();
+            t_dataIncident[i].statusGuess = LiveIncidents[i].getIncidentStatus();
+        }
         return t_dataIncident;
     }
     public static DataEmergencyUnit[] GetEmergencyUnits()
@@ -158,11 +168,10 @@ public static class GameLoop
     public static void UpdateGame()
     {
         if (!isInitialised) { return; }
+
         DateTime currentTime = DateTime.UtcNow;
-        if (whenLoadNextIncident != DateTime.MinValue && currentTime >= whenLoadNextIncident)
-        {
-            StartNextIncident();
-        }
+        if (whenLoadNextIncident != DateTime.MinValue && currentTime >= whenLoadNextIncident) { StartNextIncident(); }
+
         for (int i = 0; i < EmergencyUnitCount; i++)
         {
             if (UnitClocks[i] != DateTime.MinValue && UnitClocks[i] >= currentTime)
@@ -189,10 +198,7 @@ public static class GameLoop
             SetNextIncidentTime(incidentStartTimeLowerBound, incidentStartTimeUpperBound);
             ActiveIncidentCount++;
         }
-        else
-        {
-            whenLoadNextIncident = default;
-        }
+        else { whenLoadNextIncident = default; }
     }
 
 
@@ -214,31 +220,33 @@ public static class GameLoop
 
     public static bool W_SendEmergencyUnit(int TargetEmergencyUnitID, int TargetIncidentID)
     {
-        if (TargetEmergencyUnitID > 0 && TargetEmergencyUnitID < EmergencyUnitCount && TargetIncidentID > 0 && TargetIncidentID < ActiveIncidentCount)
+        if
+        (
+            TargetEmergencyUnitID >= 0 && TargetEmergencyUnitID < EmergencyUnitCount &&
+            TargetIncidentID >= 0 && TargetIncidentID < ActiveIncidentCount
+        )
         {
-            if (emergencyUnits[TargetEmergencyUnitID].GetStatus() == AvailabilityStatus.Available && LiveIncidents[TargetIncidentID].getIncidentStatus() == IncidentStatus.Incoming)
+            if
+            (
+                emergencyUnits[TargetEmergencyUnitID].GetStatus() == AvailabilityStatus.Available &&
+                LiveIncidents[TargetIncidentID].getIncidentStatus() != IncidentStatus.Completed
+            )
             {
                 double t_traveltime = CompletionRestTime + travelTimeConst * RouteLength(emergencyUnits[TargetEmergencyUnitID].getPosition(), LiveIncidents[TargetIncidentID].getPosition());
 
                 LiveIncidents[TargetIncidentID].setStatus(IncidentStatus.Active);
-                IncidentClocks[TargetIncidentID] = DateTime.UtcNow.AddSeconds(t_traveltime);
-
                 emergencyUnits[TargetEmergencyUnitID].SetStatus(AvailabilityStatus.Unavailable);
+
+                IncidentClocks[TargetIncidentID] = DateTime.UtcNow.AddSeconds(t_traveltime);
                 UnitClocks[TargetEmergencyUnitID] = DateTime.UtcNow.AddSeconds(2 * t_traveltime);
 
                 R_IncidentEUSent[TargetIncidentID].Add(emergencyUnits[TargetEmergencyUnitID].GetDataEmergencyUnit().emergencyUnitType);
                 return true;
             }
-            else
-            {
-                return false;
-            }
         }
-        else
-        {
-            return false;
-        }
+        return false;
     }
+
     static double RouteLength(int[] A, int[] B)
     {
         return Math.Abs(A[0] - B[0]) + Math.Abs(A[1] - B[1]);
@@ -247,22 +255,22 @@ public static class GameLoop
 
     public static DataReport? GetReport()
     {
-        // Check if all incidents have received help
         if (ActiveIncidentCount != IncidentsThisShift) { return null; }
 
-        // Every element of R_IncidentEUSent must have at least 1 member (it's a set)
-        foreach (HashSet<EmergencyUnitType> set in R_IncidentEUSent) { if (set.Count == 0) { return null; } }
+        foreach (bool HasArrived in EMSArrived)
+        { if (!HasArrived) { return null; } }
+
+        foreach (HashSet<EmergencyUnitType> set in R_IncidentEUSent)
+        { if (set.Count == 0) { return null; } }
 
         // Check if every incident recieved an emergency unit and has an assigned type & priority
         foreach (Incident incident in LiveIncidents)
         {
             if (incident.getIncidentStatus() != IncidentStatus.Completed) { return null; }
-            // WAIT FOR JAKUB THEN FINISH!!!!!!!!!!
         }
-        foreach (bool HasArrived in EMSArrived)
-        {
-            if (!HasArrived) { return null; }
-        }
+        if (R_IncidentPriorityGuess.Contains(IncidentPriority.Unassigned)) { return null; }
+        if (R_IncidentTypeGuess.Contains(IncidentType.Unassigned)) { return null; }
+
         // Getting the report ends the game
         isInitialised = false;
 
