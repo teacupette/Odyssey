@@ -1,20 +1,6 @@
 ﻿using Project.Core;
 using static System.Math;
 using static System.Random;
-using System.Dynamic;
-using System.Net.NetworkInformation;
-using System.Runtime.CompilerServices;
-using System.Security;
-using System.Linq.Expressions;
-using System.Runtime.InteropServices;
-using System.Net;
-using System.ComponentModel;
-
-/*
-tests.EUTest(2);
-tests.ITest(2);
-tests.STest(2);
-*/
 
 
 //*****************  LOOKUP TABLES  ***********************
@@ -48,7 +34,6 @@ double incidentStartTimeUpperBound = 40; //Max. time for an incident to take pla
 // ************** END SETTINGS FIELD *********************
 
 
-int t_index = 0;
 bool ingame = false;
 string[] mri;
 DataEmergencyUnit[] emergencyUnits = [];
@@ -57,7 +42,7 @@ DataIncident[] incidents = [];
 
 void Termin(string InputLine = "T:\\> ")
 {
-    Console.Write(InputLine);
+    Console.Write("\n" + InputLine);
     string? input = Console.ReadLine().TrimEnd();
     if (ingame) { GameLoop.UpdateGame(); GetIncidents(); }
     if (input == null)

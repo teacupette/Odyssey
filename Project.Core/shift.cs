@@ -1,7 +1,6 @@
 using static System.Math;
 using static System.Random;
 using Project.Data;
-using System.Dynamic;
 namespace Project.Core;
 
 public static class GameLoop
@@ -19,6 +18,7 @@ public static class GameLoop
     static int StationCount;
 
 
+    // Constants for the score system
     const int RP_PenaltyWrongEUSent = 20;
     const int RP_CorrectEUSent = 50;
     const int RP_PenaltyWrongPriorityGuessed = 20;
@@ -27,11 +27,12 @@ public static class GameLoop
     const int RP_CorrectTypeGuessed = 50;
 
 
-    static double travelTimeConst = 2.5;
-    static double CompletionRestTime = 10;
-    static int IncidentsThisShift = 5;
-    static double incidentStartTimeLowerBound = 10;
-    static double incidentStartTimeUpperBound = 40;
+    // Settings the player can change, remap defaults in Init()
+    static double travelTimeConst;
+    static double CompletionRestTime;
+    static int IncidentsThisShift;
+    static double incidentStartTimeLowerBound;
+    static double incidentStartTimeUpperBound;
 
 
     static HashSet<EmergencyUnitType>[] R_IncidentEUSent;
