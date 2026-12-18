@@ -17,6 +17,18 @@ tests.STest(2);
 */
 
 
+//*****************  LOOKUP TABLES  ***********************
+Dictionary<string, IncidentType> IncidentType_LOOKUP = new Dictionary<string, IncidentType>
+{
+    ["medical"] = IncidentType.Medical,
+    ["m"] = IncidentType.Medical,
+    ["fire"] = IncidentType.Fire,
+    ["f"] = IncidentType.Fire,
+    ["police"] = IncidentType.Police,
+    ["p"] = IncidentType.Police
+};
+//***************  END LOOKUP TABLES  *********************
+
 
 // **************** SETTINGS FIELD ***********************
 double travelTimeConst = 2.5; //How long units take to travel a certain distance
@@ -451,6 +463,24 @@ void GuessType(string[] args)
     // First element will be "set" or "s", 2nd element will be Incident ID, 3rd element will be ("type" or "t")
     // GOAL : use GameLoop.W_GuessIncidentType() to submit the desired type to the back end (also allow 1 letter aliases for the types)
     // GOAL : save the desired type to the local incidentdata
+
+    int selectedIncidentId = Convert.ToInt32(args[2]);
+    
+    if (incidents.FirstOrDefault(_incident => _incident !=  null && _incident.ID == selectedIncidentId) == default)
+    {
+        Console.WriteLine($"Incident with the ID: \"{selectedIncidentId}\" dose not exist");
+        return;
+    }
+
+    if (!IncidentType_LOOKUP.ContainsKey(args[3]))
+    {
+        Console.WriteLine($"\"{args[3]}\" is not a valid Incident Type");
+        return;
+    }
+
+
+    GameLoop.W_GuessIncidentType(selectedIncidentId, IncidentType_LOOKUP[args[3]]);
+    incidents.FirstOrDefault(_incident => _incident.ID == selectedIncidentId).typeGuess = IncidentType_LOOKUP[args[3]];
 
 }
 
