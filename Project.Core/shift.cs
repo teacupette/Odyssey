@@ -61,6 +61,12 @@ public static class GameLoop
         double incidentstarttimeupperbound = 30
     )
     {
+        if (traveltimeconst < 0) { traveltimeconst = 0; }
+        if (completionresttime < 0) { completionresttime = 0; }
+        if (incidentsthisshift < 1) { incidentsthisshift = 1; }
+        if (incidentstarttimelowerbound < 0) { incidentstarttimelowerbound = 0; }
+        if (incidentstarttimeupperbound < 0) { incidentstarttimeupperbound = 0; }
+
         travelTimeConst = traveltimeconst;
         CompletionRestTime = completionresttime;
         IncidentsThisShift = incidentsthisshift;
