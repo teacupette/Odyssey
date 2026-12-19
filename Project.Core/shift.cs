@@ -82,7 +82,7 @@ public static class GameLoop
         R_IncidentTypeGuess = new IncidentType[IncidentsThisShift];
         R_IncidentPriorityGuess = new IncidentPriority[IncidentsThisShift];
         R_IncidentEUSent = new HashSet<EmergencyUnitType>[IncidentsThisShift];
-        
+
         ////// Made with AI (by Marc), fixed a crash related to unit asignment, idk why, i need to look in to it but i wanna go back to bed, sorry
         for (int i = 0; i < IncidentsThisShift; i++)
         {
@@ -174,7 +174,12 @@ public static class GameLoop
     public static void UpdateGame()
     {
         if (!isInitialised) { return; }
+        UpdateTimeEvents();
+        CheckIncidentCompletion();
 
+    }
+    static void UpdateTimeEvents()
+    {
         DateTime currentTime = DateTime.UtcNow;
         if (whenLoadNextIncident != DateTime.MinValue && currentTime >= whenLoadNextIncident) { StartNextIncident(); }
 
@@ -196,6 +201,20 @@ public static class GameLoop
         }
     }
 
+    static void CheckIncidentCompletion()
+    {
+        for (int i = 0; i < ActiveIncidentCount; i++)
+        {
+            if
+            (EMSArrived[i] &&
+            R_IncidentPriorityGuess[i] != IncidentPriority.Unassigned &&
+            R_IncidentTypeGuess[i] != IncidentType.Unassigned
+            )
+            {
+                LiveIncidents[i].setStatus(IncidentStatus.Completed);
+            }
+        }
+    }
 
     static void StartNextIncident()
     {
