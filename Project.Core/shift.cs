@@ -82,7 +82,13 @@ public static class GameLoop
         R_IncidentTypeGuess = new IncidentType[IncidentsThisShift];
         R_IncidentPriorityGuess = new IncidentPriority[IncidentsThisShift];
         R_IncidentEUSent = new HashSet<EmergencyUnitType>[IncidentsThisShift];
-
+        
+        ////// Made with AI (by Marc), fixed a crash related to unit asignment, idk why, i need to look in to it but i wanna go back to bed, sorry
+        for (int i = 0; i < IncidentsThisShift; i++)
+        {
+            R_IncidentEUSent[i] = new HashSet<EmergencyUnitType>();
+        }
+        //////
 
         StartTime = DateTime.UtcNow;
         ConfigureClocks();

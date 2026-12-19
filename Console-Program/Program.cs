@@ -423,6 +423,91 @@ void AssignUnit(string[] args)
     //     1                 2                      3
     //  (assign)   (id or name of unit) (id or name of incident)
 
+    if (args.Length != 3)
+    {
+        Console.WriteLine("Parameters not given/missing!");
+        Console.WriteLine("Usage: assign <unit id / name> <incident id / name>");
+        return;
+    }
+
+
+    //getting unit index
+    int unitIndex = -1;
+    if (int.TryParse(args[1], out int unitId))
+    {
+        if (unitId >= 0 && unitId < emergencyUnits.Length)
+        {
+            unitIndex = unitId;
+        }
+    }
+    else
+    {
+        for (int i = 0; i < emergencyUnits.Length; i++)
+        {
+            if (emergencyUnits[i].name == args[1])
+            {
+                unitIndex = i;
+                break;
+            }
+        }
+    }
+
+    if (unitIndex < 0)
+    {
+        Console.WriteLine($"Unit with ID or name \"{args[1]}\" does not exist");
+        return;
+    }
+
+    DataEmergencyUnit selectedUnit = emergencyUnits[unitIndex];
+    if (selectedUnit.status != AvailabilityStatus.Available)
+    {
+        Console.WriteLine($"Unit \"{selectedUnit.name}\" is unavailable");
+        return;
+    }
+
+    //getting incident index
+    int incidentIndex = -1;
+    if (int.TryParse(args[2], out int incidentId))
+    {
+        if (incidentId >= 0 && incidentId < incidents.Length && incidents[incidentId] != null)
+        {
+            incidentIndex = incidentId;
+        }
+    }
+    else
+    {
+        for (int i = 0; i < incidents.Length; i++)
+        {
+            if (incidents[i] != null && incidents[i].name == args[2])
+            {
+                incidentIndex = i;
+                break;
+            }
+        }
+    }
+
+    if (incidentIndex < 0)
+    {
+        Console.WriteLine($"Incident with ID or name \"{args[2]}\" does not exist");
+        return;
+    }
+
+
+    //Trying to asign unit to incident
+    DataIncident selectedIncident = incidents[incidentIndex];
+    if (!GameLoop.W_SendEmergencyUnit(unitIndex, incidentIndex))
+    {
+        Console.WriteLine("The unit could not be assigned to the incident");
+        return;
+    }
+
+    selectedUnit.SetStatus(AvailabilityStatus.Unavailable);
+
+    int routeLength = Math.Abs(selectedUnit.position[0] - selectedIncident.position[0]) + Math.Abs(selectedUnit.position[1] - selectedIncident.position[1]);
+    double travelTime = CompletionRestTime + travelTimeConst * routeLength;
+
+    Console.WriteLine($"Assigned {selectedUnit.name} to {selectedIncident.name}");
+    Console.WriteLine($"Estimated travel and completion time: {travelTime:F1} seconds");
 }
 
 void GuessHandler(string[] args)
