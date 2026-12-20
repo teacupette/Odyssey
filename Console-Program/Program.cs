@@ -264,7 +264,7 @@ void GameHelp(string[] args)
                 Console.WriteLine("This command will show you the call and specific details about the specified incident");
                 Console.WriteLine("Alias : v");
                 break;
-                // Same thing as the report section, im unsure if i fully understand the code, so pls check, thank u in advance :)
+            // Same thing as the report section, im unsure if i fully understand the code, so pls check, thank u in advance :)
             case "set":
             case "s":
                 Console.WriteLine("Set command");
@@ -297,7 +297,7 @@ void GameHelp(string[] args)
                 Console.WriteLine("Makes a report of your shift if you've assigned everything needed to all ongoing incidents");
                 Console.WriteLine("Alias : r");
                 break;
-                // Pls check this over, i still am sick so i might have missed smtn ^^'
+            // Pls check this over, i still am sick so i might have missed smtn ^^'
             case "clear":
             case "c":
                 Console.WriteLine("Clear the console");
@@ -400,7 +400,14 @@ void IntroStartGame()
     // ingame = true; is provisional for debugging but it will be contained
     // GOAL : run GameLoop.Init() with the desired settings and then go to the game loop on the front end aswell.
 
-    GameLoop.Init();
+    GameLoop.Init
+    (
+        travelTimeConst,
+        CompletionRestTime,
+        IncidentsThisShift,
+        incidentStartTimeLowerBound,
+        incidentStartTimeUpperBound
+    );
     emergencyUnits = GameLoop.GetEmergencyUnits();
     stations = GameLoop.GetStations();
     incidents = new DataIncident[IncidentsThisShift];
@@ -548,29 +555,29 @@ void TryReport()
     int RightTypes = 0;
     int RightUnits = 0;
     int RightPriorities = 0;
-    if(Report == null)
+    if (Report == null)
     {
         Console.WriteLine("You have not submitted everything necessary to end your shift or there is nothing to report on!");
         return;
     }
     Console.WriteLine("Shift over!");
     Console.WriteLine("Score:" + Report.Score);
-    for(int i = 0; i < IncidentsThisShift; i++)
+    for (int i = 0; i < IncidentsThisShift; i++)
     {
-        
+
         Console.WriteLine("For incident ID " + i);
         Console.WriteLine("The correct type was: " + Report.CorrectType[i].ToString() + "and your guess was: " + Report.GuessedType[i].ToString());
         Console.WriteLine("The correct units to send were: " + Report.CorrectUnitsSent[i].ToString() + "and you sent: " + Report.GuessedUnitsSent[i].ToString());
         Console.WriteLine("The correct priority was: " + Report.CorrectPriorities[i].ToString() + "and you assigned it: " + Report.GuessedPriorities[i].ToString());
-        if((int)Report.CorrectType[i] == (int)Report.GuessedType[i])
+        if ((int)Report.CorrectType[i] == (int)Report.GuessedType[i])
         {
             RightTypes += 1;
         }
-        if(Report.CorrectUnitsSent[i].ToString() == Report.GuessedUnitsSent[i].ToString())
+        if (Report.CorrectUnitsSent[i].ToString() == Report.GuessedUnitsSent[i].ToString())
         {
             RightUnits += 1;
         }
-        if((int)Report.CorrectPriorities[i] == (int)Report.GuessedPriorities[i])
+        if ((int)Report.CorrectPriorities[i] == (int)Report.GuessedPriorities[i])
         {
             RightPriorities += 1;
         }
@@ -579,9 +586,9 @@ void TryReport()
     Console.WriteLine("You've correctly assigned " + RightTypes + "types of emergencies");
     Console.WriteLine("You've correctly sent " + RightUnits + "units to incidents");
     Console.WriteLine("And you've correctly assigned " + RightPriorities + "priorities of incidents");
-        // Console.WriteLine("Correct Type Guesses:" + Report.CorrectType.ToString());
-        // Console.WriteLine("Correct Units Sent:" + Report.CorrectUnitsSent.ToString());
-        // Console.WriteLine("Correct Priorities Assigned:" + Report.CorrectPriorities.ToString());
+    // Console.WriteLine("Correct Type Guesses:" + Report.CorrectType.ToString());
+    // Console.WriteLine("Correct Units Sent:" + Report.CorrectUnitsSent.ToString());
+    // Console.WriteLine("Correct Priorities Assigned:" + Report.CorrectPriorities.ToString());
     Console.WriteLine("The shift lasted from:" + Report.TimeStart + "to" + Report.TimeEnd);
     Console.WriteLine("Game over! Thank you for your service :)");
 }
