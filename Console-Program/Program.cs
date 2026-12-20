@@ -44,7 +44,7 @@ DataIncident[] incidents = [];
 void Termin(string InputLine = "T:\\> ")
 {
     Console.Write("\n" + InputLine);
-    string? input = Console.ReadLine().TrimEnd();
+    string? input = Console.ReadLine();
     if (ingame) { GameLoop.UpdateGame(); GetIncidents(); }
     if (input == null)
     {
@@ -53,7 +53,7 @@ void Termin(string InputLine = "T:\\> ")
     }
     else
     {
-        input.ToLower();
+        input.ToLower().TrimEnd();
         mri = input.Split(' ');
     }
 
