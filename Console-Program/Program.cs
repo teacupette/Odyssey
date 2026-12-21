@@ -230,7 +230,7 @@ void GameHelp(string[] args)
 {
     if (args.Length == 1)
     {
-        Console.WriteLine("list (l) - lists incident types and their respective properties");
+        Console.WriteLine("list (l) - lists incidents, stations or emergencyunits with their properties");
         Console.WriteLine("view (v) + id - displays information about the incident that has that id");
         Console.WriteLine("set (s) - sets the priority or type of an incident");
         Console.WriteLine("assign (a) - assigns a unit to an incident");
