@@ -2,11 +2,11 @@ using System.Text.Json.Serialization;
 
 namespace Project.Core;
 
-public class Station : MapObject
+internal class Station
 {
     [JsonInclude] private DataStation dataStation;
 
-    public Station(DataStation dataStation) : base(dataStation.position)
+    public Station(DataStation dataStation) 
     {
         this.dataStation = dataStation;
     }

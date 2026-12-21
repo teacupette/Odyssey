@@ -1,13 +1,13 @@
 using System.Text.Json.Serialization;
 namespace Project.Core;
 
-public class EmergencyUnit : MapObject
+internal class EmergencyUnit 
 {
     [JsonInclude] private DataEmergencyUnit dataEmergencyUnit;
 
 
     //methods to be implemented
-    public EmergencyUnit(DataEmergencyUnit dataEmergencyUnit) : base(dataEmergencyUnit.position)
+    public EmergencyUnit(DataEmergencyUnit dataEmergencyUnit) 
     {
         this.dataEmergencyUnit = dataEmergencyUnit;
     }
