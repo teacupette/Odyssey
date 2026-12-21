@@ -230,7 +230,7 @@ void GameHelp(string[] args)
 {
     if (args.Length == 1)
     {
-        Console.WriteLine("list (l) - lists incident types and their respective properties");
+        Console.WriteLine("list (l) - lists incidents, stations or emergencyunits with their properties");
         Console.WriteLine("view (v) + id - displays information about the incident that has that id");
         Console.WriteLine("set (s) - sets the priority or type of an incident");
         Console.WriteLine("assign (a) - assigns a unit to an incident");
@@ -290,6 +290,7 @@ void GameHelp(string[] args)
                 Console.WriteLine("start");
                 Console.WriteLine("Starts the game");
                 break;
+
             case "report":
             case "r":
                 Console.WriteLine("Report command");
@@ -298,6 +299,7 @@ void GameHelp(string[] args)
                 Console.WriteLine("Alias : r");
                 break;
             // Pls check this over, i still am sick so i might have missed smtn ^^'
+
             case "clear":
             case "c":
                 Console.WriteLine("Clear the console");
@@ -344,10 +346,10 @@ void ListType(string[] args)
             case "units":
             case "u":
                 Console.WriteLine("---------------------Emergency units---------------------");
-                Console.WriteLine("| {0,-20} | {1,-5} | {2,-30} | {3, -10}", "Units", "ID", "Type", "Status");
+                Console.WriteLine("| {0,-20} | {1,-5} | {2,-30} | {3, -15} |", "Units", "ID", "Type", "Status");
                 foreach (DataEmergencyUnit obj in emergencyUnits)
                 {
-                    string ListUnits = String.Format("| {0,-20} | {1,-5} | {2,-30} | {3,-10} |", obj?.name, t_index, obj?.emergencyUnitType, obj?.status);
+                    string ListUnits = String.Format("| {0,-20} | {1,-5} | {2,-30} | {3,-15} |", obj?.name, t_index, obj?.emergencyUnitType, obj?.status);
                     Console.WriteLine(ListUnits);
                     t_index++;
                 }
@@ -471,6 +473,11 @@ void AssignUnit(string[] args)
         Console.WriteLine($"Unit \"{selectedUnit.name}\" is unavailable");
         return;
     }
+    else
+    {
+        emergencyUnits[unitIndex].SetStatus(AvailabilityStatus.Unavailable); 
+    }
+    
 
     //getting incident index
     int incidentIndex = -1;
@@ -499,20 +506,11 @@ void AssignUnit(string[] args)
         return;
     }
 
-
-    //Trying to asign unit to incident
     DataIncident selectedIncident = incidents[incidentIndex];
-    if (!GameLoop.W_SendEmergencyUnit(unitIndex, incidentIndex))
-    {
-        Console.WriteLine("The unit could not be assigned to the incident");
-        return;
-    }
-
-    selectedUnit.SetStatus(AvailabilityStatus.Unavailable);
-
+    
     int routeLength = Math.Abs(selectedUnit.position[0] - selectedIncident.position[0]) + Math.Abs(selectedUnit.position[1] - selectedIncident.position[1]);
     double travelTime = CompletionRestTime + travelTimeConst * routeLength;
-
+    
     Console.WriteLine($"Assigned {selectedUnit.name} to {selectedIncident.name}");
     Console.WriteLine($"Estimated travel and completion time: {travelTime:F1} seconds");
 }
@@ -561,14 +559,14 @@ void TryReport()
         return;
     }
     Console.WriteLine("Shift over!");
-    Console.WriteLine("Score:" + Report.Score);
+    Console.WriteLine("Score:" + Report.Score + "\n");
     for (int i = 0; i < IncidentsThisShift; i++)
     {
 
         Console.WriteLine("For incident ID " + i);
-        Console.WriteLine("The correct type was: " + Report.CorrectType[i].ToString() + "and your guess was: " + Report.GuessedType[i].ToString());
-        Console.WriteLine("The correct units to send were: " + Report.CorrectUnitsSent[i].ToString() + "and you sent: " + Report.GuessedUnitsSent[i].ToString());
-        Console.WriteLine("The correct priority was: " + Report.CorrectPriorities[i].ToString() + "and you assigned it: " + Report.GuessedPriorities[i].ToString());
+        Console.WriteLine("The correct type was: " + Report.CorrectType[i].ToString() + " and your guess was: " + Report.GuessedType[i].ToString());
+        Console.WriteLine("The correct units to send were: " + Report.CorrectUnitsSent[i].ToString() + " and you sent: " + Report.GuessedUnitsSent[i].ToString());
+        Console.WriteLine("The correct priority was: " + Report.CorrectPriorities[i].ToString() + " and you assigned it: " + Report.GuessedPriorities[i].ToString());
         if ((int)Report.CorrectType[i] == (int)Report.GuessedType[i])
         {
             RightTypes += 1;
@@ -582,14 +580,14 @@ void TryReport()
             RightPriorities += 1;
         }
     }
-    Console.WriteLine("So all in all:");
-    Console.WriteLine("You've correctly assigned " + RightTypes + "types of emergencies");
+    Console.WriteLine("\nIn conclusion:");
+    Console.WriteLine("You've correctly assigned " + RightTypes + " types of emergencies");
     Console.WriteLine("You've correctly sent " + RightUnits + "units to incidents");
     Console.WriteLine("And you've correctly assigned " + RightPriorities + "priorities of incidents");
     // Console.WriteLine("Correct Type Guesses:" + Report.CorrectType.ToString());
     // Console.WriteLine("Correct Units Sent:" + Report.CorrectUnitsSent.ToString());
     // Console.WriteLine("Correct Priorities Assigned:" + Report.CorrectPriorities.ToString());
-    Console.WriteLine("The shift lasted from:" + Report.TimeStart + "to" + Report.TimeEnd);
+    Console.WriteLine("The shift lasted from: " + Report.TimeStart +  "to " + Report.TimeEnd);
     Console.WriteLine("Game over! Thank you for your service :)");
 }
 void GuessPriority(string[] args)
@@ -624,7 +622,7 @@ void GuessPriority(string[] args)
 
     catch
     {
-        Console.WriteLine($"Incident with the ID: \"{args[2]}\" dose not exist");
+        Console.WriteLine($"Incident with ID \"{args[2]}\" does not exist");
         return;
     }
 
@@ -660,7 +658,7 @@ void GuessType(string[] args)
 
     catch
     {
-        Console.WriteLine($"Incident with the ID: \"{args[2]}\" dose not exist");
+        Console.WriteLine($"Incident with ID \"{args[2]}\" does not exist");
         return;
     }
 }
@@ -676,7 +674,7 @@ void ViewIncident(string[] args)
         int t_index = 0;
         foreach (DataIncident obj in incidents)
         {
-            if (obj == null) { continue; } //Temp., until the gameloop is fixed
+            if (obj == null) { continue; } 
             if (args[1] == obj.name || args[1] == t_index.ToString())
             {
                 Console.WriteLine($"----------Description----------\n{obj?.description}");
