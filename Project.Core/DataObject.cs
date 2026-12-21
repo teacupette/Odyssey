@@ -1,6 +1,6 @@
 using System.Text.Json.Serialization;
 
-public class DataObject
+public abstract class DataObject
 {
 
     [JsonInclude] public string name { get; protected set; }
