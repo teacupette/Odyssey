@@ -41,6 +41,11 @@ DataEmergencyUnit[] emergencyUnits = [];
 DataStation[] stations = [];
 DataIncident[] incidents = [];
 
+//intro text
+Console.WriteLine("---------Dispatcher Simulator---------\n\nIn this interface you can mainly start the game, \nchange settings and get an overview of the available commands\nWrite \"help\" for a list of all the commands");
+
+
+
 void Termin(string InputLine = "T:\\> ")
 {
     Console.Write("\n" + InputLine);
@@ -235,10 +240,10 @@ void GameHelp(string[] args)
         Console.WriteLine("set (s) - sets the priority or type of an incident");
         Console.WriteLine("assign (a) - assigns a unit to an incident");
         //Console.WriteLine("start - starts the game"); ???
-        Console.WriteLine("report (r) - if you've submitted everything needed for ongoing incidents, stops the game and gives you a report on how you did``"); //needs to be changed
+        Console.WriteLine("report (r) - if you've submitted everything needed for ongoing incidents, stops the game and gives you a report on how you did"); //needs to be changed
 
         Console.WriteLine("clear (c) - clears the terminal");
-        Console.WriteLine("help - displays a list of commands, or the specifics of a command");
+        Console.WriteLine("help - displays a list of commands, or the specifics of a command: e.g. \"help set\"");
         Console.WriteLine("quit - quits the app");
     }
     else
@@ -310,7 +315,7 @@ void GameHelp(string[] args)
             case "help":
                 Console.WriteLine("Help Command");
                 Console.WriteLine("help <command>");
-                Console.WriteLine("Displays a detailed description of the specified command");
+                Console.WriteLine("Displays a detailed description of the specified command: e.g. \"help set\"");
                 break;
 
             default:
@@ -416,6 +421,7 @@ void IntroStartGame()
     ingame = true;
     Console.Clear();
     Console.WriteLine("Simulator is live!");
+    Console.WriteLine("\nWith the help command you can again see all the available commands\n\nHow it works:\nAll the different commands are used to list incidents or assign units to incidents, etc.\nFirst you would list your incidents and view the call, then set the priority and type, and lastly assign a unit\nWhen you have worked trough all incidents, you can submit your report and see how well you did\n\nGood luck!");
 
 }
 
