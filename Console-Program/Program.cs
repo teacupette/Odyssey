@@ -91,10 +91,6 @@ void Termin(string InputLine = "T:\\> ")
             case "r":
                 TryReport();
                 return;
-
-            default:
-                InvalidCommand(FI);
-                return;
         }
     }
     else
@@ -113,12 +109,9 @@ void Termin(string InputLine = "T:\\> ")
             case "s":
                 IntroSettings(FI);
                 return;
-
-            default:
-                InvalidCommand(FI);
-                return;
         }
     }
+    InvalidCommand(FI);
 }
 
 
