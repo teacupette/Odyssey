@@ -263,7 +263,7 @@ public static class GameLoop
                 LiveIncidents[TargetIncidentID].getIncidentStatus() != IncidentStatus.Completed
             )
             {
-                double t_traveltime = CompletionRestTime + travelTimeConst * RouteLength(emergencyUnits[TargetEmergencyUnitID].getPosition(), LiveIncidents[TargetIncidentID].getPosition());
+                double t_traveltime = CompletionRestTime + travelTimeConst * RouteLength(emergencyUnits[TargetEmergencyUnitID].GetDataEmergencyUnit().position, LiveIncidents[TargetIncidentID].GetDataIncident().position);
 
                 LiveIncidents[TargetIncidentID].setStatus(IncidentStatus.Active);
                 emergencyUnits[TargetEmergencyUnitID].SetStatus(AvailabilityStatus.Unavailable);

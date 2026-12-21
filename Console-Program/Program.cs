@@ -2,8 +2,6 @@
 using static System.Math;
 using static System.Random;
 
-
-
 //*****************  LOOKUP TABLES  ***********************
 Dictionary<string, IncidentType> IncidentType_LOOKUP = new Dictionary<string, IncidentType>
 {
@@ -36,7 +34,7 @@ double incidentStartTimeUpperBound = 40; //Max. time for an incident to take pla
 
 
 bool ingame = false;
-string[] mri;
+string[] FI;
 DataEmergencyUnit[] emergencyUnits = [];
 DataStation[] stations = [];
 DataIncident[] incidents = [];
@@ -46,7 +44,7 @@ Console.WriteLine("---------Dispatcher Simulator---------\n\nIn this interface y
 
 
 
-void Termin(string InputLine = "T:\\> ")
+void FEMC(string InputLine = "T:\\> ")
 {
     Console.Write("\n" + InputLine);
     string? input = Console.ReadLine();
@@ -59,72 +57,64 @@ void Termin(string InputLine = "T:\\> ")
     else
     {
         input.ToLower().TrimEnd();
-        mri = input.Split(' ');
+        FI = input.Split(' ');
     }
 
-    if (mri[0] == "quit") { Environment.Exit(0); }
-    if (mri[0] == "clear" || mri[0] == "c") { Console.Clear(); return; }
-    // if (mri[0] == "u") { GameLoop.UpdateGame(); return; }
+    if (FI[0] == "quit") { Environment.Exit(0); }
+    if (FI[0] == "clear" || FI[0] == "c") { Console.Clear(); return; }
     if (ingame)
     {
-        switch (mri[0])
+        switch (FI[0])
         {
             case "help":
-                GameHelp(mri);
-                break;
+                GameHelp(FI);
+                return;
 
             case "list":
             case "l":
-                ListType(mri);
-                break;
+                ListType(FI);
+                return;
 
             case "view":
             case "v":
-                ViewIncident(mri);
-                break;
+                ViewIncident(FI);
+                return;
 
             case "set":
             case "s":
-                GuessHandler(mri);
-                break;
+                GuessHandler(FI);
+                return;
 
             case "assign":
             case "a":
-                AssignUnit(mri);
-                break;
+                AssignUnit(FI);
+                return;
 
             case "report":
             case "r":
                 TryReport();
-                break;
-
-            default:
-                InvalidCommand(mri);
-                break;
+                return;
         }
     }
     else
     {
-        switch (mri[0])
+        switch (FI[0])
         {
             case "start":
                 IntroStartGame();
-                break;
+                return;
 
             case "help":
-                IntroHelp(mri);
-                break;
+                IntroHelp(FI);
+                return;
 
             case "settings":
             case "s":
-                IntroSettings(mri);
-                break;
-
-            default:
-                InvalidCommand(mri);
-                break;
+                IntroSettings(FI);
+                return;
         }
     }
+    InvalidCommand(FI);
 }
 
 
@@ -132,7 +122,7 @@ void Termin(string InputLine = "T:\\> ")
 void MainLoop()
 {
     if (ingame) { GameLoop.UpdateGame(); }
-    Termin();
+    FEMC();
 }
 while (true)
 {
@@ -256,7 +246,7 @@ void GameHelp(string[] args)
                 Console.WriteLine("List command");
                 Console.WriteLine("list <Item>");
                 Console.WriteLine("Lists the types and properties of the item");
-                Console.WriteLine("Possible items are emergency unit, incident or station");
+                Console.WriteLine("Possible items are units, incident or station");
                 Console.WriteLine("Alias : l");
                 break;
 
@@ -481,9 +471,9 @@ void AssignUnit(string[] args)
     }
     else
     {
-        emergencyUnits[unitIndex].SetStatus(AvailabilityStatus.Unavailable); 
+        emergencyUnits[unitIndex].SetStatus(AvailabilityStatus.Unavailable);
     }
-    
+
 
     //getting incident index
     int incidentIndex = -1;
@@ -513,10 +503,10 @@ void AssignUnit(string[] args)
     }
 
     DataIncident selectedIncident = incidents[incidentIndex];
-    
+
     int routeLength = Math.Abs(selectedUnit.position[0] - selectedIncident.position[0]) + Math.Abs(selectedUnit.position[1] - selectedIncident.position[1]);
     double travelTime = CompletionRestTime + travelTimeConst * routeLength;
-    
+
     Console.WriteLine($"Assigned {selectedUnit.name} to {selectedIncident.name}");
     Console.WriteLine($"Estimated travel and completion time: {travelTime:F1} seconds");
 }
@@ -593,7 +583,7 @@ void TryReport()
     // Console.WriteLine("Correct Type Guesses:" + Report.CorrectType.ToString());
     // Console.WriteLine("Correct Units Sent:" + Report.CorrectUnitsSent.ToString());
     // Console.WriteLine("Correct Priorities Assigned:" + Report.CorrectPriorities.ToString());
-    Console.WriteLine("The shift lasted from: " + Report.TimeStart +  "to " + Report.TimeEnd);
+    Console.WriteLine("The shift lasted from: " + Report.TimeStart + "to " + Report.TimeEnd);
     Console.WriteLine("Game over! Thank you for your service :)");
 }
 void GuessPriority(string[] args)
@@ -680,7 +670,7 @@ void ViewIncident(string[] args)
         int t_index = 0;
         foreach (DataIncident obj in incidents)
         {
-            if (obj == null) { continue; } 
+            if (obj == null) { continue; }
             if (args[1] == obj.name || args[1] == t_index.ToString())
             {
                 Console.WriteLine($"----------Description----------\n{obj?.description}");
@@ -764,6 +754,6 @@ void IntroSettings(string[] args)
     }
     else
     {
-        InvalidCommand(mri);
+        InvalidCommand(FI);
     }
 }

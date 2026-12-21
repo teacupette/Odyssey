@@ -2,7 +2,7 @@ using System.Text.Json.Serialization;
 
 namespace Project.Core;
 
-public class Incident : MapObject
+internal class Incident
 {
     [JsonInclude] private DataIncident dataIncident;
     [JsonInclude] private IncidentType type { get; set; }
@@ -11,7 +11,7 @@ public class Incident : MapObject
 
 
 
-    public Incident(IncidentType type, IncidentPriority priority, DataIncident dataIncident) : base(dataIncident.position)
+    public Incident(IncidentType type, IncidentPriority priority, DataIncident dataIncident)
     {
         this.type = type;
         this.priority = priority;
