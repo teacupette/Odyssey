@@ -2,8 +2,6 @@
 using static System.Math;
 using static System.Random;
 
-DataCreator.createdata();
-
 //*****************  LOOKUP TABLES  ***********************
 Dictionary<string, IncidentType> IncidentType_LOOKUP = new Dictionary<string, IncidentType>
 {
