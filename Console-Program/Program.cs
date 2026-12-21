@@ -56,8 +56,7 @@ void FEMC(string InputLine = "T:\\> ")
     }
     else
     {
-        input.ToLower().TrimEnd();
-        FI = input.Split(' ');
+        FI = input.ToLower().TrimEnd().Split(' ');
     }
 
     if (FI[0] == "quit") { Environment.Exit(0); }
