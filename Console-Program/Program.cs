@@ -251,7 +251,7 @@ void GameHelp(string[] args)
                 Console.WriteLine("List command");
                 Console.WriteLine("list <Item>");
                 Console.WriteLine("Lists the types and properties of the item");
-                Console.WriteLine("Possible items are emergency unit, incident or station");
+                Console.WriteLine("Possible items are units, incident or station");
                 Console.WriteLine("Alias : l");
                 break;
 
