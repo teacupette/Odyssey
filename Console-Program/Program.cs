@@ -41,7 +41,7 @@ DataEmergencyUnit[] emergencyUnits = [];
 DataStation[] stations = [];
 DataIncident[] incidents = [];
 
-void Termin(string InputLine = "T:\\> ")
+void FEMC(string InputLine = "T:\\> ")
 {
     Console.Write("\n" + InputLine);
     string? input = Console.ReadLine();
@@ -119,7 +119,7 @@ void Termin(string InputLine = "T:\\> ")
 void MainLoop()
 {
     if (ingame) { GameLoop.UpdateGame(); }
-    Termin();
+    FEMC();
 }
 while (true)
 {
