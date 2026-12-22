@@ -476,7 +476,6 @@ void AssignUnit(string[] args)
     // RECOMMENDATION : Take input of the form;
     //     1                 2                      3
     //  (assign)   (id or name of unit) (id or name of incident)
-
     if (args.Length < 3)
     {
         Console.WriteLine("Parameters not given/missing!");
@@ -523,9 +522,10 @@ void AssignUnit(string[] args)
     if (incidentIndex < 0) { Console.WriteLine($"Incident with ID or name \"{args[2]}\" does not exist"); return; }
 
     //Trying to assign unit to incident
+    
     DataIncident selectedIncident = incidents[incidentIndex];
-    if (!GameLoop.W_SendEmergencyUnit(unitIndex, incidentIndex)) { Console.WriteLine("The unit could not be assigned to the incident"); return; }
 
+    if (!GameLoop.W_SendEmergencyUnit(unitIndex, incidentIndex)) { Console.WriteLine("The unit could not be assigned to the incident"); return; }
     int routeLength = Math.Abs(selectedUnit.position[0] - selectedIncident.position[0]) + Math.Abs(selectedUnit.position[1] - selectedIncident.position[1]);
     double travelTime = CompletionRestTime + travelTimeConst * routeLength;
 

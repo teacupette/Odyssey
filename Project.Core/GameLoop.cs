@@ -164,8 +164,15 @@ public static class GameLoop
     }
     public static DataEmergencyUnit[] GetEmergencyUnits()
     {
+        
         DataEmergencyUnit[] t_dataEmergencyUnit = new DataEmergencyUnit[EmergencyUnitCount];
-        for (int i = 0; i < EmergencyUnitCount; i++) { t_dataEmergencyUnit[i] = emergencyUnits[i].GetDataEmergencyUnit(); }
+        for(int i = 0; i < EmergencyUnitCount; i++)
+        {
+            DataEmergencyUnit obj = new DataEmergencyUnit(emergencyUnits[i].GetDataEmergencyUnit().name,emergencyUnits[i].GetDataEmergencyUnit().emergencyUnitType, emergencyUnits[i].GetDataEmergencyUnit().position);
+            obj.SetStatus(emergencyUnits[i].GetStatus());
+            t_dataEmergencyUnit[i] = obj;
+        }
+        
         return t_dataEmergencyUnit;
     }
     public static DataStation[] GetStations()
@@ -191,7 +198,7 @@ public static class GameLoop
 
         for (int i = 0; i < EmergencyUnitCount; i++)
         {
-            if (UnitClocks[i] != DateTime.MinValue && UnitClocks[i] >= currentTime)
+            if (UnitClocks[i] != DateTime.MinValue && UnitClocks[i] <= currentTime)
             {
                 emergencyUnits[i].SetStatus(AvailabilityStatus.Available);
                 UnitClocks[i] = DateTime.MinValue;
@@ -199,7 +206,7 @@ public static class GameLoop
         }
         for (int i = 0; i < IncidentsThisShift; i++)
         {
-            if (IncidentClocks[i] != DateTime.MinValue && IncidentClocks[i] > currentTime)
+            if (IncidentClocks[i] != DateTime.MinValue && IncidentClocks[i] < currentTime)
             {
                 EMSArrived[i] = true;
                 IncidentClocks[i] = DateTime.MinValue;
