@@ -10,7 +10,7 @@ public class DataEmergencyUnit : DataObject
         this.emergencyUnitType = emergencyUnitType;
     }
 
-    public void SetStatus(AvailabilityStatus status)
+    internal void SetStatus(AvailabilityStatus status)
     {
         this.status = status;
     }

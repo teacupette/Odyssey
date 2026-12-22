@@ -468,11 +468,6 @@ void AssignUnit(string[] args)
         Console.WriteLine($"Unit \"{selectedUnit.name}\" is unavailable");
         return;
     }
-    else
-    {
-        emergencyUnits[unitIndex].SetStatus(AvailabilityStatus.Unavailable);
-    }
-
 
     //getting incident index
     int incidentIndex = -1;
@@ -510,7 +505,6 @@ void AssignUnit(string[] args)
         return;
     }
 
-    selectedUnit.SetStatus(AvailabilityStatus.Unavailable);
 
 
 
