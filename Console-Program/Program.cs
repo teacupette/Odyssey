@@ -483,6 +483,7 @@ void AssignUnit(string[] args)
             incidentIndex = incidentId;
         }
     }
+    /* Broken because of spaces in incident names
     else
     {
         for (int i = 0; i < incidents.Length; i++)
@@ -493,7 +494,7 @@ void AssignUnit(string[] args)
                 break;
             }
         }
-    }
+    }*/
 
     if (incidentIndex < 0)
     {
@@ -501,7 +502,17 @@ void AssignUnit(string[] args)
         return;
     }
 
+    //Trying to asign unit to incident
     DataIncident selectedIncident = incidents[incidentIndex];
+    if (!GameLoop.W_SendEmergencyUnit(unitIndex, incidentIndex))
+    {
+        Console.WriteLine("The unit could not be assigned to the incident");
+        return;
+    }
+
+    selectedUnit.SetStatus(AvailabilityStatus.Unavailable);
+
+
 
     int routeLength = Math.Abs(selectedUnit.position[0] - selectedIncident.position[0]) + Math.Abs(selectedUnit.position[1] - selectedIncident.position[1]);
     double travelTime = CompletionRestTime + travelTimeConst * routeLength;
